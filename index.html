@@ -1336,12 +1336,10 @@ html { scroll-padding-top: calc(var(--header-h, 80px) + 12px); }
 #professional-showcase .showcase-fact { display:flex; flex-direction:column; justify-content:flex-start; min-height:0; padding:12px; border-color:#364151; background:linear-gradient(145deg,rgba(26,34,45,.96),rgba(17,22,29,.92)); }
 #professional-showcase .showcase-fact:last-child { grid-column:auto; }
 #professional-showcase .showcase-fact:first-child { grid-column:auto; }
-#professional-showcase .showcase-item-title { display:flex; flex:0 0 56px; align-items:center; justify-content:center; }
 #professional-showcase .showcase-fact span { margin-bottom:7px; color:#9bb8dc; font-size:9px; }
 #professional-showcase .showcase-fact strong { font-size:13px; }
 #professional-showcase .showcase-fact .showcase-contribution { font-size:12px; }
 #professional-showcase .showcase-links { justify-content:center; gap:10px; margin-top:11px; }
-#professional-showcase .showcase-project-picker .showcase-links { justify-content:center; margin-top:0; }
 #professional-showcase .showcase-links a { width:42px; height:42px; min-height:42px; justify-content:center; padding:0; border-radius:50%; }
 #professional-showcase .showcase-links .social-icon { width:19px; height:19px; }
 #professional-showcase .showcase-links .social-icon-vimeo { width:17px; height:17px; }
@@ -1933,6 +1931,653 @@ html.document-preview-open body {
   .hero-scroll-cue { animation: none; }
 }
 </style>
+<style>
+/* Inline glass showreel. The header stays in flow while the reel fills its space. */
+#showreel{--ks-size:clamp(68px,10vh,86px);--ks-y:68%;--ks-ease:cubic-bezier(.22,.72,.18,1);height:calc(100svh - var(--header-h,78px));min-height:420px;overflow:visible}
+#showreel [hidden]{display:none!important}
+html.ks-theatre .topbar{visibility:hidden}
+body:has(#showreel) .topbar{transition:opacity .35s,transform .48s}
+.ks-stage{position:absolute;inset:0;isolation:isolate;overflow:hidden;color:white;text-align:center;background:#040509;transition:top .55s var(--ks-ease);font-family:var(--site-font-body)}
+/* Keep the inline reel at 16:9. Only Fullscreen may take over the viewport. */
+body.ks-active #showreel{
+  --ks-room:calc(100svh - var(--header-h,78px));
+  --ks-frame:min(56.25vw,var(--ks-room));
+  width:min(100%,calc(var(--ks-room) * 16 / 9));
+  margin-inline:auto;
+  height:var(--ks-frame);
+  min-height:0;
+  overflow-anchor:none
+}
+body.ks-active .ks-stage{top:0;background:linear-gradient(140deg,#111822,#06080c)}
+body.ks-active #showreel iframe{transition:opacity .25s}
+body.ks-active #showreel .ks-stage .ks-exit{top:10px;right:12px;z-index:4}
+body.ks-active #showreel .ks-stage[data-expanded] .ks-exit{top:calc(10px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right))}
+html.ks-theatre,html.ks-theatre body{overflow:hidden}
+html.ks-theatre #showreel{position:fixed;inset:0;height:100dvh;width:100%;z-index:3000;margin:0}
+.ks-stage[data-expanded]{width:100%;height:100%;inset:0!important}
+#showreel .ks-vimeo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:42px;color:white;border-radius:50%;vertical-align:middle}
+#showreel .ks-vimeo:hover{color:#acd6ff}
+#showreel .ks-vimeo-mark{width:22px;height:22px;fill:currentColor;stroke:none}
+#showreel .ks-stage .ks-full{display:grid;place-items:center}
+#showreel .ks-stage[data-expanded] .ks-full svg{transform:rotate(180deg)}
+@media (max-aspect-ratio: 4/3), (max-width:700px) and (orientation:portrait) {
+  #showreel[data-view=intro]{height:56.25vw;min-height:0;--ks-y:68%;--ks-size:clamp(44px,13vw,70px)}
+  #showreel[data-view=intro] .ks-identity{top:26%}
+  #showreel[data-view=intro] h1{font-size:min(8.5vw,62px);margin-top:4px}
+  #showreel[data-view=intro] .ks-caption{font-size:13px;top:calc(var(--ks-y) + var(--ks-size)/2 + 4px)}
+
+  body.ks-active #showreel .ks-stage:not([data-expanded]) .ks-message{bottom:76px;font-size:12px;padding:5px 9px}
+  body.ks-active #showreel .ks-stage:not([data-expanded]) .ks-message a{display:none}
+  body.ks-active #showreel .ks-stage:not([data-expanded]) .ks-exit{width:38px;height:38px;top:7px;right:8px}
+}
+@media(max-width:560px){
+  #showreel .ks-transport{gap:2px;left:46px;right:6px}
+  #showreel .ks-transport button{width:39px;height:44px}
+  #showreel .ks-transport input{width:0;min-width:0;margin:0 3px}
+  #showreel .ks-transport output{font-size:12px}
+}
+@media(max-width:345px){#showreel .ks-transport output{display:none}}
+
+.ks-stage:fullscreen{width:100%;height:100%;inset:0!important}
+#showreel .hero-video{background:black}
+#showreel .hero-video:not(.is-playing) iframe{opacity:0;transition:none}
+#showreel .hero-video:not(.is-playing) .hero-video-poster{transition:none;opacity:1}
+#showreel .hero-video:after{display:none}
+#showreel .hero-video iframe{transition:opacity .4s,width .68s var(--ks-ease),height .68s var(--ks-ease),transform .68s var(--ks-ease);transform:translate(-50%,-50%)}
+#showreel:not([data-view=intro]) iframe{width:100%;height:100%}
+#showreel .hero-video-poster{object-position:center 35%}
+.ks-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 69% 74% at 50% 53%,rgba(8,15,26,.64),rgba(7,12,18,.24)),linear-gradient(0deg,#060a11b8,transparent 55%);transition:opacity .55s}
+[data-view=playing] .ks-shade{opacity:0}
+[data-view=paused] .ks-shade{opacity:.32}
+#showreel .ks-identity{position:absolute;top:40%;left:0;right:0;transform:translateY(-50%);transition:opacity .38s,transform .52s var(--ks-ease);pointer-events:none;text-shadow:0 3px 18px #04082155}
+#showreel .kicker{justify-content:center;margin:0;color:#afd6ff;font:600 clamp(10px,1.05vw,13px)/1.4 var(--site-font-body);letter-spacing:.19em}
+#showreel h1{margin:clamp(10px,2.4vh,20px) 0 0;font:500 min(10.5vw,11vh,84px)/1.08 var(--site-font-heading);letter-spacing:-.055em;color:white}
+#showreel h1 span{display:inline;font-weight:inherit;color:var(--site-primary)}
+#showreel h1 small{display:block;color:#e0e8f4;font-size:.68em;letter-spacing:-.045em;margin-top:.09em}
+#showreel:not([data-view=intro]) .ks-identity{transform:translateY(calc(-50% - 34px));opacity:0}
+.ks-caption,.ks-caption-link{position:absolute;top:calc(var(--ks-y) + var(--ks-size)/2 + 12px);left:0;right:0;font-size:16px;line-height:1.3;font-weight:500;text-shadow:0 1px 6px #0009;transition:opacity .28s .42s}
+.ks-caption{pointer-events:none}
+#showreel:not([data-view=intro]) .ks-caption{opacity:0;transition-delay:0s}
+#showreel button{font:inherit;cursor:pointer;color:white;border:0;padding:0;display:grid;place-items:center;background:transparent}
+#showreel :focus-visible{outline:2px solid #99cbff;outline-offset:-4px}
+#showreel .ks-glass{position:absolute;border-radius:100px;background:linear-gradient(145deg,#f2faff42,#c7deff12 37%,#d2e5ff06 60%,#e4f3ff30),#0b172b8a;box-shadow:0 9px 28px #030d233b,inset 0 2px 2px #ffffffba,inset 0 -1px 2px #f2ffff75,inset -2px 0 4px #b8d6ff55,inset 1px 0 2px #ffffffe0,inset 0 0 11px #eaf3ff27;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);overflow:hidden}
+.ks-glass:after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,transparent 15%,#fff2 36%,transparent 53%) no-repeat;background-size:220% 100%;pointer-events:none;transition:background-position .8s}
+.ks-controls{z-index:3;left:50%;top:var(--ks-y);transform:translate(-50%,-50%);width:var(--ks-size);height:var(--ks-size);transition:width .56s var(--ks-ease),height .47s var(--ks-ease),top .6s .16s var(--ks-ease),opacity .28s,scale .2s}
+:is([data-view=playing],[data-view=paused]) .ks-controls{width:min(676px,94%);height:64px;top:calc(100% - 60px - env(safe-area-inset-bottom));transition:top .66s var(--ks-ease),height .56s var(--ks-ease),width .62s .18s var(--ks-ease),opacity .22s}
+:is([data-view=playing],[data-view=paused]) .ks-controls:after{background-position:100% 0}
+#open-reel{display:grid;place-items:center;cursor:pointer;color:#fff;text-decoration:none;position:absolute;inset:0 auto 0 0;width:min(100%,var(--ks-size));border-radius:50%;transition:width .5s,background-color .22s}
+:is([data-view=playing],[data-view=paused]) #open-reel{width:64px}
+#showreel #open-reel:hover,#showreel button:hover{background-color:#ffffff20}
+#showreel #open-reel:active svg,#showreel button:active svg{transform:scale(.84)}
+#showreel button svg{width:23px;height:23px;fill:none;stroke:white;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:width .42s,height .42s,transform .16s}
+#showreel #open-reel svg{display:block;transition:transform .16s;fill:white;stroke:none;width:41%;height:45%;filter:drop-shadow(0 1px 3px #07132633)}
+.ks-transport{position:absolute;inset:0 14px 0 68px;display:flex;align-items:center;gap:12px;font-size:15px;font-variant-numeric:tabular-nums;opacity:0;visibility:hidden;transition:opacity .13s,visibility 0s .14s}
+:is([data-view=playing],[data-view=paused]) .ks-transport{opacity:1;visibility:visible;transition:opacity .28s .49s,visibility 0s .48s}
+.ks-transport button{width:40px;height:40px;flex:none;border-radius:50%}
+.ks-transport input{flex:1;min-width:0;cursor:pointer;accent-color:#7fbbff;height:5px;margin:0 6px}
+.ks-transport input:focus-visible{outline-offset:5px!important}
+.ks-cross,.ks-muted .ks-waves{display:none}.ks-muted .ks-cross{display:block}
+.ks-exit{width:44px;height:44px;right:clamp(14px,3vw,40px);top:calc(18px + env(safe-area-inset-top));transition:opacity .26s}
+#showreel:not([data-view=ended]) .ks-stage:not(.ks-idle){cursor:pointer}
+.ks-stage.ks-idle{cursor:none}
+#showreel .ks-idle .ks-glass{opacity:0;pointer-events:none}
+.ks-message{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#070a11ef;color:white;border-radius:12px;font-size:14px;padding:10px 16px;max-width:95%;width:max-content;z-index:5}
+.ks-message a,.ks-caption-link{color:#add5ff;text-decoration:underline;white-space:nowrap}
+#showreel:not([data-view=intro]) .ks-message{bottom:112px}
+@media(max-width:560px){
+ #showreel{--ks-y:64%;--ks-size:72px}
+ #showreel h1 small{font-size:.77em}
+ #showreel .kicker{letter-spacing:.11em}
+ .ks-transport{left:50px;right:8px;gap:3px;font-size:13px}
+ :is([data-view=playing],[data-view=paused]) .ks-controls{height:54px;top:calc(100% - 42px - env(safe-area-inset-bottom))}
+ :is([data-view=playing],[data-view=paused]) #open-reel{width:50px}
+}
+@media(max-height:510px){
+ #showreel{min-height:0;--ks-size:52px;--ks-y:70%}
+ #showreel .ks-identity{top:32%}
+ #showreel h1{font-size:min(10vh,48px);margin-top:6px}
+ .ks-caption{font-size:13px;top:calc(var(--ks-y) + 29px)}
+ #showreel[data-view=intro] .ks-message{bottom:3px;padding:4px 10px;font-size:12px}
+ #showreel[data-view=intro]:has(.ks-message:not([hidden])) .ks-caption{display:none}
+}
+@media(prefers-reduced-motion:reduce){#showreel *,#showreel *:after,body:has(#showreel) .topbar{transition:none!important}}
+
+#showreel #open-reel:not(:has(svg path))::before{content:"";width:0;height:0;border:15px solid transparent;border-left:24px solid white;transform:translateX(11px)}
+#showreel #open-reel:not(:has(svg path)) svg{display:none}
+#showreel .ks-controls:focus-within{outline:2px solid #a7ceff;outline-offset:3px}
+#showreel .ks-controls:not(:has(:focus-visible)){outline:none}
+#site-root{--ks-edge:rgba(167,196,230,.19);--ks-ink:rgba(12,19,29,.76);--ks-blue:#93c4ff;--ks-pane:linear-gradient(120deg,#b0d3ff0c,transparent 68%),var(--ks-ink)}
+#showreel .ks-stage .ks-glass{
+ background:var(--ks-pane);border:1px solid var(--ks-edge);
+ box-shadow:0 6px 20px #0002,inset 0 1px 0 #d9e9ff0a;
+ -webkit-backdrop-filter:blur(18px) saturate(120%);backdrop-filter:blur(18px) saturate(120%);color:#eef4fc
+}
+#site-root .topbar{background:rgba(8,12,18,.94);border-bottom:1px solid #a3c6ef21;color:#f3f6fc}
+.topbar .brand small,.topbar .nav-contact{color:#c2cbd8}
+.topbar .navlinks{position:relative}
+.topbar .navlinks a:not(.contact-link){border-color:#abc5ed21;font-size:12px;letter-spacing:0}
+.topbar .navlinks a:is([aria-current],:hover,:focus-visible):not(.contact-link){color:var(--ks-blue)}
+.topbar .navlinks:before{content:'';position:absolute;bottom:-4px;left:0;width:20%;height:2px;transform:translateX(var(--ks-x,0%));transition:transform .32s ease;background:linear-gradient(90deg,transparent 15%,#81b8ff 15% 85%,transparent 85%);pointer-events:none}
+@media(max-width:860px){
+ #site-root .topbar .nav{width:calc(100% - 22px);min-height:60px;gap:5px}
+ .topbar .brand-full,.topbar .nav-contact span{display:none}
+ .topbar .brand-mobile{display:inline;color:var(--ks-blue);font-size:11px;letter-spacing:.02em}
+ .topbar .nav-contact{width:31px;min-width:0;height:31px;padding:0;justify-content:center;border-color:#aac4ea42}
+ .topbar .navlinks a:not(.contact-link){padding:3px 0;min-height:46px;gap:4px;font-size:clamp(8px,2.4vw,11px);letter-spacing:-.025em}
+ .topbar .navlinks a span:not(.nav-label-short){display:inline}
+ .topbar .navlinks .nav-icon{width:19px;height:19px}
+ .topbar .navlinks:before{bottom:-7px}
+}
+@media(max-width:375px){
+ #site-root .topbar .nav{width:calc(100% - 12px);gap:3px}
+ .topbar .nav-contact{width:28px;height:28px}
+ .topbar .navlinks a:not(.contact-link){font-size:clamp(7.6px,2.37vw,9px)}
+}
+#showreel[data-view=intro]{height:min(56.25vw,calc(100svh - var(--header-h,78px)));min-height:0;--ks-y:67%;--ks-size:clamp(46px,min(13vw,10svh),84px)}
+#showreel[data-view=intro] .ks-stage{container-type:size}
+#showreel[data-view=intro] .ks-identity{top:34%}
+#showreel[data-view=intro] h1{font-size:min(8.5vw,14.6cqh,84px);margin-top:clamp(5px,1.9cqh,15px)}
+#showreel[data-view=intro] h1 small{font-size:.58em;margin-top:.14em}
+#showreel[data-view=intro] .ks-shade{background:linear-gradient(180deg,#04091259,#03081280 46%,#03081238),radial-gradient(ellipse at center,#040b157d,transparent 80%)}
+#showreel[data-view=intro] .ks-caption{top:calc(var(--ks-y) + var(--ks-size)/2 + clamp(5px,1.6cqh,12px));font-size:clamp(13px,2.3cqh,16px)}
+@media(max-width:600px){#showreel[data-view=intro] .ks-identity{top:30%}#showreel[data-view=intro] .kicker{font-size:9px;letter-spacing:.145em}}
+#showreel .ks-stage .ks-glass:after{display:none}
+#showreel .ks-stage #open-reel:hover,#showreel .ks-stage button:not(.ks-glass):hover,#showreel .ks-vimeo:hover{background-color:#8abaff14;color:var(--ks-blue)}
+#showreel .ks-vimeo:hover{color:var(--ks-blue)}
+#showreel .ks-stage .ks-controls{border-color:#c3dafa42}
+#showreel .ks-stage .ks-exit{width:38px;height:38px}
+#showreel .ks-stage .ks-exit svg{width:18px;height:18px}
+#showreel .ks-stage .ks-transport input{appearance:none;-webkit-appearance:none;background:transparent;height:34px;accent-color:var(--ks-blue)}
+#showreel .ks-transport input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--ks-blue) var(--played,0%),#c9d8ef47 var(--played,0%));height:3px;border-radius:4px}
+#showreel .ks-transport input::-webkit-slider-thumb{-webkit-appearance:none;background:#f4f8ff;width:12px;height:12px;border-radius:100%;margin-top:-4.5px}
+#showreel .ks-transport input::-moz-range-track{height:3px;background:#c9d8ef47}
+#showreel .ks-transport input::-moz-range-progress{background:var(--ks-blue)}
+#showreel .ks-transport input::-moz-range-thumb{background:white;border:0;width:12px;height:12px}
+/* A single offset for sticky navigation and all section anchors. */
+html{scroll-padding-top:calc(var(--header-h,78px) + 10px)}
+#professional,#professional-work,#work,#personal-projects,#university,#contact,#about,#showreel{scroll-margin-top:0}
+.topbar .navlinks:before{width:var(--active-w,50px);left:var(--active-x,0);transform:none;background:var(--ks-blue);border-radius:2px;transition:left .25s ease,width .25s ease}
+.topbar .navlinks a:not(.contact-link){border-color:#abc5ed17}
+@media(max-width:860px){
+ #site-root .topbar .nav{width:calc(100% - 16px);gap:4px;min-height:64px}
+ .topbar .navlinks a:not(.contact-link){font-size:clamp(10px,2.82vw,12px);flex:1 0 auto;padding:2px;letter-spacing:-.025em}
+ .topbar .navlinks .nav-icon{width:20px;height:20px}
+ .topbar .nav-contact{width:34px;height:36px}
+}
+@media(max-width:374px){
+ #site-root .topbar .nav{width:calc(100% - 8px);gap:2px}
+ .topbar .nav-contact{width:26px;border:0}
+ .topbar .navlinks a:not(.contact-link){font-size:clamp(9.5px,2.95vw,11px);padding:0}
+}
+body.ks-active #showreel{width:100%}
+#showreel[data-view=intro]{--ks-y:63%;--ks-size:clamp(44px,min(13vw,9.8svh),80px)}
+#showreel[data-view=intro] .ks-identity{top:39%}
+#showreel[data-view=intro] h1{font-size:min(8.7vw,14cqh,76px);margin:0}
+#showreel[data-view=intro] h1 small{font-size:.55em;margin-top:.18em}
+#showreel[data-view=intro] .ks-shade{background:radial-gradient(ellipse 52% 55% at 50% 45%,#060b147d,transparent),linear-gradient(#04091720,#02091839 58%,#03071328)}
+#showreel[data-view=paused] .ks-transport{transition:none}
+#showreel[data-view=paused] .ks-shade{opacity:.16}
+#showreel[data-failed=true] .ks-caption{display:none}
+#showreel[data-failed=true] .ks-identity{display:none}
+#showreel[data-failed=true] .ks-controls{top:34%}
+#showreel[data-failed=true] .ks-message{top:58%;bottom:auto;display:flex;align-items:center;gap:8px;padding:3px 10px;font-size:13px}
+#showreel[data-failed=true] .ks-message a{display:inline-flex}
+#showreel .ks-message button{padding:8px;color:var(--ks-blue);font-weight:600}
+@media(max-width:680px),(max-height:500px){
+ #showreel[data-view=intro]{--ks-y:65%}
+ #showreel[data-view=intro] .ks-identity{top:30%}
+ #showreel[data-view=intro] h1{font-size:min(9vw,15cqh)}
+}
+/* One fixed edge, with room in the document for the measured header. */
+#site-root{padding-top:var(--header-h,79px)}
+#site-root .topbar{position:fixed;inset:0 0 auto;z-index:2000;margin:0;width:100%;background:#080d14f7;isolation:isolate}
+#site-root .topbar .nav{margin-block:0}
+@media(max-width:860px){#site-root{padding-top:var(--header-h,65px)}}
+#showreel .ks-stage.ks-outside .ks-glass{opacity:0;pointer-events:none}
+#showreel .ks-stage:not([data-expanded]) .ks-controls{max-width:95%}
+/* One transport row. Only verified cuts divide the seek track. */
+#showreel .ks-controls{--row:48px;--extra:0px}
+#showreel[data-project-links=on]:is([data-view=playing],[data-view=paused]) .ks-controls{--extra:32px}
+#showreel:not([data-project-links=on]) :is(.ks-picks,.ks-description,.ks-shot,.ks-cuts){display:none!important}
+#showreel .ks-stage .ks-center{
+  z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:clamp(52px,min(15vw,11svh),82px);aspect-ratio:1;
+  background:linear-gradient(145deg,#ffffff18,transparent 60%),#07111f59;
+  border:1px solid #f1f7ff66;border-radius:50%;box-shadow:0 3px 14px #03091733,inset 0 1px 2px #ffffff24;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:opacity .14s ease,background-color .18s ease
+}
+#showreel .ks-stage .ks-center:hover{background-color:#08142388}
+#showreel .ks-stage .ks-center svg{width:45%;height:45%;fill:#fffffff2;stroke:none;filter:drop-shadow(0 1px 3px #0006)}
+#showreel[data-view=playing] .ks-center .resume-icon,
+#showreel[data-view=paused] .ks-center .pause-icon{display:none}
+#showreel[data-view=playing] .ks-center.is-faded:not(:focus-visible){opacity:0;pointer-events:none}
+#showreel:is([data-view=playing],[data-view=paused]) .ks-controls{
+ height:calc(var(--row) + var(--extra));top:calc(100% - 40px - var(--extra) / 2 - env(safe-area-inset-bottom));
+ border-radius:17px;background-color:#070f1baa
+}
+#showreel:is([data-view=playing],[data-view=paused]) .ks-controls #open-reel{top:auto;bottom:0;width:var(--row);height:var(--row)}
+#showreel:is([data-view=playing],[data-view=paused]) .ks-transport{inset:auto 8px 0 var(--row);height:var(--row);gap:5px}
+#showreel .ks-picks{display:none}
+#showreel .ks-stage .ks-picks{
+ position:absolute;inset:2px 10px auto;display:flex;align-items:center;gap:14px;overflow-x:auto;
+ white-space:nowrap;scrollbar-width:thin;height:30px;font-size:12px;color:#dae0e8;text-align:left
+}
+#showreel .ks-picks>*{flex:none;line-height:28px}
+#showreel .ks-picks{overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none!important}
+#showreel .ks-picks::-webkit-scrollbar{display:none}
+#showreel .ks-picks>span:focus-visible{outline-offset:-1px}
+#showreel .ks-description{position:absolute;bottom:calc(100% + 5px);left:0;max-width:100%;font-size:12px;line-height:1.3;color:white;background:#060d19e8;border-radius:10px;padding:6px 10px;text-align:left}
+#showreel .ks-transport .ks-shot a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#showreel .ks-picks>span{cursor:default}
+@media(hover:hover){#showreel .ks-picks{gap:10px!important;font-size:12px!important}}
+#showreel .ks-picks a,#showreel .ks-shot a{color:#aacfff;text-decoration:none}
+#showreel .ks-picks a:after,#showreel .ks-shot a:after{content:' ↗'}
+#showreel .ks-track{flex:1;min-width:0;position:relative;height:100%;display:flex;align-items:center}
+#showreel .ks-track .ks-shot{position:absolute;inset:1px 6px auto;font-size:12px;line-height:21px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#showreel .ks-stage .ks-transport .ks-track input{width:100%;margin:0;height:30px}
+#showreel .ks-controls[data-timed] .ks-track input{transform:translateY(9px);height:24px}
+#showreel .ks-cuts{position:absolute;pointer-events:none;left:6px;right:6px;top:calc(50% + 5px);height:8px}
+#showreel .ks-cuts i{position:absolute;top:0;height:100%;width:2px;background:#0a111c;box-shadow:1px 0 #c4ddffab}
+#showreel[data-view=ended] .ks-controls{display:none}
+#showreel .ks-end{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:6px;background:#0309149e;z-index:3}
+#showreel .ks-end .ks-replay{min-height:46px;padding:0 20px;font-size:15px;border-radius:24px;background:#0c1422ad;border:1px solid #ffffff52}
+#showreel .ks-end :focus-visible{outline-offset:3px}
+@media(max-width:560px),(max-height:500px){
+ #showreel .ks-controls{--row:44px}
+ #showreel:is([data-view=playing],[data-view=paused]) .ks-controls{top:calc(100% - 29px - var(--extra) / 2);border-radius:14px}
+ #showreel:is([data-view=playing],[data-view=paused]) .ks-transport{right:3px;gap:1px}
+ #showreel .ks-controls[data-timed] output{display:none}
+ #showreel .ks-end{gap:0}
+}
+#showreel .ks-sound:disabled{opacity:.35}
+#showreel .ks-message a{margin-left:5px}
+#showreel .hero-scroll-cue{left:50%;right:auto;transform:translateX(-50%);bottom:18px;animation:none}
+#showreel:not([data-view=intro]) .hero-scroll-cue{display:none}
+/* Keep the same shot links available before playback and inside the transport. */
+#showreel[data-view=intro] .ks-stage>.ks-picks{
+ top:auto;bottom:14px;left:50%;right:auto;transform:translateX(-50%);width:min(920px,calc(100% - 154px));height:42px;
+ padding:0 13px;z-index:3;justify-content:safe center;border:1px solid #c9ddff35;border-radius:13px;
+ background:#080f1cda;backdrop-filter:blur(14px)
+}
+#showreel .ks-stage .ks-picks>*{display:inline-flex;align-items:center;gap:4px;min-height:30px}
+#showreel .ks-picks a{font-weight:600}
+#showreel .ks-picks a:before{content:'';width:32px;height:21px;border-radius:4px;background:center/cover no-repeat}
+#showreel .ks-picks a:first-child:before{background-image:url('images/thumbs/borisfx-silhouette-rotoscoping-study_v001.webp')}
+#showreel .ks-picks a:nth-child(2):before{background-image:url('images/thumbs/keentools-facetracking_v001.webp')}
+#showreel .ks-picks>*+*{border-left:1px solid #cde3ff35;padding-left:10px}
+#showreel .ks-picks [aria-current]{box-shadow:inset 0 -2px var(--ks-blue)}
+#showreel .ks-stage>.ks-description{bottom:60px;left:50%;width:max-content;max-width:90%;transform:translateX(-50%);z-index:5}
+#showreel[data-view=intro] .ks-identity{top:37%}
+#showreel[data-view=intro]{--ks-y:61%}
+#showreel[data-view=intro][data-failed] .ks-controls{top:42%}
+@container (max-height:520px){
+ #showreel[data-view=intro] .ks-stage .ks-identity{top:25%}
+ #showreel[data-view=intro] .ks-stage .ks-controls{top:56%;width:clamp(42px,20cqh,66px);height:clamp(42px,20cqh,66px)}
+ #showreel[data-view=intro] .ks-stage .ks-caption{display:none}
+ #showreel[data-view=intro] .ks-stage>.ks-picks{bottom:3px;height:clamp(32px,17cqh,40px);width:calc(100% - 64px);left:7px;transform:none;padding:0 7px;gap:8px;font-size:12px}
+ #showreel[data-view=intro] .ks-stage>.ks-description{bottom:40px}
+ #showreel[data-view=intro][data-failed] .ks-stage .ks-controls{top:34%}
+ #showreel[data-view=intro][data-failed] .ks-stage .ks-message{top:49%}
+}
+@media(max-width:950px){#showreel .hero-scroll-cue{bottom:6px;width:38px;height:38px}}
+#showreel .ks-picks a:focus-visible{outline:2px solid var(--ks-blue);outline-offset:2px}
+.ks-return{display:block;align-self:flex-start;margin:0;padding:10px 14px;border-radius:24px;background:#101925;border:1px solid #93c4ff42;color:#a5ceff;font:600 14px var(--site-font-body);cursor:pointer}
+.ks-return:hover{background:#1c2a40}
+#site-root .project-showcase:has(.ks-return:not([hidden])){scroll-margin-top:0}
+@media(max-width:680px){#showreel .hero-scroll-cue{width:38px;height:38px;bottom:5px}}
+@media(prefers-reduced-motion:reduce){.topbar .navlinks:before{transition:none}}
+</style>
+<style>
+/* Shared project presentation */
+#professional .section-copy {display:none}
+:is(#professional-showcase,#personal-showcase,#university-showcase) {gap:0;scroll-margin-top:0;--accent:#98c8ff;--edge:#a6cafa32}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-main {display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;background:linear-gradient(135deg,#121b27,#0c1119 68%);border:1px solid var(--edge);border-radius:18px;gap:16px 24px;padding:clamp(16px,1.5vw,22px)}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-heading {grid-area:1 / 1 / 2 / -1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 14px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-count {font-size:13px;letter-spacing:.035em;font-weight:600;color:#96c7ff;font-variant-numeric:tabular-nums}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-subtitle {grid-column:2}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-main.is-dragging {cursor:grabbing;box-shadow:0 20px 45px #0007;will-change:transform}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-main:focus-visible {outline:2px solid #92c2ff;outline-offset:3px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-main img {-webkit-user-drag:none}
+@media(max-width:650px){
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-heading {gap:0 10px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-count {font-size:11px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-heading .showcase-subtitle {grid-column:1 / -1}
+}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-title {font-size:clamp(24px,1.9vw,30px);text-wrap:balance}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-subtitle {margin:8px 0 0;font-size:14px;font-weight:500}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-visual {grid-area:2 / 1 / 4 / 2;padding:0;background:none;border:0}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-stage {border-radius:11px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-play {position:absolute;inset:0;width:100%;height:100%;padding:0;border:none;cursor:pointer;background:#07090c}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-play img {display:block;width:100%;height:100%;object-fit:cover}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-play::before,:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-play::after {content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-play::before {width:60px;height:60px;border-radius:50%;background:#0a111fcc;border:1px solid #e1edff66;backdrop-filter:blur(10px)}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-play::after {border-left:17px solid white;border-block:11px solid transparent;margin-left:2px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-play:hover::before {border-color:var(--accent);background:#162941eb}
+:is(#professional-showcase,#personal-showcase,#university-showcase) button:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-info,:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-tools-panel {grid-column:2;background:none;padding:0;margin:0;border:none;border-radius:0;min-width:0}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-info {grid-row:2}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-facts {margin:0;gap:16px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-fact {padding:0;border:none;background:none}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-fact span,:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-tools-title {font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-fact .showcase-contribution {font-size:15px;line-height:1.55;color:#dfe7f2;margin:0}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-tools-panel {grid-row:3;border-top:1px solid var(--edge);padding-top:15px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-tools-list {display:flex;flex-wrap:wrap;gap:8px 16px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-tool {width:auto;flex:0 1 auto;gap:6px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-tool-icon {width:29px;height:29px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-tool-icon img {max-width:100%;max-height:100%}
+@media(max-width:940px){
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-main {display:flex;flex-direction:column;gap:16px;padding:16px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-visual {margin-inline:-6px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-info {border-top:1px solid var(--edge);padding-top:15px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-title {font-size:clamp(23px,5vw,29px)}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-subtitle {font-size:13px}
+}
+/* Official releases */
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 12px;margin:12px auto 0}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;width:auto;height:auto;padding:4px 8px;border:0;border-radius:4px;background:none;color:#f1f5fc;font-size:15px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a:only-child {font-size:17px;gap:10px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a:hover span:last-child {text-decoration:underline;text-underline-offset:5px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a::after {display:none}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a .social-icon {width:25px;height:25px;flex:none}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a .social-icon-youtube {width:34px;height:34px;stroke:none}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a:only-child .social-icon-youtube {width:40px;height:40px}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .social-icon-youtube rect {fill:#ff0033}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .social-icon-youtube path {fill:#fff}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links .social-icon-instagram {background:radial-gradient(circle at 25% 105%,#ffd768 4%,#ff6639 30%,#d71882 58%,#6637de 95%);border-radius:29%;stroke:white;stroke-width:1.9}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links .social-icon-vimeo {fill:#1ab7ea;stroke:none}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links .social-icon-lbb {width:35px;height:24px}
+@media(max-width:650px){
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links {gap:0 8px;margin-top:8px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a {font-size:14px;gap:6px;padding-inline:3px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) a {flex-direction:column;gap:3px;padding:4px 0;font-size:clamp(11px,3.3vw,14px);white-space:normal;text-align:center;line-height:1.2}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) .social-icon-youtube {height:25px;transform:scale(1.22)}
+}
+@media(max-width:360px){
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a:not(:only-child) {font-size:12px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) a {font-size:11px}
+}
+#professional {overflow:clip}
+#professional-work {width:100%;max-width:1360px;overflow:clip}
+#professional-work .section-head {padding-inline:14px;margin-bottom:0}
+:is(#professional-showcase,#personal-showcase,#university-showcase) {position:relative;width:100%;margin:clamp(16px,1.65vw,24px) auto 38px;--slide:96%;--shrink:.14;--turn:21deg}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-brands {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;width:min(1060px,92%);margin:0 auto clamp(18px,2vw,28px);border-block:1px solid #a2c3f22b}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-brand {position:relative;cursor:pointer;min-width:0;min-height:54px;background:transparent;border:0;padding:clamp(13px,1.2vw,19px) 4px;color:#96a3b6;font:600 clamp(17px,1.75vw,26px)/1.03 var(--site-font-heading);letter-spacing:-.055em;text-align:center;text-wrap:balance;transition:color .24s ease}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-brand::after {content:"";position:absolute;bottom:-1px;left:20%;right:20%;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .32s}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-brand[aria-pressed=true] {color:#f4f8ff}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-brand[aria-pressed=true]::after {transform:scaleX(1)}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-brand:hover {color:var(--accent)}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-track {position:relative;display:grid;grid-template-columns:minmax(0,1fr);width:min(980px,74%);margin:auto;isolation:isolate;touch-action:pan-y pinch-zoom}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-slot {position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-area:1 / 1;min-width:0;transform-origin:center;transform:translateX(calc(var(--pos) * var(--slide))) perspective(2000px) rotateY(calc(var(--pos) * var(--turn))) scale(calc(1 - var(--away) * var(--shrink)));transition:transform .52s cubic-bezier(.2,.73,.22,1),opacity .25s;z-index:1}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-slot .showcase-main {width:100%;min-width:0;transition:filter .36s,border-color .2s;box-shadow:0 14px 35px #0004}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-slot:not([data-place=front]) .showcase-main {filter:brightness(calc(1 - .39 * var(--away))) saturate(calc(1 - .18 * var(--away)));pointer-events:none}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-slot[data-place=front] {z-index:3}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-slot[data-place=back] {opacity:0;visibility:hidden;pointer-events:none;z-index:0;transition:none}
+:is(#professional-showcase,#personal-showcase,#university-showcase)[data-dragging=true] .pro-slot {transition:none}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-side {position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;border-radius:18px;background:transparent;cursor:pointer;touch-action:pan-y pinch-zoom}
+@media(hover:hover){
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-slot:not([data-place=front]):hover .showcase-main {filter:brightness(.9);border-color:var(--accent)}
+}
+@media(max-width:1100px){
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-track {width:82%}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) {--shrink:.12;--turn:18deg}
+}
+@media(max-width:650px){
+ :is(#professional-showcase,#personal-showcase,#university-showcase) {--shrink:.09;--turn:16deg;--slide:96%}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-track {width:85%}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-brands {width:96%}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-brand {font-size:clamp(15px,4.45vw,22px);padding:13px 4px;min-height:65px;letter-spacing:-.045em}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-main {padding:13px;gap:14px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-visual {margin-inline:-5px}
+}
+@media(max-width:370px){
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-track {width:87%}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-heading {gap:3px 8px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-title {font-size:21px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links {gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-slot,:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-slot .showcase-main,:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-brand,:is(#professional-showcase,#personal-showcase,#university-showcase) .pro-brand::after {transition:none}
+}
+
+/* A shared reading width and one level of project navigation per section. */
+#professional,#work,#university {background:#0b0f15}
+#professional,#work>.wrap,#university {padding-block:clamp(38px,4.4vw,64px)}
+#work>.wrap,#university-showcase {width:100%;max-width:1360px;margin-inline:auto}
+#university,#personal {overflow:clip}
+#personal .collection-heading,#university .collection-heading {padding:0 15px;margin-bottom:0}
+#professional .section-head h2,#personal .collection-title,#university .collection-title {font-size:clamp(30px,3.25vw,44px);letter-spacing:-.045em}
+#personal .collection-copy,#university .collection-copy {font-size:14px;line-height:1.5;color:#aebaca;font-style:normal;margin:4px auto 0;text-wrap:balance}
+#university-showcase {--accent:var(--archive-accent)}
+#university-showcase .archive-year-books {width:min(980px,90%);margin:0 auto;padding:0;border:0;gap:6px}
+#university-showcase .archive-book {border-radius:8px 8px 0 0;min-height:48px;padding:7px 4px}
+#university-showcase .archive-book[aria-pressed=true] {background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:transparent;border-bottom-color:var(--accent)}
+:is(#personal-showcase,#university-showcase) .showcase-label {color:var(--accent);font-size:10.5px;font-weight:600;letter-spacing:.12em;margin-bottom:6px}
+:is(#personal-showcase,#university-showcase) .showcase-overview {color:#dde5ee;font-size:15px;line-height:1.55;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+:is(#personal-showcase,#university-showcase) .showcase-facts {grid-template-columns:1fr;margin-top:16px}
+:is(#personal-showcase,#university-showcase) .showcase-fact {min-height:0}
+:is(#personal-showcase,#university-showcase) .showcase-links {display:flex;gap:2px 14px}
+:is(#personal-showcase,#university-showcase) .showcase-links a {font-size:14px;padding-inline:3px;white-space:normal;text-align:center;min-height:44px}
+:is(#personal-showcase,#university-showcase) .showcase-links a:not(.social-icon-link) {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+:is(#personal-showcase,#university-showcase) .showcase-media-rail {touch-action:auto;position:relative}
+:is(#personal-showcase,#university-showcase) .showcase-media-picker button {min-height:40px}
+:is(#personal-showcase,#university-showcase) .showcase-media-picker {gap:5px;grid-template-columns:32px minmax(0,1fr) 32px auto}
+:is(#personal-showcase,#university-showcase) .showcase-title {overflow-wrap:anywhere}
+:is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-main {background:linear-gradient(130deg,#131a23,#0d1219);border-radius:14px}
+@media(min-width:941px) {
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-main {grid-template-columns:minmax(0,1.46fr) minmax(0,1fr)}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-info {align-self:start}
+}
+@media(max-width:650px){
+ #university-showcase .archive-year-books {width:94%}
+ :is(#personal-showcase,#university-showcase) .pro-brand {font-size:14px}
+ :is(#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) {display:flex}
+ :is(#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) a {font-size:13px;flex-direction:row}
+}
+
+#professional-showcase .work-categories {display:flex;justify-content:center;align-items:center;gap:22px;margin:-6px 0 16px;flex-wrap:wrap}
+#professional-showcase .work-categories span,#professional-showcase .work-categories button {font:600 12px/1.4 var(--site-font-body);text-transform:uppercase;letter-spacing:.15em;color:var(--accent)}
+#professional-showcase .work-categories button {color:#b3c0d0;padding:12px 0;cursor:pointer;background:none;border:none}
+#professional-showcase .work-categories button[aria-pressed=true] {color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+:is(#personal-showcase,#university-showcase) :is(.pro-track,.showcase-main) {touch-action:auto}
+:is(#personal-showcase,#university-showcase) :is(.pro-heading,.showcase-stage,.showcase-info,.showcase-links,.showcase-tools-panel) {touch-action:pan-y pinch-zoom}
+:is(#personal-showcase,#university-showcase) .showcase-media-rail {touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-inline:contain}
+:is(#personal-showcase,#university-showcase) .showcase-media-picker>button {width:38px;flex-basis:38px}
+:is(#personal-showcase,#university-showcase) .showcase-media-count {font-size:11px}
+:is(#personal-showcase,#university-showcase) .showcase-media-thumb-label {font-size:10px}
+:is(#personal-showcase,#university-showcase) .showcase-media-thumb-type {font-size:8px}
+:is(#personal-showcase,#university-showcase) .pro-slot:not([data-place=front]) {position:absolute;inset:0;overflow:hidden;border-radius:14px}
+/* Visual project index. Brand navigation in Professional Work stays independent. */
+:is(#personal-showcase,#university-showcase) .pro-brands {
+  --tile-gap:16px;
+  display:flex;align-items:stretch;justify-content:flex-start;position:relative;
+  margin:0 auto 20px;padding:5px 3px 8px;gap:var(--tile-gap);width:min(1160px,94%);
+  overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;
+  scrollbar-width:thin;scrollbar-color:#475363 transparent;border:0;
+}
+#university-showcase .pro-brands {width:min(1080px,94%);margin-top:10px}
+:is(#personal-showcase,#university-showcase) .pro-brand {
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;justify-items:start;align-content:start;
+  flex:1 0 0;min-width:0;scroll-snap-align:center;text-align:left;white-space:normal;
+  font:inherit;letter-spacing:normal;padding:0 0 10px;color:#d0d9e5;
+}
+:is(#personal-showcase,#university-showcase) .pro-brand::after {left:0;right:0;bottom:0}
+:is(#personal-showcase,#university-showcase) .pro-brand:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.tile-still {position:relative;display:block;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:7px;background:#141c26;margin-bottom:11px}
+.tile-still img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tile-still::after {content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #c5dfff25;background:#080d1424}
+.pro-brand[aria-pressed=true] .tile-still::after {box-shadow:inset 0 0 0 2px var(--accent);background:none}
+.tile-title {
+  display:block;max-width:100%;font-size:15px;line-height:1.38;font-weight:600;
+  letter-spacing:normal;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none;
+}
+.tile-icons {display:flex;align-items:center;gap:11px;margin-top:9px;min-height:24px}
+.tile-icons img {display:block;width:24px;height:24px;object-fit:contain}
+:is(#personal-showcase,#university-showcase) img[src$="unreal_engine_logo_v001.svg"] {filter:brightness(0) invert(1)}
+.tile-icons img[src$="unreal_engine_logo_v001.svg"] {transform:scale(1.1)}
+.tile-icons img:is([src$="photoshop_logo_v001.svg"],[src$="substance_3d_painter_icon_v001.svg"],[src$="premiere_pro_icon_v001.svg"]) {border-radius:5px;box-shadow:0 0 0 1px #d7e6ff35}
+@media(hover:hover) and (pointer:fine) {
+ .pro-brand:hover .tile-still::after {background:none}
+}
+#personal-showcase {--turn:10deg;--shrink:.075;--slide:100%}
+#university-showcase {--turn:5deg;--shrink:.045;--slide:101%}
+@media(max-width:1000px){
+ :is(#personal-showcase,#university-showcase) .pro-brand {flex:1 0 154px}
+}
+@media(max-width:650px){
+ :is(#personal-showcase,#university-showcase) .pro-brands {--tile-gap:13px;width:100%;padding-inline:5%;scroll-padding-inline:5%;scrollbar-width:none;margin-bottom:12px}
+ :is(#personal-showcase,#university-showcase) .pro-brand {flex:0 0 clamp(136px,37vw,175px)}
+ .tile-title {font-size:14px}
+ .tile-still {margin-bottom:9px}
+}
+
+/* Introduction and inline player share the same 16:9 space. */
+#showreel[data-view=intro] {--ks-y:73%;--ks-size:clamp(48px,9svh,74px)}
+#showreel[data-view=intro] .ks-stage .ks-identity {top:38%;padding-inline:12px}
+#showreel .ks-identity {text-shadow:0 2px 4px #000a,0 8px 25px #0008}
+#showreel .ks-identity .kicker {color:#8fc3ff;font-size:clamp(10px,1.7cqh,13px);letter-spacing:.22em;font-weight:700}
+#showreel[data-view=intro] .ks-identity h1 {
+  font-size:min(8.8vw,11.2cqh,78px);letter-spacing:-.06em;line-height:1;
+  margin:clamp(9px,2.35cqh,22px) 0 0;text-shadow:0 2px 3px #000b,0 5px 12px #0008,0 12px 30px #0007;
+}
+#showreel .ks-identity h1 small {display:block;font-size:.94em;line-height:1.04;margin-top:.04em;color:#d4dce8;letter-spacing:-.055em;font-weight:500}
+#showreel .ks-bio {font-size:clamp(14px,2.5cqh,19px);line-height:1.58;max-width:33em;margin:clamp(10px,2.75cqh,25px) auto 0;text-wrap:balance;color:#edf2fa}
+#showreel .ks-bio-compact {display:none}
+#showreel[data-view=intro] .ks-shade {background:radial-gradient(ellipse 64% 64% at 50% 42%,#0308119e,transparent),linear-gradient(#04091442,#03091144 60%,#0307138a)}
+@container (max-height:620px) {
+ #showreel[data-view=intro] .ks-stage .ks-identity {top:36%}
+ #showreel[data-view=intro]:not([data-failed]) .ks-stage .ks-controls {top:73%;width:clamp(44px,12cqh,62px);height:clamp(44px,12cqh,62px)}
+ #showreel[data-view=intro] .ks-stage .ks-caption {display:none}
+ #showreel .ks-bio {font-size:clamp(13px,3cqh,16px);margin-top:2cqh;line-height:1.42}
+}
+@container (max-height:365px) {
+ #showreel .ks-identity .kicker {font-size:clamp(8px,2.25vw,10px);letter-spacing:.15em}
+ #showreel .ks-bio-full {display:none}
+ #showreel .ks-bio-compact {display:block}
+ #showreel .ks-bio {font-size:clamp(12px,3.2vw,15px);margin-top:3cqh}
+ #showreel[data-view=intro] .ks-stage .ks-identity {top:33%}
+ #showreel[data-view=intro] .ks-identity h1 {font-size:min(9vw,14.7cqh);margin-top:3cqh}
+ #showreel .ks-identity h1 small {font-size:.78em}
+ #showreel[data-view=intro]:not([data-failed]) .ks-stage .ks-controls {top:71%;width:clamp(44px,19cqh,54px);height:clamp(44px,19cqh,54px)}
+}
+@media(max-width:650px),(max-height:440px){
+ #showreel .hero-scroll-cue {bottom:0;width:clamp(26px,8vw,38px);height:clamp(26px,8vw,38px)}
+}
+@media(min-width:1101px){
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .pro-track {width:min(868px,68%)}
+ #professional-showcase .pro-brands {width:min(944px,84%)}
+ #professional-showcase .pro-brand {font-size:clamp(18px,1.55vw,23px);padding-block:14px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-main {gap:13px 21px;padding:18px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-title {font-size:clamp(23px,1.65vw,27px)}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-tools-panel {padding-top:12px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-info {font-size:15px}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links {margin-top:7px}
+ #professional .section-head h2,#personal .collection-title,#university .collection-title {font-size:40px}
+ #personal-showcase .pro-brands {width:min(1090px,94%)}
+ #university-showcase .pro-brands {width:min(978px,94%)}
+}
+/* Personal project index and lightbox */
+#personal-showcase {width:min(1080px,92%);--columns:4}
+#personal-showcase .pro-brands {
+  display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));
+  gap:24px 18px;width:100%;padding:0;overflow:visible;scroll-snap-type:none;
+}
+#personal-showcase .tile-still {aspect-ratio:1;background:#090d13}
+#personal-showcase .tile-still img,#personal-showcase .pro-play img {object-fit:contain}
+#personal-showcase .tile-title {font-size:clamp(15px,1.24vw,18px);line-height:1.35}
+#personal-showcase .pro-track {grid-column:1/-1;min-width:0;width:100%;margin:0 0 10px}
+#personal-showcase .pro-slot:not([data-place=front]),#personal-showcase [hidden] {display:none!important}
+.gallery-filters,.discipline-tabs,.viewer-tools,.software-toggle,.software-menu button {display:flex;align-items:center}
+.gallery-filters {flex-wrap:wrap;gap:6px 18px;margin-bottom:20px;border-bottom:1px solid #a2c3f22b}
+.gallery-filters button,.viewer-tools button {cursor:pointer;color:#bcc9da;background:none;border:0;padding:0;min-height:44px;font:600 14px/1.3 var(--site-font-body)}
+.discipline-tabs {gap:clamp(12px,2vw,26px)}
+.discipline-tabs button {min-height:52px}
+.gallery-filters button[aria-pressed=true],.gallery-filters button:hover,.viewer-tools button:hover,.gallery-filters .gallery-reset {color:var(--accent)}
+.discipline-tabs button[aria-pressed=true] {box-shadow:inset 0 -2px var(--accent)}
+.gallery-results {margin-left:auto;font:500 13px/1.4 var(--site-font-body);color:#abbace}
+.software-picker {position:relative}
+.software-toggle,.software-menu button {gap:10px}
+.software-toggle::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin-right:3px}
+.software-toggle[aria-expanded=true]::after {transform:rotate(225deg)}
+.software-menu {position:absolute;top:100%;right:0;width:min(244px,88vw);max-height:min(360px,46dvh);overflow:auto;overscroll-behavior:contain;border:1px solid #36465b;background:#101720;border-radius:10px;box-shadow:0 12px 30px #0008;z-index:12;padding:5px}
+.software-menu button {width:100%;padding:0 10px;text-align:left;border-radius:5px}
+.software-menu button:is(:hover,[aria-pressed=true]) {background:#1c2b3e}
+.software-picker img {width:21px;height:21px;object-fit:contain}
+.gallery-filters button:focus-visible,.viewer-tools button:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+html.gallery-open,html.gallery-open body {overflow:hidden;overscroll-behavior:none}
+html.gallery-open {scrollbar-gutter:stable}
+#personal-viewer {
+  color:inherit;position:fixed;inset:0;margin:auto;padding:0;width:min(1040px,94vw);max-width:none;
+  max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;
+  border:1px solid #354457;border-radius:16px;background:#0e141c;box-shadow:0 22px 90px #000b;
+}
+#personal-viewer::backdrop {background:#04070dbd;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#personal-showcase .pro-track {margin:0;overflow:clip}
+#personal-showcase .pro-slot .showcase-main {border:0;border-radius:0;box-shadow:none;outline-offset:-3px}
+#personal-showcase .pro-count {display:none}
+#personal-showcase .pro-heading {display:block}
+.viewer-tools {position:sticky;top:0;z-index:9;background:#101822fa;padding:2px 8px 2px 18px;border-bottom:1px solid #ffffff19}
+.viewer-tools button {width:44px;font-size:25px;font-weight:400}
+.viewer-tools .gallery-close {margin-left:12px;font-size:27px}
+.viewer-position {margin-right:auto;color:#b3d3ff;font:600 13px/1.3 var(--site-font-body);font-variant-numeric:tabular-nums}
+@media(max-width:850px){
+ .discipline-tabs {width:100%;justify-content:space-between;gap:6px}
+ .gallery-filters {gap:0 12px;margin-bottom:16px}
+ .gallery-results {margin-left:0;margin-right:auto}
+ .gallery-filters button {font-size:13px}
+}
+@media(max-width:650px){
+ #personal-viewer {width:100vw;max-height:96dvh;border-inline:none;border-radius:12px}
+ .viewer-tools {padding-left:13px}
+ .discipline-tabs button {font-size:clamp(11px,3.25vw,14px);min-height:44px}
+ .gallery-results {font-size:12px}
+ .gallery-filters {gap:0 8px}
+ .software-toggle {max-width:44vw;text-align:left}
+ .software-toggle img {display:none}
+ .software-toggle::after {flex-shrink:0}
+}
+#personal {overflow:visible}
+#personal-showcase {gap:0}
+.gallery-filters {position:relative;z-index:10}
+@media(max-width:980px){
+ .discipline-tabs {width:100%;justify-content:space-between;gap:6px}
+ .gallery-results {margin-left:0;margin-right:auto}
+}
+@media(max-width:390px){
+ .gallery-filters .gallery-reset {font-size:12px}
+ .software-toggle {max-width:39vw;overflow-wrap:anywhere}
+}
+@media(max-width:940px){#personal-showcase {--columns:3}}
+@media(max-width:650px){#personal-showcase {--columns:2} #personal-showcase .pro-brands {gap:16px 12px}}
+
+/* Archive: one year, one strip, one continuously visible project. */
+#university-showcase .archive-year-books {width:min(1080px,94%);margin:20px auto 0}
+#university-showcase .pro-brand[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+ #university-showcase .archive-book {transition:color .25s,background-color .25s,border-color .25s}
+ #university-showcase .showcase-title {transition:color .25s}
+}
+#university-showcase .pro-brands {
+  width:min(1080px,94%);margin-top:10px;overflow-anchor:none;
+  scroll-snap-type:x proximity;overscroll-behavior-x:contain
+}
+#university-showcase .pro-brand {flex:1 0 0;min-width:0}
+#university-showcase .tile-still {aspect-ratio:1}
+#university-showcase :is(.tile-still,.pro-play) img {object-fit:contain}
+#university-showcase .tile-title {font-size:clamp(14px,1.14vw,16px)}
+#university-showcase .pro-track {overflow-anchor:none;margin:18px auto 0}
+#university-showcase .showcase-main {scroll-margin-top:0}
+@media(max-width:900px){
+ #university-showcase .pro-brands {width:100%;padding-inline:4%;scroll-padding-inline:4%;gap:12px}
+ #university-showcase .pro-brand {flex:1 0 clamp(132px,26vw,156px)}
+}
+@media(max-width:650px){
+ #university-showcase .pro-brand {flex:0 0 clamp(122px,35vw,150px)}
+ #university-showcase .tile-title {font-size:13px;overflow-wrap:anywhere}
+ #university-showcase .pro-brands {margin-bottom:10px}
+}
+</style>
 </head>
 <body>
 <div data-sites-preview-theme="custom" id="site-root">
@@ -1952,30 +2597,65 @@ html.document-preview-open body {
 </div>
 </header>
 <main id="top">
-<section aria-labelledby="hero-title" class="hero hero-fullbleed" id="showreel">
-<div aria-hidden="true" class="hero-video" id="hero-video-wrap">
+<section aria-labelledby="hero-title" class="hero hero-fullbleed" id="showreel" data-view="intro" data-project-links="off">
+<div class="ks-stage">
+<div class="hero-video" id="hero-video-wrap" aria-hidden="true">
 <img alt="" class="hero-video-poster" fetchpriority="high" src="images/showreel-poster.webp"/>
-<iframe allow="autoplay; fullscreen; picture-in-picture" data-src="https://player.vimeo.com/video/1117211289?autoplay=1&amp;muted=1&amp;controls=0&amp;loop=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;app_id=122963#t=6s" id="hero-showreel-video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Kieran Schofield showreel"></iframe>
+<iframe id="hero-showreel-video" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>
-<div class="hero-content">
+<div class="ks-shade"></div>
+<div class="ks-identity">
 <div class="kicker">Visual effects · 3D · Compositing</div>
-<h1 id="hero-title">
-  <span class="hero-title-initial">K</span>ieran <span class="hero-title-initial">S</span>chofield
-  <span class="hero-subtitle">VFX Generalist</span>
-</h1>
-<p>VFX Generalist at CHIEF Productions in Manchester, working across commercial visual effects, 3D and compositing.</p>
-<div class="hero-actions" aria-label="Showreel and contact options">
-<button class="hero-action hero-action-primary" id="open-reel" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 10 6-10 6z"/></svg><span>Watch showreel</span></button>
-<a class="hero-action" href="https://vimeo.com/1117211289" rel="noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></svg><span>Watch on Vimeo</span></a>
-<a class="hero-action" href="https://www.linkedin.com/in/kieran-schofield-a59137178/" rel="noreferrer" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="17" rx="2" width="17" x="3.5" y="3.5"/><path d="M8.25 10v6m0-8.5v.1M11.5 16v-6m0 2c0-2.8 4.25-2.8 4.25 0v4"/></svg><span>Contact on LinkedIn</span></a>
+<h1 id="hero-title"><span>K</span>ieran <span>S</span>chofield<small>VFX Generalist</small></h1>
+<p class="ks-bio"><span class="ks-bio-full">VFX Generalist at CHIEF Productions in Manchester, working across commercial visual effects, 3D and compositing.</span><span class="ks-bio-compact">CHIEF Productions · Manchester</span></p>
 </div>
+<button class="ks-center ks-glass" type="button" hidden aria-controls="hero-showreel-video" aria-label="Pause showreel">
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<path class="resume-icon" d="M9 4 28 16 9 28Z"/>
+<path class="pause-icon" d="M7 5h6v22H7zM19 5h6v22h-6z"/>
+</svg>
+</button>
+<div class="ks-controls ks-glass" role="group" aria-label="Showreel controls">
+<button type="button" id="open-reel" aria-label="Play showreel" aria-controls="hero-showreel-video">
+<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 4L20 11L20 25L8 32ZM20 11L32 18L32 18L20 25Z"/></svg>
+</button>
+<div class="ks-picks" role="group" aria-label="Shot breakdown">
+<a href="#personal/silhouette-rotoscoping" title="Rotoscoping &amp; backplate cleanup" aria-label="Rotoscoping &amp; backplate cleanup">Roto &amp; plate cleanup</a>
+<a href="#personal/keentools-facetracking" title="AI-assisted rotoscoping with manual refinement + 2D/3D integration" aria-label="AI-assisted rotoscoping with manual refinement + 2D/3D integration">AI roto + 2D/3D</a>
+<span tabindex="0" title="Greenscreen keying, cleanup, 2D asset integration &amp; reflections" aria-label="Greenscreen keying, cleanup, 2D asset integration &amp; reflections">Nuke keying</span>
+<span tabindex="0" title="3D integration, tracking marker removal" aria-label="3D integration, tracking marker removal">3D + marker removal</span>
+<span tabindex="0" title="Screen replacement &amp; digital makeup/logo integration" aria-label="Screen replacement &amp; digital makeup/logo integration">Screen swap &amp; makeup</span>
+<span tabindex="0" title="3D integration with Unreal Engine &amp; FX" aria-label="3D integration with Unreal Engine &amp; FX">Unreal Engine &amp; FX</span>
+</div>
+<div class="ks-description" hidden></div>
+<div class="ks-transport" inert>
+<output aria-live="off">0:00</output>
+<div class="ks-track">
+<div class="ks-shot"><span hidden></span><a hidden></a></div>
+<input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in showreel" disabled>
+<div class="ks-cuts" aria-hidden="true"></div>
+</div>
+<button type="button" class="ks-sound" aria-label="Mute">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="ks-waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="ks-cross" d="M16 9l6 6m0-6-6 6"/></svg>
+</button>
+<a class="ks-vimeo" href="https://vimeo.com/1117211289" target="_blank" rel="noopener noreferrer" aria-label="View on Vimeo (opens in a new tab)" title="View on Vimeo"><svg aria-hidden="true" class="ks-vimeo-mark" focusable="false" viewBox="0 0 24 24"><path d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></svg></a>
+<button type="button" class="ks-full" title="Fullscreen" aria-label="Enter fullscreen">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg>
+</button>
+</div>
+</div>
+
+<div class="ks-end" hidden>
+<button type="button" class="ks-replay">Replay showreel</button>
+</div>
+<span class="ks-caption" aria-hidden="true">Play showreel</span>
+<button type="button" class="ks-exit ks-glass" aria-label="Back to portfolio" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+</button>
+<div class="ks-message" hidden><span role="status"></span><button type="button" class="ks-retry" hidden>Retry</button> <a class="ks-vimeo" href="https://vimeo.com/1117211289" target="_blank" rel="noopener noreferrer" aria-label="View on Vimeo (opens in a new tab)" title="View on Vimeo"><svg aria-hidden="true" class="ks-vimeo-mark" focusable="false" viewBox="0 0 24 24"><path d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></svg></a></div>
 </div>
 <a aria-label="Scroll to Professional Work" class="hero-scroll-cue" href="#professional"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
 </section>
-<dialog aria-labelledby="reel-dialog-title" class="reel-dialog" id="reel-dialog">
-<div class="reel-dialog-head"><h2 id="reel-dialog-title"><span class="reel-dialog-title-initial">K</span>ieran <span class="reel-dialog-title-initial">S</span>chofield VFX Generalist</h2><button aria-label="Close showreel" class="reel-dialog-close" type="button">×</button></div>
-<div class="reel-dialog-video"><iframe allow="autoplay; fullscreen; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Kieran Schofield showreel — Vimeo"></iframe></div>
-</dialog>
 <dialog aria-labelledby="document-preview-title" class="reel-dialog document-preview-dialog" id="document-preview-dialog">
 <div class="reel-dialog-head"><h2 id="document-preview-title">Development document</h2><button aria-label="Close document preview" class="reel-dialog-close" type="button">×</button></div>
 <div aria-label="Development document pages" class="document-preview-pages" id="document-preview-pages" role="region" tabindex="0"></div>
@@ -2323,11 +3003,20 @@ document.querySelectorAll('.collection-block').forEach(collection => {
 (() => {
   const bar = document.querySelector('.topbar');
   const links = [...document.querySelectorAll('.navlinks a[href^="#"]')].map(a => ({ a, el: document.querySelector(a.getAttribute('href')) })).filter(x => x.el);
-  const setH = () => document.documentElement.style.setProperty('--header-h', bar.offsetHeight + 'px');
+  const setH = () => bar.offsetHeight && document.documentElement.style.setProperty('--header-h', bar.offsetHeight + 'px');
   let ticking = false;
   const spy = () => {
     ticking = false;
+    const highlight = selected => {
+      const index = Math.max(0,links.indexOf(selected));
+      const rail=bar.querySelector('.navlinks');
+      const item=links[index].a;
+      const size=Math.min(52,item.offsetWidth*.58);
+      rail.style.setProperty('--active-x',(item.offsetLeft+(item.offsetWidth-size)/2)+'px');
+      rail.style.setProperty('--active-w',size+'px');
+    };
     if (document.body.classList.contains('about-view')) {
+      highlight(links.find(l=>l.a.hash==='#about'));
       links.forEach(l => l.a.hash === '#about' ? l.a.setAttribute('aria-current', 'page') : l.a.removeAttribute('aria-current'));
       return;
     }
@@ -2336,6 +3025,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     let current = visibleLinks[0];
     visibleLinks.forEach(l => { if (l.el.getBoundingClientRect().top <= line) current = l; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = visibleLinks[visibleLinks.length - 1];
+    highlight(current);
     links.forEach(l => l === current ? l.a.setAttribute('aria-current', 'page') : l.a.removeAttribute('aria-current'));
   };
   const syncAboutView = () => {
@@ -2357,183 +3047,468 @@ document.querySelectorAll('.collection-block').forEach(collection => {
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
   addEventListener('resize', () => { setH(); spy(); });
   setH(); syncAboutView();
+  if('ResizeObserver' in window)new ResizeObserver(()=>{setH();spy()}).observe(bar);
+  document.fonts?.ready.then(()=>{setH();spy()});
 })();
 </script>
 <script>
 (() => {
-  const iframe = document.getElementById('hero-showreel-video');
-  const heroVideo = document.getElementById('hero-video-wrap');
-  const poster = heroVideo?.querySelector('.hero-video-poster');
-  const dialog = document.getElementById('reel-dialog');
-  let dialogFrame = dialog?.querySelector('iframe');
-  const openButton = document.getElementById('open-reel');
-  const closeButton = dialog?.querySelector('.reel-dialog-close');
-  const videoId = '1117211289';
-  const startAt = 6;
-  const endAt = 54;
-  if (!iframe || !heroVideo || !poster || !dialog || !dialogFrame || !openButton || !closeButton) return;
-  poster.onerror = () => {
-    poster.onerror = null;
-    poster.src = 'images/showreel-poster.jpg?v=3';
-  };
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lightboxSource = `https://player.vimeo.com/video/${videoId}?autoplay=1&muted=0&controls=1&title=0&byline=0&portrait=0`;
-  let backgroundPlayer = null;
-  let backgroundLoadQueued = false;
-  let backgroundRequested = false;
-  let backgroundReady = false;
-  let lightboxOpen = false;
-  let lightboxPlayer = null;
-  let vimeoPlayerApiPromise = null;
-  let backgroundRestarting = false;
-  let lastVideoTime = null;
+  'use strict';
+  const root = document.getElementById('showreel');
+  const find = selector => root.querySelector(selector);
+  const stage = find('.ks-stage'), video = find('.hero-video'), iframe = find('iframe');
+  const center=find('.ks-center');
+  const projectLinks=root.dataset.projectLinks==='on';
+  const toggle = find('#open-reel'), close = find('.ks-exit'), sound = find('.ks-sound');
+  const bar = find('.ks-transport'), seek = find('input'), clock = find('output');
+  const full = find('.ks-full'), msg = find('.ks-message'), poster = find('img');
+  const endCard=find('.ks-end'), replay=find('.ks-replay');
+  replay.onclick=()=>{start(true);toggle.focus({preventScroll:true})};
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let unavailable=false, player, ready=false, active=false, muted=false, inView=true, dragging=false;
+  let idleTimer, timeout, sequence=0, glyphFrame, amount=0, restarting=false;
+  const format = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+  const nativeFull = () => (document.fullscreenElement || document.webkitFullscreenElement) === stage;
+  const theatre=()=>document.documentElement.classList.contains('ks-theatre');
+  const inFull = () => nativeFull() || theatre();
+  poster.onerror = () => { poster.onerror=null; poster.src = 'images/showreel-poster.jpg?v=3'; };
+  const action = promise => Promise.resolve(promise).catch(()=>{});
+  function message(text) {
+    msg.hidden=!text;
 
-  const loadVimeoPlayerAPI = () => {
-    if (window.Vimeo?.Player) return Promise.resolve(window.Vimeo.Player);
-    if (vimeoPlayerApiPromise) return vimeoPlayerApiPromise;
-    vimeoPlayerApiPromise = new Promise((resolve, reject) => {
-      const playerScript = document.createElement('script');
-      playerScript.src = 'https://player.vimeo.com/api/player.js';
-      playerScript.async = true;
-      playerScript.onload = () => {
-        if (window.Vimeo?.Player) resolve(window.Vimeo.Player);
-        else reject(new Error('The Vimeo Player API loaded without its Player constructor.'));
-      };
-      playerScript.onerror = () => reject(new Error('Unable to load the Vimeo Player API.'));
-      document.head.append(playerScript);
-    });
-    return vimeoPlayerApiPromise;
-  };
+    find('.ks-retry').hidden=!unavailable;
 
-  const restartBackground = () => {
-    if (!backgroundPlayer || !backgroundReady || backgroundRestarting) return;
-    backgroundRestarting = true;
-    backgroundPlayer.setCurrentTime(startAt)
-      .then(() => backgroundPlayer.play())
-      .then(() => heroVideo.classList.add('is-playing'))
-      .catch(error => console.error('Unable to restart the background showreel.', error))
-      .finally(() => { backgroundRestarting = false; });
-  };
-  const resumeBackground = () => {
-    if (!backgroundPlayer || !backgroundReady) return;
-    backgroundPlayer.play()
-      .then(() => heroVideo.classList.add('is-playing'))
-      .catch(error => console.error('Unable to resume the background showreel.', error));
-  };
-  const loadBackground = () => {
-    if (reduceMotion || lightboxOpen || backgroundRequested) return;
-    backgroundRequested = true;
-    iframe.src = iframe.dataset.src;
-    loadVimeoPlayerAPI()
-      .then(Player => {
-        backgroundPlayer = new Player(iframe);
-        backgroundPlayer.on('timeupdate', ({ seconds }) => {
-          if (seconds >= endAt) restartBackground();
-          if (seconds >= startAt && seconds < endAt && lastVideoTime !== null && seconds > lastVideoTime + 0.15) {
-            heroVideo.classList.add('is-playing');
-          }
-          lastVideoTime = seconds;
-        });
-        backgroundPlayer.on('pause', () => {
-          lastVideoTime = null;
-          if (!lightboxOpen) resumeBackground();
-        });
-        backgroundPlayer.on('ended', restartBackground);
-        return backgroundPlayer.ready()
-          .then(() => {
-            backgroundReady = true;
-            restartBackground();
-          });
-      })
-      .catch(error => console.error('Unable to initialize the background showreel.', error));
-  };
-  const queueBackgroundLoad = () => {
-    if (reduceMotion || !poster.complete || backgroundLoadQueued || backgroundRequested) return;
-    backgroundLoadQueued = true;
-    const loadWhenIdle = () => {
-      backgroundLoadQueued = false;
-      if (lightboxOpen) return;
-      loadBackground();
-    };
-    window.setTimeout(() => {
-      if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(loadWhenIdle, { timeout: 2500 });
-      } else {
-        loadWhenIdle();
-      }
-    }, 1200);
-  };
-  poster.addEventListener('load', queueBackgroundLoad, { once: true });
-  poster.addEventListener('error', () => {
-    console.error('Unable to load the local showreel poster.');
-    poster.classList.add('is-error');
-    queueBackgroundLoad();
-  }, { once: true });
-  if (poster.complete) {
-    if (poster.naturalWidth) queueBackgroundLoad();
-    else {
-      console.error('The local showreel poster failed to load.');
-      queueBackgroundLoad();
+    msg.querySelector('span').textContent=text || '';
+    if(active)wake();
+  }
+  let keyboardFocus=false, holding=false;
+  function wake() {
+    stage.classList.remove('ks-idle');
+    clearTimeout(idleTimer);
+    if(root.dataset.view==='playing') idleTimer=setTimeout(()=>{
+      if(root.dataset.view==='playing' && !dragging && !holding && msg.hidden && description.hidden &&
+          !(keyboardFocus && stage.querySelector(':focus-visible'))) stage.classList.add('ks-idle');
+    },1600);
+  }
+  // Morph the two halves of the play triangle into parallel pause strokes.
+  const playPath=[8,4,20,11,20,25,8,32,20,11,32,18,32,18,20,25];
+  const pausePath=[7,5,14,5,14,31,7,31,22,5,29,5,29,31,22,31];
+  function morph(goal) {
+    cancelAnimationFrame(glyphFrame);
+    const from=amount,start=performance.now();
+    function step(now) {
+      const k=reduced ? 1 : Math.min(1,(now-start)/420);
+      amount=from+(goal-from)*k*k*(3-2*k);
+      const a=playPath.map((v,i)=>v+(pausePath[i]-v)*amount);
+      find('#open-reel path').setAttribute('d','M'+a.slice(0,8).join(' ')+'ZM'+a.slice(8).join(' ')+'Z');
+      if(k<1) glyphFrame=requestAnimationFrame(step);
+    }
+    glyphFrame=requestAnimationFrame(step);
+  }
+  let centerTimer;
+  function view(mode) {
+    const playing=mode==='playing';
+    active=mode!=='intro';
+    if(root.dataset.view!==mode) morph(playing?1:0);
+    root.dataset.view=mode;
+    describe(null);
+    endCard.hidden=mode!=='ended';
+    clearTimeout(centerTimer);
+    center.classList.remove('is-faded');
+    center.hidden=mode!=='playing' && mode!=='paused';
+    // Keep the centre clear once playback starts, even when the mouse moves.
+    if(playing)centerTimer=setTimeout(()=>center.classList.add('is-faded'),500);
+    center.setAttribute('aria-label',playing?'Pause showreel':'Resume showreel');
+    if (!playing) document.dispatchEvent(new Event('ks-reel-stop'));
+    document.body.classList.toggle('ks-active',active);
+    bar.inert=!active;
+    placeShots();
+    close.hidden=!active;
+    toggle.setAttribute('aria-label',playing?'Pause showreel':active?'Resume showreel':'Play showreel');
+    wake();
+  }
+  // A seek to the preview offset can fire even if Vimeo never decodes a frame.
+  let lastTime = null, playing = false, stallTimer, previewRun = 0;
+  function coverPlayer() {
+    clearTimeout(stallTimer);
+    previewRun = 0;
+    lastTime = null;
+    playing = false;
+    video.classList.remove('is-playing');
+  }
+  function preview() {
+    if(!ready || active || unavailable)return;
+    if(reduced || document.hidden || !inView){action(player.pause());return;}
+    action(player.setMuted(true));
+    action(player.play());
+  }
+  function reset(focus=true) {
+    coverPlayer();
+    seek.disabled=true;
+    sound.disabled=false;
+    ++sequence;
+    clearTimeout(timeout);
+    dragging=false;
+    message('');
+    if(inFull())leaveFull();
+    view('intro');
+    document.dispatchEvent(new Event('ks-reel-reset'));
+    if(focus){window.scrollTo({top:0,behavior:'instant'});toggle.focus({preventScroll:true});}
+    if(!ready)return;
+    action(player.setMuted(true));
+    if(!reduced && inView && !document.hidden){
+      action(player.setCurrentTime(6));
+      preview();
+    }else{
+      action(player.pause());
+      video.classList.remove('is-playing');
     }
   }
-
-  openButton.addEventListener('click', () => {
-    lightboxOpen = true;
-    dialogFrame.src = lightboxSource;
-    dialog.showModal();
-    loadVimeoPlayerAPI()
-      .then(Player => {
-        if (!dialog.open || !lightboxOpen) return;
-        const player = new Player(dialogFrame);
-        lightboxPlayer = player;
-        return player.ready().then(() => {
-          if (!dialog.open || !lightboxOpen) {
-            return Promise.resolve(player.pause())
-              .catch(error => console.error('Unable to pause the closed showreel pop-out.', error))
-              .then(() => Promise.resolve(player.unload()))
-              .catch(error => console.error('Unable to unload the closed showreel pop-out.', error));
-          }
-        });
-      })
-      .catch(error => console.error('Unable to initialize the showreel pop-out.', error));
-    closeButton.focus({ preventScroll: true });
-  });
-  const stopLightbox = () => {
-    if (!lightboxOpen && !lightboxPlayer && !dialogFrame.hasAttribute('src')) return;
-    const player = lightboxPlayer;
-    lightboxPlayer = null;
-    const closedFrame = dialogFrame;
-    closedFrame.removeAttribute('src');
-    dialogFrame = closedFrame.cloneNode(false);
-    closedFrame.replaceWith(dialogFrame);
-    lightboxOpen = false;
-    if (player) {
-      Promise.resolve()
-        .then(() => player.pause())
-        .catch(error => console.error('Unable to pause the showreel pop-out.', error))
-        .then(() => player.unload())
-        .catch(error => console.error('Unable to unload the showreel pop-out.', error));
+  function fail() {
+    clearTimeout(timeout);
+    ++sequence;
+    coverPlayer();
+    unavailable=true;
+    if(ready)action(player.pause());
+    video.classList.remove('is-playing');
+    if(inFull())leaveFull();
+    view('intro');
+    toggle.setAttribute('aria-label','Retry showreel');
+    root.dataset.failed='true';
+    message('Vimeo unavailable');
+  }
+  function showMute(value){
+    muted=value;
+    sound.classList.toggle('ks-muted',muted);
+    sound.setAttribute('aria-label',muted?'Unmute':'Mute');
+  }
+  function start(fresh) {
+    if(unavailable){
+      delete root.dataset.failed;
+      unavailable=false;
+      if(!ready){
+        message('Reconnecting…');
+        window.location.reload();
+        return;
+      }
     }
-    if (backgroundReady) resumeBackground();
-    else queueBackgroundLoad();
-  };
-  const closeLightbox = () => {
-    if (dialog.open) dialog.close();
-    stopLightbox();
-  };
-  closeButton.addEventListener('click', closeLightbox);
-  dialog.addEventListener('close', stopLightbox);
-  dialog.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && dialog.open) {
-      event.preventDefault();
-      closeLightbox();
+    clearTimeout(timeout);
+    const ticket=++sequence;
+    if(fresh){
+      coverPlayer();
+      matchShot(0);
+      toggle.setAttribute('aria-label','Pause showreel');
+      window.scrollTo({top:0,behavior:'instant'});
+      showMute(false);
+      clock.textContent='0:00';
+      seek.value=0;
+      seek.style.setProperty('--played','0%');
     }
+    document.dispatchEvent(new Event('ks-reel-start'));
+    view('playing');
+    message('');
+    timeout=setTimeout(()=>{if(ticket===sequence && active)fail()},9500);
+    if(!ready){message('Connecting to Vimeo…');return;}
+    // Send in the same user gesture so mobile browsers can authorise sound.
+    if(fresh)action(player.setCurrentTime(0));
+    player.setMuted(muted).catch(()=>{if(active && ticket===sequence)showMute(true)});
+    player.play().then(()=>{
+      if(ticket!==sequence || !active)return;
+      playing=true;
+      message('');
+      player.getMuted().then(m=>{if(ticket===sequence)showMute(m)}).catch(()=>{});
+    }).catch(()=>{if(ticket===sequence)fail()});
+  }
+  document.addEventListener('ks-project-start',()=>{
+    if(active && root.dataset.view==='playing')pause();
   });
-  dialog.addEventListener('cancel', event => {
+  function pause(){
+    clearTimeout(stallTimer);
+    ++sequence;
+    clearTimeout(timeout);
+    if(!ready){reset();return}
+    view('paused');
+    action(player.pause());
+  }
+  function change() {
+    if(!active || root.dataset.view==='ended')start(true);
+    else if(root.dataset.view==='playing')pause();
+    else start(false);
+  }
+  center.onclick=toggle.onclick=event=>{
     event.preventDefault();
-    closeLightbox();
+    change();
+  };
+  toggle.addEventListener('keydown',event=>{
+    if(event.code==='Space' && !event.repeat){ event.preventDefault(); toggle.click(); }
   });
-  dialog.addEventListener('click', event => { if (event.target === dialog) closeLightbox(); });
+  find('.ks-retry').onclick=()=>start(true);
+  close.onclick=()=>reset();
+  sound.onclick=()=>{
+    if(!ready)return;
+    const target=!muted;
+    player.setMuted(target).then(()=>showMute(target)).catch(()=>message('Use your device volume controls.'));
+  };
+  const strip=find('.ks-picks');
+  const shots=Array.from(strip.children);
+  const picks=shots.filter(el=>el.hash);
+  const description=find('.ks-description');
+  function describe(item){
+    description.hidden=!item;
+    if(active)wake();
+    description.textContent=item?.title||'';
+  }
+  for(const item of shots){
+    item.addEventListener('focus',()=>describe(item));
+    item.addEventListener('blur',()=>describe(null));
+    item.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')describe(item)});
+    item.addEventListener('pointerleave',()=>describe(null));
+    if(!item.hash)item.addEventListener('click',()=>describe(item));
+  }
+  const normalise=value=>value.toLowerCase().replace(/^(?:shot|clip)\s*\d+\s*[:.–—-]\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const controls=find('.ks-controls'), cuts=find('.ks-cuts');
+  const shotLink=find('.ks-shot a'), shotText=find('.ks-shot span');
+  function placeShots(){
+    if(!projectLinks){
+      strip.hidden=description.hidden=true;
+      return;
+    }
+    const target=active?controls:stage;
+    if(strip.parentElement!==target)target.append(strip,description);
+  }
+  placeShots();
+  let chapters=[], duration=0, currentShot=null;
+  function drawCuts(){
+    if(!projectLinks)return;
+    controls.toggleAttribute('data-timed',Boolean(chapters.length && duration));
+    cuts.replaceChildren();
+    for(const c of chapters){
+      if(c.startTime<=0 || c.startTime>=duration)continue;
+      const tick=document.createElement('i');
+      tick.style.left=100*c.startTime/duration+'%';
+      cuts.append(tick);
+    }
+  }
+  function matchShot(seconds){
+    if(!projectLinks)return;
+    const chapter=chapters.filter(c=>c.startTime<=seconds).at(-1);
+    if(chapter===currentShot)return;
+    currentShot=chapter;
+    shotLink.hidden=shotText.hidden=true;
+    if(!chapter){for(const shot of shots)shot.removeAttribute('aria-current');return}
+    const name=normalise(chapter.title);
+    const numbered=name.match(/^(?:shot |clip )?0?([1-6])$/);
+    const named={'silhouette rotoscoping':0,'keentools facetracking':1};
+    const item=shots[named[name]] || shots.find(el=>[el.title,el.textContent].some(t=>normalise(t)===name)) ||
+      (numbered?shots[Number(numbered[1])-1]:null);
+    for(const shot of shots){
+      if(shot===item)shot.setAttribute('aria-current','true');
+      else shot.removeAttribute('aria-current');
+    }
+    const project=item?.hash ? item : null;
+    const label=item?.textContent || (/\b(keying|greenscreen|green screen)\b/.test(name)?'Nuke keying':chapter.title);
+    const target=project?shotLink:shotText;
+    if(project)shotLink.href=project.hash;
+    target.textContent=label;
+    target.title=item?.title||chapter.title;
+    target.setAttribute('aria-label',target.title);
+    target.hidden=false;
+  }
+  async function visit(anchor){
+    if(!active || !ready)return;
+    const time=Number(seek.value)||0;
+    pause();
+    describe(null);
+    if(inFull())await leaveFull();
+    document.dispatchEvent(new CustomEvent('ks-visit',{detail:{hash:anchor.hash,time,label:format(time)}}));
+  }
+  shotLink.addEventListener('focus',()=>describe(shotLink));
+  shotLink.addEventListener('blur',()=>describe(null));
+  for(const a of [...picks,shotLink])a.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){
+    e.preventDefault();
+    describe(null);
+    if(active)visit(a);
+    else document.dispatchEvent(new CustomEvent('ks-visit',{detail:{hash:a.hash,fromIntro:true}}));
+  }};
+  document.addEventListener('ks-resume',e=>{
+    if(!ready)return;
+    window.scrollTo({top:0,behavior:'instant'});
+    inView=true;
+    action(player.setCurrentTime(e.detail));
+    showTime(e.detail);
+    start(false);
+    toggle.focus({preventScroll:true});
+  });
+  function showTime(s){
+    matchShot(s);
+    seek.value=s;
+    seek.style.setProperty('--played',Math.min(100,100*s/(Number(seek.max)||1))+'%');
+    clock.textContent=format(s);
+    seek.setAttribute('aria-valuetext',format(s)+' of '+format(Number(seek.max)));
+  }
+  seek.oninput=()=>{dragging=true;showTime(Number(seek.value));wake()};
+  seek.onchange=()=>{
+    const t=Number(seek.value);
+    dragging=false;
+    if(ready)action(player.setCurrentTime(t));
+    wake();
+  };
+  seek.onpointercancel=()=>{dragging=false;wake()};
+
+  function syncFull(){
+    stage.toggleAttribute('data-expanded',inFull());
+    const label=inFull()?'Exit fullscreen':'Enter fullscreen';
+    full.setAttribute('aria-label',label);
+    full.title=label;
+    full.querySelector('path').setAttribute('d',inFull()?'M3 10h7V3m4 0v7h7M3 14h7v7m4 0v-7h7':'M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5');
+
+    wake();
+  }
+  function leaveFull(){
+    document.documentElement.classList.remove('ks-theatre');
+    const exiting=nativeFull()?action((document.exitFullscreen||document.webkitExitFullscreen).call(document)):null;
+    syncFull();
+    return exiting;
+  }
+  async function switchFull(){
+    if(inFull()){leaveFull();return}
+    const request=stage.requestFullscreen || stage.webkitRequestFullscreen;
+    if(request){
+      try{await request.call(stage);if(nativeFull()){syncFull();return}}catch{}
+    }
+    // Keep the custom controls usable in embedded browsers without element fullscreen.
+    if(active){
+      document.documentElement.classList.add('ks-theatre');
+      syncFull();
+    }
+  }
+  full.onclick=switchFull;
+  for(const event of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(event,syncFull);
+  window.addEventListener('resize',wake);
+  const controlSelector='button,a,input,.ks-glass,.ks-message,.ks-picks,.ks-description,.ks-end';
+  let startedOnControl=false;
+  stage.addEventListener('pointerdown',event=>{
+    startedOnControl=!!event.target.closest(controlSelector);
+    keyboardFocus=false;
+    holding=true;
+    wake();
+  },{passive:true});
+  for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,()=>{
+    if(holding){holding=false;wake()}
+  },{passive:true});
+  stage.addEventListener('focusin',()=>{keyboardFocus=!!stage.querySelector(':focus-visible');wake()});
+  for(const event of ['pointermove','focusout','touchstart'])stage.addEventListener(event,wake,{passive:true});
+  stage.addEventListener('pointerleave',wake);
+  stage.addEventListener('click',e=>{
+    if(!e.target.closest('.ks-picks'))describe(null);
+    // A drag released outside a control may dispatch its click on the stage.
+    const fromControl=startedOnControl;
+    startedOnControl=false;
+    if(e.defaultPrevented || fromControl || dragging || root.dataset.view==='ended' ||
+       e.target.closest(controlSelector))return;
+    change();
+  });
+  document.addEventListener('keydown',e=>{
+    if(!active || (!inFull()&&!inView))return;
+    if(!inFull() && e.target.closest('button,a,input,textarea,select,[tabindex]') && !stage.contains(e.target))return;
+    keyboardFocus=true;
+    wake();
+    if(e.key==='Escape'&&theatre()){e.preventDefault();leaveFull();return}
+    if(e.key==='Escape'&&!inFull()){e.preventDefault();reset();return}
+    if(root.dataset.view==='ended')return;
+    if(e.altKey||e.ctrlKey||e.metaKey||e.target===seek)return;
+    if((e.code==='Space'&&!e.target.closest('button,a'))||e.key.toLowerCase()==='k'){e.preventDefault();change()}
+    if(e.key.toLowerCase()==='m'&&ready)sound.click();
+    if(['ArrowLeft','ArrowRight'].includes(e.key)&&ready&&!seek.disabled){
+      e.preventDefault();action(player.setCurrentTime(Math.max(0,Math.min(+seek.max,+seek.value+(e.key==='ArrowLeft'?-5:5)))));
+    }
+  });
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+    inView=entries[0].intersectionRatio>0.2;
+    stage.classList.toggle('ks-outside',!inView&&!inFull());
+    if(!inView && active && !inFull() && root.dataset.view==='playing')pause();
+    else if(!active)preview();
+  },{threshold:[0,.2,.25]}).observe(root);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden && active && root.dataset.view==='playing')pause();
+    else if(!active)preview();
+  });
+  function connect(){
+    if(player)return;
+    const id='1117211289';
+    iframe.src='https://player.vimeo.com/video/'+id+'?autoplay='+(reduced?'0':'1')+'&muted=1&controls=0&playsinline=1&loop=0&title=0&byline=0&portrait=0&app_id=122963#t=6s';
+    try{player=new Vimeo.Player(iframe)}catch{fail();return}
+    player.on('timeupdate',({seconds,duration:total})=>{
+      if(total>0 && total!==duration){duration=total;drawCuts()}
+      if(!ready || unavailable)return;
+      const advanced = lastTime !== null && seconds > lastTime && seconds - lastTime < 1.5;
+      previewRun = advanced && playing ? previewRun + seconds - lastTime : 0;
+      lastTime = seconds;
+      if (!active && previewRun < 2 && !video.classList.contains('is-playing')) return;
+      if (playing && advanced && (active || !reduced)) {
+        clearTimeout(timeout);
+        video.classList.add('is-playing');
+        clearTimeout(stallTimer);
+        stallTimer = setTimeout(() => {
+          if (!active) coverPlayer();
+          else if (root.dataset.view === 'playing' && !dragging && inView && !document.hidden) fail();
+        }, 9500);
+      }
+      if(active){
+        if(duration>0){seek.max=duration;seek.disabled=false}
+        if(!dragging)showTime(seconds);
+      }else if(seconds>=54 && !restarting && inView && !reduced){
+        restarting=true;
+        action(player.setCurrentTime(6)).finally(()=>{restarting=false});
+      }
+    });
+    player.on('bufferstart',()=>{if(!active)coverPlayer()});
+    player.on('ended',()=>{
+      if(active){
+        ++sequence;
+        clearTimeout(timeout);
+        coverPlayer();
+        message('');
+        view('ended');
+        if(inView || inFull())replay.focus({preventScroll:true});
+      }
+      else if(inView&&!reduced){action(player.setCurrentTime(6));preview()}
+    });
+    player.on('pause',()=>{
+      if(active&&root.dataset.view==='playing'&&ready){
+        const at=sequence;
+        player.getPaused().then(still=>{if(still&&active&&sequence===at)view('paused')}).catch(()=>{});
+      }
+    });
+    player.on('playing',()=>{playing=true});
+    player.on('play',()=>{
+      playing=true;
+      if((!active && (reduced||!inView||document.hidden)))action(player.pause());
+    });
+    player.on('error', e => {
+      if (['getChapters','getMuted','setMuted','getPaused'].includes(e.method)) return;
+      if (!active) coverPlayer();
+      else fail();
+    });
+    player.ready().then(()=>{
+      ready=true;unavailable=false;
+      if(projectLinks && player.getChapters)player.getChapters().then(list=>{chapters=list.filter(c=>Number.isFinite(c.startTime)&&c.startTime>=0&&c.title).sort((a,b)=>a.startTime-b.startTime);
+        drawCuts();matchShot(Number(seek.value))}).catch(()=>{});
+      delete root.dataset.failed;
+      message('');
+      if(active)start(true);else {toggle.setAttribute('aria-label','Play showreel');preview()}
+    }).catch(fail);
+  }
+  // Leave a direct route to the reel when an embed or the SDK is unavailable.
+  setTimeout(()=>{if(!ready && !active && !unavailable){fail()}},10000);
+  if(window.Vimeo?.Player)connect();
+  else {
+    const sdk=document.createElement('script');
+    sdk.src='https://player.vimeo.com/api/player.js';
+    sdk.onload=connect;
+    sdk.onerror=fail;
+    document.head.append(sdk);
+  }
 })();
 </script>
 <script>
@@ -2550,7 +3525,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
 })();
 </script>
 <script>
-/* Always-on project features: each portfolio section has a default selection and a slow carousel. */
+/* Portfolio project decks and media viewers. */
 (() => {
   const clean = value => (value || '').replace(/\s+/g, ' ').trim();
   const slug = value => value.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -2826,9 +3801,8 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     documentPreviewClose.focus({ preventScroll: true });
   }
   function makeFeature(id, label, mount, records, options = {}) {
-    const root = node('section', 'project-showcase');
-    root.id = id;
-    root.setAttribute('aria-label', `${label} selected project and collection`);
+    if (!options.deck) return makeProjectDeck(id,label,mount,records,options);
+    const professional = id === 'professional-showcase';
     const main = node('div', 'showcase-main');
     const visual = node('div', 'showcase-visual');
     const stage = node('div', 'showcase-stage');
@@ -2844,72 +3818,31 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     nextMedia.setAttribute('aria-label', 'Next project media');
     const mediaCount = node('span', 'showcase-media-count');
     mediaPicker.append(previousMedia, mediaRail, nextMedia, mediaCount);
-    const projectPicker = node('div', 'showcase-project-picker');
-    projectPicker.setAttribute('role', 'group');
-    projectPicker.setAttribute('aria-label', `${label} project navigation`);
-    const previousProject = node('button', '', '‹‹');
-    previousProject.type = 'button';
-    previousProject.setAttribute('aria-label', 'Previous project');
-    const nextProject = node('button', '', '››');
-    nextProject.type = 'button';
-    nextProject.setAttribute('aria-label', 'Next project');
     const links = node('div', 'showcase-links');
-    const projectCenter = node('div', 'showcase-project-center');
-    projectCenter.append(links);
-    projectPicker.append(previousProject, projectCenter, nextProject);
     const info = node('aside', 'showcase-info');
     const title = node('h3', 'showcase-title');
     const subtitle = node('p', 'showcase-subtitle');
-    const rule = node('div', 'showcase-rule');
     const overviewLabel = node('div', 'showcase-label', 'Project notes');
     const overview = node('p', 'showcase-overview');
     const facts = node('div', 'showcase-facts');
-    const collection = node('section', 'showcase-collection');
-    const railWrap = node('div', 'showcase-rail-wrap');
-    const rail = node('div', 'showcase-rail');
-    rail.id = `${id}-rail`;
-    rail.setAttribute('aria-label', `${label} projects`);
-    rail.setAttribute('tabindex', '0');
-    const previousCollection = node('button', 'showcase-rail-arrow showcase-rail-arrow--previous', '‹');
-    previousCollection.type = 'button';
-    previousCollection.setAttribute('aria-label', `Scroll ${label} collection left`);
-    previousCollection.setAttribute('aria-controls', rail.id);
-    const nextCollection = node('button', 'showcase-rail-arrow showcase-rail-arrow--next', '›');
-    nextCollection.type = 'button';
-    nextCollection.setAttribute('aria-label', `Scroll ${label} collection right`);
-    nextCollection.setAttribute('aria-controls', rail.id);
-    const updateCollectionArrows = () => {
-      const maxScroll = rail.scrollWidth - rail.clientWidth;
-      const hasOverflow = maxScroll > 2;
-      collection.classList.toggle('has-horizontal-overflow', hasOverflow);
-      previousCollection.disabled = !hasOverflow || rail.scrollLeft <= 2;
-      nextCollection.disabled = !hasOverflow || rail.scrollLeft >= maxScroll - 2;
-    };
-    previousCollection.addEventListener('click', () => rail.scrollBy({
-      left: -Math.max(160, rail.clientWidth * .8),
-      behavior: motionReduced ? 'auto' : 'smooth'
-    }));
-    nextCollection.addEventListener('click', () => rail.scrollBy({
-      left: Math.max(160, rail.clientWidth * .8),
-      behavior: motionReduced ? 'auto' : 'smooth'
-    }));
-    rail.addEventListener('scroll', updateCollectionArrows, { passive: true });
-    window.addEventListener('resize', updateCollectionArrows, { passive: true });
     const toolsPanel = node('section', 'showcase-tools-panel');
     toolsPanel.setAttribute('aria-label', 'Software and tools used');
     const toolsTitle = node('h4', 'showcase-tools-title', 'Software / tools');
     const toolsList = node('div', 'showcase-tools-list');
     const toolsNotes = node('p', 'showcase-tools-notes');
     toolsPanel.append(toolsTitle, toolsList, toolsNotes);
-    railWrap.append(rail, previousCollection, nextCollection);
-    collection.append(railWrap);
-    visual.append(stage, mediaPicker, projectPicker);
-    info.append(title, subtitle, rule);
+    const heading = node('div', 'pro-heading');
+    const count = node('span','pro-count');
+    heading.append(count,title,subtitle);
+    links.setAttribute('role','group');
+    links.setAttribute('aria-label',professional ? 'Official releases' : 'Project links');
+    visual.append(stage,mediaPicker,links);
     if (!options.hideOverview) info.append(overviewLabel, overview);
     info.append(facts);
-    main.append(visual, info, toolsPanel);
-    root.append(main, collection);
-    mount.replaceWith(root);
+    main.append(heading,visual,info,toolsPanel);
+    main.setAttribute('aria-roledescription','slide');
+    main.setAttribute('role','group');
+    main.setAttribute('tabindex','0');
 
     const factBoxes = [];
     const secondFact = options.secondFact || 'date';
@@ -2918,17 +3851,16 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       const box = node('div', 'showcase-fact');
       const value = node('p', 'showcase-contribution', 'Details to be added');
       box.append(node('span', '', labelText), value);
-      facts.append(box);
+      if (professional && labelText === 'My role') facts.prepend(box);
+      else facts.append(box);
       factBoxes.push(box);
       return value;
     });
 
     const state = {
-      root, stage, mediaPicker, mediaRail, mediaCount, previousMedia, nextMedia,
-      projectPicker, previousProject, nextProject,
-      title, subtitle, overview, factEls, links, rail, toolsList, toolsNotes,
-      records: [...records], selected: null, media: [], mediaIndex: 0, visible: false,
-      manuallyPaused: false, timer: null, buttons: new Map(), options
+      main, stage, mediaPicker, mediaRail, mediaCount, previousMedia, nextMedia,
+      title, subtitle, overview, factEls, links, toolsList, toolsNotes,
+      selected: null, media: [], mediaIndex: 0
     };
 
     function renderTools(value) {
@@ -2978,8 +3910,13 @@ document.querySelectorAll('.collection-block').forEach(collection => {
         if (match) return `images/skills/${match[1]}`;
         return '';
       };
+      if (!professional) state.tileTools=[];
       tools.forEach(tool => {
         const iconSource = iconFor(tool.name);
+        if (!professional && iconSource && !/pexels/i.test(tool.name) &&
+            !state.tileTools.some(item=>item.src===iconSource)) {
+          state.tileTools.push({name:tool.name,src:iconSource});
+        }
         const row = node('div', iconSource ? 'showcase-tool' : 'showcase-tool showcase-tool--no-icon');
         if (iconSource) {
           const icon = node('span', 'showcase-tool-icon');
@@ -3020,9 +3957,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     }
     function renderMediaPicker() {
       mediaRail.replaceChildren();
-      const hasSingleVideo = state.media.length === 1
-        && ['youtube', 'video', 'instagram', 'vimeo'].includes(state.media[0].type);
-      mediaPicker.hidden = state.media.length < 2 && !hasSingleVideo;
+      mediaPicker.hidden = state.media.length < 2;
       if (mediaPicker.hidden) return;
       const platformCounts = new Map();
       const platformIndexes = new Map();
@@ -3104,7 +4039,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       } else {
         if (record.youtube) items.push({ src: record.youtube, type: 'youtube' });
         if (record.vimeo) items.push({ src: record.vimeo, type: 'vimeo', poster: record.image || '', externalHref: record.vimeoExternal });
-        if (record.instagram) items.push({ src: record.instagram, type: 'instagram', poster: record.image || '' });
+        if (record.instagram && (!professional || !items.length)) items.push({ src: record.instagram, type: 'instagram', poster: record.image || '' });
         if (!items.length && record.image) items = [{ src: record.image, type: 'image', alt: record.imageAlt || `${record.title} project still` }];
       }
       if (!items.length) { placeholderMedia(); return; }
@@ -3114,13 +4049,54 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       stage.replaceChildren();
       if (item.type === 'youtube' || (item.type === 'vimeo' && !item.externalHref)) {
         const frame = node('iframe');
-        frame.src = item.src;
+        const source = new URL(item.src, document.baseURI);
+        if (item.type === 'youtube') source.searchParams.set('enablejsapi', '1');
+        frame.addEventListener('load',()=>{
+          const send=payload=>frame.contentWindow?.postMessage(JSON.stringify(payload),source.origin);
+          if(item.type==='youtube'){
+            send({event:'listening'});
+            send({event:'command',func:'addEventListener',args:['onStateChange']});
+          } else send({method:'addEventListener',value:'play'});
+        });
+        frame.src = source.href;
         frame.title = `${mediaTitle} — ${item.type === 'vimeo' ? 'Vimeo' : 'YouTube'} video`;
         frame.loading = 'lazy';
         frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         frame.setAttribute('allowfullscreen', '');
         frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        stage.append(frame);
+        if (item.type === 'youtube') {
+          const play = node('button', 'pro-play');
+          play.type = 'button';
+          play.setAttribute('aria-label', `Play ${mediaTitle} on YouTube`);
+          const poster = node('img');
+          poster.loading = 'lazy';
+          poster.alt = '';
+          const still = 'https://img.youtube.com/vi/' + youtubeVideoId(item.src) + '/hqdefault.jpg';
+          if(!professional){
+            const wide=still.replace('hqdefault','maxresdefault');
+            const fallback=()=>setImageSource(poster,card._thumb);
+            poster.onload=()=>{
+              if(poster.src===wide && poster.naturalWidth<320) fallback();
+            };
+            setImageSource(poster,wide,fallback);
+          } else setImageSource(poster, record.image || (state.mediaIndex === 0 && card?._thumb) || still, () => {
+            poster.onerror = () => poster.remove();
+            poster.src = still;
+          });
+          play.append(poster);
+          play.addEventListener('click', () => {
+            options.deck.manuallyPaused = true;
+            options.deck.stop();
+            options.deck.remember();
+            document.dispatchEvent(new CustomEvent('ks-project-start',{detail:options.deck}));
+            source.searchParams.set('autoplay','1');
+            frame.src = source.href;
+            frame.loading = 'eager';
+            stage.replaceChildren(frame);
+            frame.focus({preventScroll:true});
+          });
+          stage.append(play);
+        } else stage.append(frame);
       } else if (item.type === 'instagram' || item.type === 'vimeo') {
         const platform = item.type === 'vimeo' ? 'Vimeo' : 'Instagram';
         const link = node('a', 'showcase-external-link');
@@ -3131,6 +4107,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
         const poster = node('img');
         poster.alt = '';
         poster.decoding = 'async';
+        poster.loading = 'lazy';
         if (item.poster) setImageSource(poster, item.poster);
         const callout = node('span', 'showcase-external-cta');
         const icon = socialIcon(item.type);
@@ -3143,12 +4120,14 @@ document.querySelectorAll('.collection-block').forEach(collection => {
         video.src = item.src;
         if (item.poster) video.poster = item.poster;
         video.controls = true;
+        video.addEventListener('play',()=>document.dispatchEvent(new CustomEvent('ks-project-start',{detail:options.deck})));
         video.playsInline = true;
         video.preload = 'metadata';
         video.setAttribute('aria-label', `${mediaTitle} video`);
         stage.append(video);
       } else {
         const img = node('img');
+        img.loading = 'lazy';
         img.alt = item.alt || `${mediaTitle} project media`;
         img.decoding = 'async';
         setImageSource(img, item.src, placeholderMedia);
@@ -3158,15 +4137,6 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     }
     previousMedia.addEventListener('click', () => renderMedia(state.mediaIndex - 1));
     nextMedia.addEventListener('click', () => renderMedia(state.mediaIndex + 1));
-    function moveProject(direction) {
-      if (state.records.length < 2) return;
-      state.manuallyPaused = true;
-      const currentIndex = state.records.indexOf(state.selected);
-      const nextIndex = (currentIndex + direction + state.records.length) % state.records.length;
-      select(state.records[nextIndex], true);
-    }
-    previousProject.addEventListener('click', () => moveProject(-1));
-    nextProject.addEventListener('click', () => moveProject(1));
     function inferDate(value) {
       const match = (value || '').match(/(?:19|20)\d{2}(?:\s*[–-]\s*(?:19|20)?\d{2})?/);
       return match ? match[0] : '';
@@ -3211,14 +4181,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
         hideDate: false
       };
     }
-    function centreButton(record) {
-      const button = state.buttons.get(record);
-      if (!button) return;
-      const target = button.offsetLeft - (rail.clientWidth / 2) + (button.clientWidth / 2);
-      rail.scrollTo({ left: Math.max(0, target), behavior: motionReduced ? 'auto' : 'smooth' });
-    }
-    function select(record, fromUser = false) {
-      if (!record) return;
+    function populate(record) {
       state.selected = record;
       const details = recordDetails(record);
       title.textContent = details.title;
@@ -3229,6 +4192,8 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       factEls[1].textContent = secondFact === 'role' ? details.role : details.date;
       factBoxes[0].hidden = details.hideContribution;
       factBoxes[1].hidden = secondFact === 'role' ? !details.role || details.role === 'Not added yet' : details.hideDate;
+      facts.hidden = factBoxes.every(box => box.hidden);
+      overviewLabel.hidden = overview.hidden = details.empty;
       renderTools(details.tools);
       links.replaceChildren();
       const externalLinks = record.card ? (() => {
@@ -3273,115 +4238,578 @@ document.querySelectorAll('.collection-block').forEach(collection => {
           anchor.dataset.label = hoverLabel || link.label;
           anchor.setAttribute('aria-label', `${hoverLabel || link.label} (opens in a new tab)`);
           anchor.append(socialIcon(iconType));
+          const single = professional && externalLinks.length === 1;
+          anchor.append(node('span', '', single ? 'Watch on ' + link.label : link.label));
         }
         links.append(anchor);
       });
+      const total = options.total ?? options.deck.records.length;
+      count.textContent = String(options.position).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+      main.setAttribute('aria-label',details.title + ', project ' + options.position + ' of ' + total);
+      links.hidden = !links.childElementCount;
       renderMedia(0);
-      state.buttons.forEach((button, item) => button.setAttribute('aria-pressed', String(item === record)));
-      if (fromUser) {
-        centreButton(record);
-        root.scrollIntoView({ behavior: motionReduced ? 'auto' : 'smooth', block: 'start' });
-      }
-      restartTimer();
     }
-    function drawRail() {
-      rail.replaceChildren();
-      state.buttons.clear();
-      state.records.forEach((record, index) => {
-        const button = node('button', 'showcase-item');
-        button.type = 'button';
-        button.setAttribute('aria-pressed', 'false');
-        button.setAttribute('aria-label', `Show ${record.card ? projectTitle(record.card) : record.title}`);
-        const thumb = node('span', 'showcase-thumb');
-        if (record.thumbnailFit === 'contain') thumb.classList.add('showcase-thumb--contain');
-        const img = node('img');
-        img.alt = record.card
-          ? record.card.querySelector('.image-frame img')?.alt || `${projectTitle(record.card)} project thumbnail`
-          : record.imageAlt || `${record.title} project thumbnail`;
-        img.loading = 'lazy'; img.decoding = 'async';
-        const fallback = node('span', 'showcase-thumb-fallback', `PROJECT ${String(index + 1).padStart(2, '0')}`);
-        img.onload = () => { fallback.hidden = true; };
-        const imageSource = record.card
-          ? record.card._thumb || `images/thumbs/${slug(projectTitle(record.card))}_v001.webp`
-          : record.image || `images/thumbs/${slug(record.title)}_v001.webp`;
-        setImageSource(img, imageSource, () => { img.remove(); fallback.hidden = false; });
-        thumb.append(img, fallback);
-        const labelEl = node('span', 'showcase-item-title', record.card ? projectTitle(record.card) : record.thumbnailTitle || record.title);
-        button.append(labelEl, thumb);
-        button.addEventListener('click', () => {
-          state.manuallyPaused = true;
-          select(record, true);
-        });
-        rail.append(button);
-        state.buttons.set(record, button);
-      });
-      if (state.selected && state.records.includes(state.selected)) {
-        state.buttons.get(state.selected)?.setAttribute('aria-pressed', 'true');
-      }
-      requestAnimationFrame(updateCollectionArrows);
-    }
-    function stopTimer() { if (state.timer) clearTimeout(state.timer); state.timer = null; }
-    function shouldRotate() { return !motionReduced && state.visible && !state.manuallyPaused && state.records.length > 1; }
-    function startTimer() {
-      stopTimer();
-      if (!shouldRotate()) return;
-      state.timer = setTimeout(() => {
-        const index = state.records.indexOf(state.selected);
-        const next = state.records[(index + 1) % state.records.length];
-        select(next, true);
-      }, 8200);
-    }
-    function restartTimer() { stopTimer(); startTimer(); }
-    const resumeRotation = () => {
-      if (!state.manuallyPaused) return;
-      state.manuallyPaused = false;
-      startTimer();
+    populate(records[0]);
+    state.resetPlayback = () => {
+      if (stage.querySelector('iframe') || stage.querySelector('video')) renderMedia(state.mediaIndex);
     };
-    window.addEventListener('wheel', resumeRotation, { passive: true });
-    window.addEventListener('touchmove', resumeRotation, { passive: true });
-    window.addEventListener('keydown', event => {
-      if (['ArrowDown', 'PageDown', ' ', 'End', 'Home'].includes(event.key)) resumeRotation();
+    return state;
+  }
+
+  function makeProjectDeck(id,label,mount,records,options) {
+    const professional = id === 'professional-showcase';
+    const root = node('section','project-showcase');
+    root.id=id;
+    const gallery=id==='personal-showcase';
+    root.setAttribute('aria-roledescription',gallery?'gallery':'carousel');
+    root.setAttribute('aria-label', label);
+    const brands=node('div','pro-brands');
+    brands.setAttribute('role','group');
+    brands.setAttribute('aria-label',professional ? 'Choose a project by brand' : 'Choose a project');
+    const track=node('div','pro-track');
+    if(gallery){
+      root.append(brands);
+
+      track.hidden=true;
+    } else if(id==='university-showcase') root.append(track,options.yearBooks[0].parentElement,brands);
+    else root.append(brands,track);
+    mount.replaceWith(root);
+    const state={root,records,selected:null,buttons:new Map(),visible:false,manuallyPaused:!professional || motionReduced,timer:null};
+    const slots=new Map();
+    let n=records.length;
+    const brandNames={'Marks & Spencer Food / Eat Well':'M&S Food','London Eye – Lenses – Breathtaking':'London Eye'};
+    let main;
+    // The selectors use each project's own artwork and software credits.
+    function populateTile(button,record,card) {
+      const still=node('span','tile-still');
+      const poster=node('img');
+      poster.alt='';
+      poster.decoding='async';
+      poster.loading='lazy';
+      setImageSource(poster,record.card._thumb);
+      still.append(poster);
+      const icons=node('span','tile-icons');
+      const priority={
+        'Silhouette Rotoscoping':['BorisFX Silhouette','Nuke','Houdini'],
+        'KeenTools Facetracking':['KeenTools FaceTracker','Nuke','Houdini'],
+        'FX':['Houdini','Karma','Maya']
+      }[record.title] || [];
+      const rank=tool=>priority.includes(tool.name) ? priority.indexOf(tool.name) : priority.length;
+      const tools=[...card.tileTools].sort((a,b)=>rank(a)-rank(b)).slice(0,3);
+      for (const tool of tools) {
+        const icon=node('img');
+        icon.src=tool.src;
+        icon.title=tool.name;
+        icon.alt=tool.name;
+        icons.append(icon);
+      }
+      const titleText=record.title==='Unreal Project: Dreamscaper' ? 'Dreamscaper' : record.title;
+      button.replaceChildren(still,node('span','tile-title',titleText),icons);
+      button.setAttribute('aria-label',['Show '+record.title,...tools.map(tool=>tool.name)].filter(Boolean).join(', '));
+    }
+    function chooseFromArchive(record,event){
+      const changed=state.selected!==record;
+      choose(record);
+      if(!changed || !event.isTrusted) return;
+      const top=track.getBoundingClientRect().top;
+      const header=document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0;
+      if(top<header-1 || top>=window.innerHeight){
+        window.scrollBy({top:top-header-10,behavior:motionReduced?'instant':'smooth'});
+      }
+    }
+    function buildCards(){
+      records.forEach((record,index)=>{
+      if (record.card) record.title=projectTitle(record.card);
+      const brand=node('button','pro-brand',brandNames[record.title] || record.thumbnailTitle || record.title);
+      brand.type='button';
+      brand.setAttribute('aria-label','Show '+record.title);
+      if(gallery){
+        brand.setAttribute('aria-controls',section+'-viewer');
+        brand.setAttribute('aria-haspopup','dialog');
+        brand.setAttribute('aria-expanded','false');
+        brand.addEventListener('click',()=>state.selected===record?closeViewer():state.openProject(record));
+      } else if(section==='university'){
+        brand.addEventListener('click',event=>chooseFromArchive(record,event));
+      } else brand.addEventListener('click',()=>choose(record));
+      brands.append(brand);
+      state.buttons.set(record,brand);
+      const slot=node('div','pro-slot');
+      const card=makeFeature(id,label,null,[record],{...options,deck:state,position:record.yearPosition ?? index+1,total:record.yearTotal});
+      if (!professional) populateTile(brand,record,card);
+      const side=node('button','pro-side');
+      side.type='button';
+      side.tabIndex=-1;
+      side.setAttribute('aria-label','Show '+record.title);
+      side.addEventListener('click',()=>choose(record));
+      slot.append(card.main,side);
+      track.append(slot);
+      slots.set(record,{slot,card,side});
     });
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (entry.target === root) {
-            state.visible = entry.isIntersecting;
-            if (state.visible) startTimer(); else stopTimer();
+    }
+    const section = id.replace(/-showcase$/, '');
+    function projectHash(record) {
+      const year = record.card?.dataset.categories?.match(/year([123])/);
+      return '#' + section + '/' + (year ? 'year-' + year[1] + '/' : '') + slug(record.title);
+    }
+    const archiveMemory=new Map();
+    function savedSelection(year=root.dataset.year) {
+      if(archiveMemory.has(year)) return archiveMemory.get(year);
+      try { return sessionStorage.getItem('ks-selection:' + section + ':' + (year || '')); }
+      catch { return null; }
+    }
+    function remember(record) {
+      const hash = projectHash(record);
+      if(section==='university') archiveMemory.set(root.dataset.year,hash);
+      try {
+        sessionStorage.setItem('ks-selection:' + section + ':' + (root.dataset.year || ''),hash);
+        if (section==='university') sessionStorage.setItem('ks-archive-year',root.dataset.year);
+      } catch {}
+      if (window.history && window.location.hash !== hash) {
+        try { window.history.replaceState(window.history.state,'',hash); } catch {}
+      }
+    }
+    state.remember = () => {if (state.selected) remember(state.selected)};
+    let visible=records, origin=null, discipline, software, results, reset;
+    const disciplines={
+      'Silhouette Rotoscoping':['Compositing','3D'],
+      'KeenTools Facetracking':['Compositing','3D'],
+      'Mouf':['3D','Games'],
+      'Magic Tomes':['3D'],
+      'NieR: Smaller Stubby':['3D'],
+      'Monsters Of Mystery':['Games']
+    };
+    const skills=r=>disciplines[r.title] || [];
+    const softwareUsed=r=>slots.get(r).card.tileTools.map(tool=>tool.name);
+    const modal=gallery?node('dialog','project-lightbox'):null;
+    let position,prev,next,toggle,updateSoftware;
+    function placeViewer(){
+      if(!state.selected) return;
+      const heading='Personal Projects';
+      position.textContent=heading+' · '+(visible.indexOf(state.selected)+1)+' / '+visible.length;
+      prev.hidden=next.hidden=visible.length<2;
+      modal.setAttribute('aria-label',state.selected.title);
+      modal.scrollTop=0;
+      if(modal.open) return;
+      const rect=origin?.getBoundingClientRect();
+      document.documentElement.classList.add('gallery-open');
+      modal.showModal();
+      if(rect && rect.bottom>80 && rect.top<window.innerHeight && !motionReduced && modal.animate){
+        const box=modal.getBoundingClientRect();
+        const x=rect.left+rect.width/2-box.left-box.width/2;
+        const y=rect.top+rect.height/2-box.top-box.height/2;
+        modal.animate([{transform:'translate('+x+'px,'+y+'px) scale(.36)',opacity:0},{transform:'none',opacity:1}],
+          {duration:240,easing:'cubic-bezier(.18,.78,.3,1)'});
+      }
+    }
+    function closeViewer(restore=true){
+      if(!state.selected) return;
+      const active=state.buttons.get(state.selected);
+      slots.get(state.selected).card.resetPlayback();
+      mediaObserver?.disconnect?.();
+      state.selected=null;
+      track.hidden=true;
+      modal.close();
+      document.documentElement.classList.remove('gallery-open');
+      active.setAttribute('aria-expanded','false');
+      active.setAttribute('aria-pressed','false');
+      try {sessionStorage.removeItem('ks-selection:'+section+':'+(root.dataset.year||''))}catch{}
+      if(window.location?.hash.startsWith('#'+section+'/')) window.history.replaceState(window.history.state,'','#'+section);
+      if(restore) (origin || active).focus({preventScroll:true});
+      origin=null;
+    }
+    function filterGallery(){
+      visible=records.filter(r=>(!discipline.value||skills(r).includes(discipline.value)) &&
+        (!software.value||softwareUsed(r).includes(software.value)));
+      if(state.selected && !visible.includes(state.selected)) closeViewer(false);
+      for(const [r,b] of state.buttons) b.hidden=!visible.includes(r);
+      visible.forEach((r,i)=>slots.get(r).card.main.setAttribute('aria-label',r.title+', project '+(i+1)+' of '+visible.length));
+      for(const group of [discipline,software]){
+        for(const button of group.children) button.setAttribute('aria-pressed',String(button.value===group.value));
+      }
+      toggle.replaceChildren();
+      const icon=Array.from(software.children).find(b=>b.value===software.value)?.querySelector('img');
+      if(icon) toggle.append(icon.cloneNode(false));
+      toggle.append(node('span','',software.value||'Software'));
+      reset.hidden=!discipline.value && !software.value;
+      results.textContent=visible.length ? visible.length+(visible.length===1?' project':' projects') : 'No matches';
+      placeViewer();
+    }
+    function resetGallery(){
+      discipline.value=software.value='';
+      filterGallery();
+    }
+    function setupGallery(){
+      const bar=node('div','gallery-filters');
+      const picker=node('div','software-picker');
+      discipline=node('div','discipline-tabs');
+      software=node('div','software-menu');
+      software.id=section+'-software';
+      toggle=node('button','software-toggle');
+      toggle.type='button';
+      toggle.setAttribute('aria-controls',software.id);
+      function setMenu(open){
+        software.hidden=!open;
+        toggle.setAttribute('aria-expanded',String(open));
+      }
+      setMenu(false);
+      toggle.addEventListener('click',()=>setMenu(software.hidden));
+      document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target))setMenu(false)});
+      picker.addEventListener('focusout',e=>{if(e.relatedTarget && !picker.contains(e.relatedTarget))setMenu(false)});
+      picker.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){setMenu(false);toggle.focus();e.stopPropagation()}
+      });
+      function optionsFor(group,names,label){
+        group.value='';
+        group.setAttribute('role','group');
+        group.setAttribute('aria-label','Filter by '+label);
+        for(const [name,src] of names){
+          const b=node('button','',name || (group===discipline?'All':'All software'));
+          b.type='button';
+          b.value=name;
+          if(src){
+            const img=node('img');
+            img.alt='';
+            img.src=src;
+            b.prepend(img);
+          }
+          b.addEventListener('click',()=>{
+            group.value=name;
+            setMenu(false);
+            filterGallery();
+            if(group===software) toggle.focus({preventScroll:true});
+          });
+          group.append(b);
+        }
+      }
+      if(section==='personal') optionsFor(discipline,['','Compositing','3D','Games'].map(name=>[name]),'discipline');
+      updateSoftware=()=>{
+        setMenu(false);
+        software.replaceChildren();
+        const tools=new Map(records.flatMap(r=>slots.get(r).card.tileTools.map(t=>[t.name,t.src])));
+        optionsFor(software,[[''],...Array.from(tools).sort(([a],[b])=>a.localeCompare(b))],'software');
+      };
+      picker.append(toggle,software);
+      results=node('span','gallery-results');
+      results.setAttribute('role','status');
+      reset=node('button','gallery-reset','Clear filters');
+      reset.type='button';
+      reset.addEventListener('click',()=>{resetGallery();(discipline.children[0] || toggle).focus({preventScroll:true})});
+      if(section==='personal') bar.append(discipline);
+      bar.append(results,reset,picker);
+      root.prepend(bar);
+      modal.id=section+'-viewer';
+      const toolsBar=node('div','viewer-tools');
+      position=node('span','viewer-position');
+      position.setAttribute('aria-live','polite');
+      toolsBar.append(position);
+      function control(label,text,action,cls){
+        const b=node('button',cls,text);
+        b.type='button';
+        b.setAttribute('aria-label',label);
+        b.addEventListener('click',action);
+        toolsBar.append(b);
+        return b;
+      }
+      prev=control('Previous project','‹',()=>moveProject(-1),'gallery-prev');
+      next=control('Next project','›',()=>moveProject(1),'gallery-next');
+      control('Close project','×',()=>closeViewer(),'gallery-close');
+      modal.append(toolsBar,track);
+      root.append(modal);
+      modal.addEventListener('cancel',e=>{e.preventDefault();closeViewer()});
+      const outside=e=>{
+        const r=modal.getBoundingClientRect();
+        return e.target===modal && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
+      };
+      let backdrop=false;
+      modal.addEventListener('pointerdown',e=>{backdrop=outside(e)});
+      modal.addEventListener('click',e=>{if(backdrop && outside(e))closeViewer();backdrop=false});
+      window.addEventListener('hashchange',()=>{
+        if(modal.open && !window.location.hash.startsWith('#'+section+'/')) closeViewer(false);
+      });
+      state.closeViewer=closeViewer;
+      state.viewer=modal;
+      state.openProject=record=>{
+        setMenu(false);
+        if(!visible.includes(record)) resetGallery();
+        if(!modal.open){
+          origin=state.buttons.get(record);
+          const bounds=origin.getBoundingClientRect();
+          if(bounds.bottom<80 || bounds.top>window.innerHeight) origin.scrollIntoView({block:'center',behavior:'instant'});
+        }
+        choose(record);
+        main.focus({preventScroll:true});
+      };
+    }
+    function choose(record){
+      state.manuallyPaused=true;
+      stopTimer();
+      if (record!==state.selected) select(record);
+      remember(record);
+    }
+    function moveProject(direction){
+      const pool=gallery?visible:records;
+      if(!pool.length) return;
+      choose(pool[(pool.indexOf(state.selected)+direction+pool.length)%pool.length]);
+
+    }
+    function pose(offset=0) {
+      const at=records.indexOf(state.selected);
+      records.forEach((record,i)=>{
+        const {slot}=slots.get(record);
+        const delta=(i-at+n)%n;
+        let x=delta===0?0:delta===1?1:delta===n-1?-1:0;
+        x+=offset;
+        slot.style.setProperty('--pos',x);
+        slot.style.setProperty('--away',Math.min(1,Math.abs(x)));
+      });
+    }
+    function select(record){
+      stopTimer();
+      elapsed=0;
+      if(state.selected) slots.get(state.selected).card.resetPlayback();
+      state.selected=record;
+      if(section==='university'){
+        root.dataset.year=record.year;
+        for(const book of options.yearBooks)
+          book.setAttribute('aria-pressed',String(book.dataset.year===record.year));
+        for(const r of records){
+          const hidden=r.year!==record.year;
+          state.buttons.get(r).hidden=hidden;
+          r.card.hidden=hidden;
+        }
+      }
+      const at=records.indexOf(record);
+      records.forEach((r,i)=>{
+        const {slot,card,side}=slots.get(r);
+        const delta=(i-at+n)%n;
+        const place=delta===0?'front':delta===1?'next':delta===n-1?'previous':'back';
+        slot.dataset.place=place;
+        card.main.inert=place!=='front';
+        card.main.setAttribute('aria-hidden',String(card.main.inert));
+        side.hidden=place==='front'||place==='back';
+        state.buttons.get(r).setAttribute('aria-pressed',String(r===record));
+      });
+      main=slots.get(record).card.main;
+      mediaObserver?.disconnect?.();
+      mediaObserver?.observe(slots.get(record).card.stage);
+      if(gallery){
+        track.hidden=false;
+        for(const [r,b] of state.buttons) b.setAttribute('aria-expanded',String(r===record));
+        placeViewer();
+      } else if(section==='university'){
+        const choice=state.buttons.get(record);
+        const left=choice.offsetLeft, right=left+choice.offsetWidth;
+        if(left<brands.scrollLeft || right>brands.scrollLeft+brands.clientWidth){
+          brands.scrollTo({left:Math.max(0,left+(choice.offsetWidth-brands.clientWidth)/2),behavior:motionReduced?'instant':'smooth'});
+        }
+      }
+      pose();
+      startTimer();
+    }
+    let elapsed=0,lastTick=0,hovering=false,touching=false,focused=false;
+    function stopTimer(){
+      if(state.timer!=null){
+        elapsed+=Math.max(0,performance.now()-lastTick);
+        clearTimeout(state.timer);
+        state.timer=null;
+      }
+    }
+    state.stop=stopTimer;
+    function startTimer(){stopTimer();runProjects()}
+    function runProjects() {
+      if (n < 2 || !state.selected || state.manuallyPaused || hovering || touching || focused ||
+          !state.visible || document.hidden || document.querySelector('#showreel[data-view="playing"]')) return;
+      lastTick = performance.now();
+      state.timer = setTimeout(() => {
+        state.timer = null;
+        const index = state.records.indexOf(state.selected);
+        select(state.records[(index + 1) % state.records.length]);
+      }, Math.max(0,12000 - elapsed));
+    }
+      document.addEventListener('visibilitychange', startTimer);
+      root.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') { hovering = true; stopTimer(); }
+      });
+      root.addEventListener('pointerleave', () => { hovering = false; startTimer(); });
+      root.addEventListener('focusin', e => { focused = true; startTimer(); });
+      root.addEventListener('focusout', e => { focused = root.contains(e.relatedTarget); startTimer(); });
+      root.addEventListener('keydown', e => {
+        if(gallery){
+          if(e.target.closest('select') || document.fullscreenElement) return;
+          if(e.key==='Escape' && state.selected){e.preventDefault();e.stopPropagation();closeViewer();return}
+          if(!modal.contains(e.target)){
+            if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+            const at=visible.findIndex(r=>state.buttons.get(r)===e.target);
+            if(at<0) return;
+            e.preventDefault();
+            state.buttons.get(visible[(at+(e.key==='ArrowRight'?1:-1)+visible.length)%visible.length]).focus();
+            return;
           }
         }
-      }, { threshold: 0.2 });
-      observer.observe(root);
-    } else { state.visible = true; startTimer(); }
-
-    function refresh(nextRecords, keepSelection = true) {
-      state.records = [...nextRecords];
-      if (!state.records.length) {
-        title.textContent = 'No projects in this collection';
-        subtitle.textContent = '';
-        overview.textContent = 'Choose another year to view its projects.';
-        state.selected = null;
-        previousProject.hidden = true;
-        nextProject.hidden = true;
-        links.replaceChildren();
-        rail.replaceChildren();
-        placeholderMedia();
-        factEls.forEach(el => el.textContent = '—');
-        factBoxes[0].hidden = true;
-        factBoxes[1].hidden = true;
-        restartTimer();
-        return;
+        if (e.target.closest('video,iframe,input,textarea,.showcase-media-picker,.archive-year-books,.work-categories')) return;
+        if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+        e.preventDefault();
+        moveProject(e.key === 'ArrowLeft' ? -1 : 1);
+        if (!gallery && brands.contains(e.target)) state.buttons.get(state.selected).focus({preventScroll:true});
+        else main.focus({preventScroll:true});
+      });
+      let drag = null, blockClick = false;
+      const finish = (e, cancel = false) => {
+        if (!drag || drag.id !== e.pointerId) return;
+        const {x, y, horizontal} = drag;
+        drag = null;
+        touching = false;
+        main.classList.remove('is-dragging');
+        const dx = e.clientX - x;
+        const commit = horizontal && !cancel && Math.abs(dx) > Math.min(90, main.clientWidth * .14)
+          && Math.abs(dx) > Math.abs(e.clientY - y) * 1.6;
+        const direction = dx < 0 ? 1 : -1;
+        root.dataset.dragging = 'false';
+        pose();
+        if (commit) {
+          state.manuallyPaused = true;
+          moveProject(direction);
+        } else startTimer();
+      };
+      root.addEventListener('dragstart', e => e.preventDefault());
+      root.addEventListener('pointerdown', e => {
+        if (!e.isPrimary && drag) {finish({pointerId:drag.id,clientX:drag.x,clientY:drag.y},true);return}
+        if (!e.isPrimary || e.button !== 0 || e.target.closest('video,iframe,input,textarea,.showcase-media-picker,.archive-year-books')) return;
+        blockClick = false;
+        if ((gallery && (visible.length<2 || !state.selected || e.target.closest(".gallery-close"))) || n < 2 || !track.contains(e.target)) return;
+        drag = {id:e.pointerId,x:e.clientX,y:e.clientY,horizontal:false};
+        touching = true;
+        stopTimer();
+        e.target.setPointerCapture(e.pointerId);
+      });
+      root.addEventListener('pointermove', e => {
+        if (!drag || drag.id !== e.pointerId) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.horizontal) {
+          if (Math.max(Math.abs(dx),Math.abs(dy)) < 9) return;
+          if (Math.abs(dx) < Math.abs(dy)*1.6) { finish(e,true); return; }
+          drag.horizontal = blockClick = true;
+          main.classList.add('is-dragging');
+        }
+        if (motionReduced) return;
+        const shift = Math.tanh(dx / (main.clientWidth * .62));
+        root.dataset.dragging = 'true';
+        pose(shift*.78);
+      });
+      root.addEventListener('pointerup', e => finish(e));
+      for (const event of ['pointercancel','lostpointercapture']) root.addEventListener(event, e => finish(e,true));
+      root.addEventListener('click', e => {
+        if (blockClick && e.detail && (gallery?track.contains(e.target):!brands.contains(e.target)) && !e.target.closest('.showcase-media-picker,.archive-year-books,.work-categories')) { e.preventDefault(); e.stopImmediatePropagation(); }
+        blockClick = false;
+      },true);
+    // Resume inside an existing embedded player also takes audio focus.
+    window.addEventListener('message',event=>{
+      if(!state.selected || !event.source) return;
+      const frame=slots.get(state.selected)?.card.stage.querySelector('iframe');
+      if(!frame || event.source!==frame.contentWindow || event.origin!==new URL(frame.src).origin) return;
+      let data=event.data;
+      if(typeof data==='string'){try{data=JSON.parse(data)}catch{return}}
+      if(data?.event==='play' || (data?.event==='onStateChange' && data.info===1))
+        document.dispatchEvent(new CustomEvent('ks-project-start',{detail:state}));
+    });
+    document.addEventListener('ks-reel-start',()=>{
+      stopTimer();
+      pauseProject();
+    });
+    function pauseProject(){
+      const stage=slots.get(state.selected)?.card.stage;
+      if(!stage) return;
+      stage.querySelector('video')?.pause();
+      const frame=stage.querySelector('iframe');
+      if(frame){
+        const origin=new URL(frame.src).origin;
+        const pause=origin==='https://player.vimeo.com'?{method:'pause'}:{event:'command',func:'pauseVideo',args:[]};
+        frame.contentWindow?.postMessage(JSON.stringify(pause),origin);
       }
-      const hasMultipleProjects = state.records.length > 1;
-      previousProject.hidden = !hasMultipleProjects;
-      nextProject.hidden = !hasMultipleProjects;
-      const selected = keepSelection && state.records.includes(state.selected) ? state.selected : state.records[0];
-      drawRail();
-      select(selected, false);
-      centreButton(selected);
     }
-    state.refresh = refresh;
-    refresh(state.records, false);
+    document.addEventListener('ks-project-start',e=>{
+      if(e.detail!==state) pauseProject();
+    });
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseProject()});
+    const mediaObserver='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+      const stage=slots.get(state.selected)?.card.stage;
+      const entry=entries[entries.length-1];
+      if(entry.target===stage && !entry.isIntersecting && !document.fullscreenElement) pauseProject();
+    },{rootMargin:'-64px 0px 0px 0px'}) : null;
+    document.addEventListener('ks-reel-stop',startTimer);
+    state.refresh=(next,keep=true)=>{
+      stopTimer();
+      const old=keep && state.selected?.card;
+      if(state.selected) slots.get(state.selected).card.resetPlayback();
+      state.selected=null;
+      records=state.records=next;
+      n=records.length;
+      brands.replaceChildren();
+      track.replaceChildren();
+      slots.clear();
+      state.buttons.clear();
+      buildCards();
+      if(gallery){
+        track.hidden=true;
+        if(!discipline) setupGallery();
+        updateSoftware();
+        filterGallery();
+      }
+      const saved=savedSelection();
+      const previous=saved && records.find(r=>projectHash(r)===saved);
+      if (previous) state.manuallyPaused=true;
+      const target=(old && records.find(r=>r.card===old)) || previous;
+      if(gallery){
+        if(modal.open && target && visible.includes(target)) select(target);
+      } else if(n) select(target || (section==='university' && records.find(r=>r.year===root.dataset.year)) || records[0]);
+    };
+    if(section==='university'){
+      root.dataset.year=options.savedYear;
+      for(const book of options.yearBooks) book.addEventListener('click',event=>{
+        const year=book.dataset.year;
+        if(year===root.dataset.year) return;
+        const saved=savedSelection(year);
+        const group=records.filter(r=>r.year===year);
+        if(group.length) chooseFromArchive(group.find(r=>projectHash(r)===saved)||group[0],event);
+      });
+    }
+    state.refresh(records,false);
+    if (professional && records.length) {
+      const all = records;
+      const groups = [...new Set(all.flatMap(record=>record.categories))];
+      const navigation = node('div','work-categories');
+      const categoryName = key => key.replace(/[-_]/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
+      root.prepend(navigation);
+      if (groups.length===1) {
+        navigation.append(node('span','',categoryName(groups[0])));
+      } else {
+        navigation.setAttribute('role','group');
+        navigation.setAttribute('aria-label','Professional categories');
+        const choices = new Map();
+        state.filter = key => {
+          choices.forEach((button,value)=>button.setAttribute('aria-pressed',String(value===key)));
+          state.refresh(key==='all' ? all : all.filter(record=>record.categories.includes(key)),false);
+        };
+        for (const key of ['all',...groups]) {
+          const button=node('button','',categoryName(key));
+          button.type='button';
+          button.setAttribute('aria-pressed',String(key==='all'));
+          button.addEventListener('click',()=>state.filter(key));
+          choices.set(key,button);
+          navigation.append(button);
+        }
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      const observer=new IntersectionObserver(entries=>{
+        for(const entry of entries){
+          if(entry.target!==root) continue;
+          state.visible=entry.isIntersecting;
+          if(state.visible) startTimer(); else stopTimer();
+        }
+      },{threshold:.2});
+      observer.observe(root);
+    } else {state.visible=true;startTimer()}
     modules.push(state);
     return state;
   }
@@ -3429,6 +4857,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       role,
       contribution: row.dataset.contribution?.trim() || role,
       tools: clean(row.dataset.tools),
+      categories: (row.dataset.profCategories || 'commercial').trim().split(/\s+/).filter(Boolean),
       thumbnailTitle: row.dataset.thumbnailTitle || title,
       image: row.dataset.imageSrc || `images/thumbs/${slug(title)}_v001.webp${row.dataset.thumbnailCacheKey ? `?v=${row.dataset.thumbnailCacheKey}` : ''}`,
       imageAlt: clean(row.dataset.imageAlt) || `${title} project still`,
@@ -3454,8 +4883,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       card.addEventListener('click', () => {
         state.refresh(personalCards.map(item => ({ card: item })), true);
         const record = state.records.find(item => item.card === card);
-        // Select directly through the rail button so active state and timing remain consistent.
-        state.buttons.get(record)?.click();
+        state.openProject(record);
       });
     });
   }
@@ -3464,52 +4892,91 @@ document.querySelectorAll('.collection-block').forEach(collection => {
   const universityMount = document.getElementById('university-showcase-mount');
   let universityState = null;
   if (universityMount) {
-    universityState = makeFeature('university-showcase', 'University archive', universityMount, universityCards.filter(card => !card.hidden).map(card => ({ card })));
-    const yearBooks = [...document.querySelectorAll('#university .archive-book[data-year]')];
-    const archiveCollection = universityState.root.querySelector('.showcase-collection');
-    const activeYear = yearBooks.find(book => book.getAttribute('aria-pressed') === 'true')?.dataset.year || 'year1';
-    universityState.root.dataset.year = activeYear;
-    if (archiveCollection) {
-      archiveCollection.dataset.year = activeYear;
-      archiveCollection.prepend(yearBooks[0]?.parentElement);
-    }
-    universityCards.forEach(card => {
-      card.setAttribute('aria-controls', 'university-showcase');
-      card.addEventListener('click', () => {
-        const visibleCards = universityCards.filter(item => !item.hidden);
-        universityState.refresh(visibleCards.map(item => ({ card: item })), true);
-        const record = universityState.records.find(item => item.card === card);
-        universityState.buttons.get(record)?.click();
-      });
+    let savedYear;
+    try {savedYear=sessionStorage.getItem('ks-archive-year')} catch {}
+    if (!/^year[123]$/.test(savedYear)) savedYear='year3';
+    const yearBooks=[...document.querySelectorAll('#university .archive-book[data-year]')];
+    // One circular track keeps neighbouring cards mounted across year boundaries.
+    const archiveRecords=yearBooks.flatMap(book=>{
+      const year=book.dataset.year;
+      const group=universityCards.filter(card=>card.dataset.categories.split(/\s+/).includes(year));
+      return group.map((card,index)=>({card,year,yearPosition:index+1,yearTotal:group.length}));
     });
-    yearBooks.forEach(book => book.addEventListener('click', () => {
-      yearBooks.forEach(item => item.setAttribute('aria-pressed', String(item === book)));
-      const year = book.dataset.year;
-      universityState.root.dataset.year = year;
-      if (archiveCollection) archiveCollection.dataset.year = year;
-      universityCards.forEach(card => {
-        card.hidden = !card.dataset.categories.split(/\s+/).includes(year);
-      });
-      const visibleCards = universityCards.filter(card => !card.hidden);
-      universityState.refresh(visibleCards.map(card => ({ card })), false);
-    }));
+    universityState=makeFeature('university-showcase','University archive',universityMount,archiveRecords,{yearBooks,savedYear});
+    for(const record of archiveRecords){
+      record.card.setAttribute('aria-controls','university-showcase');
+      record.card.addEventListener('click',()=>universityState.buttons.get(record)?.click());
+    }
   }
+
+  // Route reel links through the portfolio's own project and year controls.
+  const returnButton = node('button', 'ks-return');
+  returnButton.type = 'button';
+  returnButton.hidden = true;
+  let resumeTime = 0;
+  function showReelProject(hash, visit) {
+    const commercial=hash.match(/^#professional\/([a-z0-9-]+)$/);
+    if (commercial && professionalState) {
+      const record=professionalRecords.find(item=>slug(item.title)===commercial[1]);
+      if (!record) return;
+      if (!professionalState.buttons.has(record)) professionalState.filter?.('all');
+      professionalState.buttons.get(record)?.click();
+      professionalState.root.scrollIntoView({block:'start',behavior:motionReduced?'instant':'smooth'});
+      return;
+    }
+    const route = hash.match(/^#(personal|university)\/(?:year-([123])\/)?([a-z0-9-]+)$/);
+    if (!route) return;
+    const [, section, year, name] = route;
+    const state = modules.find(m => m.root.id === section + '-showcase');
+    const cards = section === 'personal' ? personalCards : universityCards;
+    const card = cards.find(c => slug(projectTitle(c)) === name &&
+      (!year || c.dataset.categories.split(/\s+/).includes('year' + year)));
+    if (!state || !card) return;
+    const record = state.records.find(item => item.card === card);
+    if (!record) return;
+    for(const other of modules) if(other!==state && other.viewer?.open) other.closeViewer(false);
+    if(state.openProject) state.openProject(record);
+    else state.buttons.get(record)?.click();
+    if (visit) {
+      resumeTime = visit.time;
+      returnButton.textContent = '← Return to reel · ' + visit.label;
+      (state.viewer || state.root).prepend(returnButton);
+      returnButton.hidden = false;
+      returnButton.focus({ preventScroll: true });
+    }
+    if(!state.openProject) state.root.scrollIntoView({ block: 'start', behavior: motionReduced ? 'instant' : 'smooth' });
+  }
+  document.addEventListener('ks-visit', ({ detail }) => {
+    if (location.hash !== detail.hash) history.pushState(null, '', detail.hash);
+    showReelProject(detail.hash, detail.fromIntro ? null : detail);
+  });
+  returnButton.addEventListener('click', () => {
+    modules.find(m=>m.viewer?.open)?.closeViewer(false);
+    history.pushState(null, '', '#top');
+    document.dispatchEvent(new CustomEvent('ks-resume', { detail: resumeTime }));
+  });
+  for (const event of ['ks-reel-start', 'ks-reel-reset'])
+    document.addEventListener(event, () => { returnButton.hidden = true; });
+  window.addEventListener('hashchange', () => showReelProject(location.hash));
+  if (location.hash.includes('/')) requestAnimationFrame(() => showReelProject(location.hash));
 
   document.querySelectorAll('.timeline-project-links a[data-project-title]').forEach(link => {
     link.addEventListener('click', event => {
-      const record = professionalState?.records.find(item => item.title === link.dataset.projectTitle);
+      const record = professionalRecords.find(item => item.title === link.dataset.projectTitle);
       if (!professionalState || !record) return;
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(null, '', link.hash);
       document.body.classList.remove('about-view');
+      if (!professionalState.buttons.has(record)) professionalState.filter?.('all');
       professionalState.manuallyPaused = true;
       professionalState.buttons.get(record)?.click();
+      professionalState.root.scrollIntoView({block:"start",behavior:motionReduced?"auto":"smooth"});
     });
   });
 
   document.querySelectorAll('.navlinks a[href="#personal"], .navlinks a[href="#university"]').forEach(link => {
     link.addEventListener('click', event => {
-      const target = document.querySelector(`${link.hash}-showcase .showcase-main`);
+      const target = document.querySelector(link.hash);
       if (!target) return;
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(null, '', link.hash);
