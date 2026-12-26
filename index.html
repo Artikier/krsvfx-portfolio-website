@@ -2744,6 +2744,12 @@ html.gallery-open {scrollbar-gutter:stable}
 #university-showcase .archive-index .pro-brand {flex:1 0 0;scroll-snap-align:start;padding-bottom:4px}
 #university-showcase .archive-index .tile-title {font-size:clamp(.875rem,1.12vw,1rem)}
 #university-showcase .archive-index .tile-icons {gap:9px}
+#university-showcase .archive-index .tile-icons:has(img:nth-child(5)) {
+  width:100%;min-width:0;gap:5px;flex-wrap:wrap
+}
+#university-showcase .archive-index .tile-icons:has(img:nth-child(5)) img {
+  flex:0 0 clamp(18px,calc((100% - 25px) / 6),22px);min-width:0;height:auto;aspect-ratio:1;max-height:22px
+}
 #university-showcase .archive-index .tile-icons img {width:22px;height:22px}
 #university-showcase .archive-index {overflow-anchor:none}
 #university, #university-showcase {overflow:visible}
@@ -2828,6 +2834,43 @@ html.gallery-open {scrollbar-gutter:stable}
 @media(max-width:650px){
  #university-showcase .archive-index[data-filtered=true] {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
 }
+/* Gallery selection controls */
+.gallery-filters {row-gap:10px;padding-bottom:12px}
+.gallery-filters .discipline-tabs {
+  padding:3px;gap:3px;background:#0e151e;border:1px solid #354355;
+  border-radius:12px;flex-wrap:wrap
+}
+.gallery-filters .discipline-tabs button {
+  flex:1 0 auto;min-height:44px;border-radius:8px;padding:0 16px;
+  color:#c1cddd;font-size:.875rem;font-weight:550
+}
+.gallery-filters .software-toggle {
+  border:1px solid #415268;border-radius:9px;background:#111a25;
+  color:#e5edf7;padding:5px 12px;gap:8px;min-height:44px
+}
+.gallery-filters .software-toggle span {min-width:0;overflow-wrap:anywhere}
+.gallery-filters .software-toggle::after {flex-shrink:0}
+.gallery-filters .software-menu {margin-top:5px}
+@media(hover:hover){
+ .gallery-filters .discipline-tabs button:hover,.gallery-filters .software-toggle:hover {color:white;background:#1a283a}
+}
+.gallery-filters .discipline-tabs button[aria-pressed=true],
+.gallery-filters .software-toggle[data-selected=true],
+.gallery-filters .software-menu button[aria-pressed=true] {
+  background:#213c5c;box-shadow:inset 0 0 0 1px #82baff;
+  color:#f5faff;font-weight:650
+}
+.gallery-filters .software-menu button[aria-pressed=true]::after {content:"✓";margin-left:auto;color:#a7d1ff}
+.gallery-filters .software-toggle[aria-expanded=true] {border-color:#9bc9ff}
+.gallery-filters button:focus-visible {outline:2px solid #d5eaff;outline-offset:1px}
+@media(max-width:650px){
+ .gallery-filters .discipline-tabs button {padding:0 6px;min-width:44px;font-size:.875rem}
+ .gallery-filters .software-toggle {padding-inline:8px}
+}
+@media(max-width:380px){
+ .gallery-filters .discipline-tabs button {padding:0 3px;font-size:.8125rem}
+ .gallery-filters .software-toggle {padding-inline:6px;gap:5px}
+}
 /* University index and compact project notes */
 #university-showcase .archive-cohort {--accent:var(--year-color)}
 #university-showcase .archive-index .pro-brand[aria-expanded=true] .tile-still {
@@ -2856,11 +2899,11 @@ html.gallery-open {scrollbar-gutter:stable}
 #about .about-contact-line {line-height:1.9}
 #about .profile-record {max-width:880px;margin-inline:auto;border-top:1px solid #adc9ed30;padding-block:clamp(26px,3.2vw,44px)}
 #about .timeline-network-section {padding:0;border:0;--history-color:#8bbdff}
-#about .education-history {--history-color:#81d0c7;border-top:1px solid #adc9ed30;margin-top:clamp(32px,4vw,48px);padding-top:clamp(26px,3.2vw,40px)}
+#about .education-history {--history-color:#8bbdff;border-top:1px solid #adc9ed30;margin-top:clamp(32px,4vw,48px);padding-top:clamp(26px,3.2vw,40px)}
 #about .timeline-network-section .about-network-heading h2 {color:var(--history-color);text-wrap:balance}
 #about .education-history .timeline-card:first-child h3 {font-size:clamp(1.32rem,2vw,1.62rem);line-height:1.22}
 #about .education-history .timeline-card:first-child::after {box-shadow:0 0 0 5px #163232}
-#about .education-history .timeline-archive-link {color:var(--history-color);text-decoration-color:#81d0c77a}
+#about .education-history .timeline-archive-link {color:var(--history-color);text-decoration-color:#8bbdff7a}
 #about .education-history .timeline-archive-link:hover {text-decoration-color:currentColor}
 #about .education-history .timeline-compact:not(:last-child) {padding-bottom:38px}
 #about .education-history .timeline-compact .timeline-branches {margin-top:6px}
@@ -2872,7 +2915,7 @@ html.gallery-open {scrollbar-gutter:stable}
 #about .timeline-network::before {left:var(--axis);top:9px;bottom:0;transform:none;background:linear-gradient(var(--history-color),#94b8e238 85%,transparent);opacity:.65}
 #about .timeline-card {--role:#8bbdff;position:relative;margin:0;padding:0 0 52px calc(var(--axis) + var(--inset));background:none;border:none;box-shadow:none;text-align:left;overflow-wrap:anywhere}
 #about .timeline-card:last-child {padding-bottom:0}
-#about .timeline-card--education {--role:#81d0c7}
+#about .timeline-card--education {--role:#8bbdff}
 #about .timeline-card::after {content:"";position:absolute;left:var(--axis);top:8px;transform:translateX(-50%);width:10px;height:10px;background:var(--role);border-radius:50%;box-shadow:0 0 0 4px #0b0d12}
 #about .timeline-card:first-child::after {box-shadow:0 0 0 5px #203044}
 #about .timeline-card+.timeline-card::before {content:"";position:absolute;left:calc(var(--axis) + var(--inset));right:0;top:-26px;height:1px;background:#b9d4f83b}
@@ -2920,8 +2963,8 @@ html.gallery-open {scrollbar-gutter:stable}
 }
 #about .branch-bubble[data-kind="tool"] {padding-left:8px;color:#f3f7ff;background:#111a25;border-color:#364454}
 #about .branch-bubble img {width:20px;height:20px;flex:none;object-fit:contain}
-#about .branch-bubble[data-kind="task"] {color:#dfe5ed;background:#171c24;border-color:#303946}
-#about .education-history .branch-bubble {color:#dbf4f1;background:#102325;border-color:#294445}
+#about .timeline-compact .branch-bubble[data-kind="task"] {color:#dfe5ed;background:#171c24;border-color:#303946}
+#about .education-history .branch-bubble {color:#e0edff;background:#142134;border-color:#304763}
 @media(max-width:520px){
  #about .branch-bubbles {gap:6px}
  #about .branch-bubble {padding-inline:10px}
@@ -2991,6 +3034,72 @@ html.gallery-open {scrollbar-gutter:stable}
 }
 @media(prefers-reduced-motion:reduce){
   #site-root .navlinks a:not(.contact-link) {transition:none}
+}
+</style>
+<style>
+/* Section colour grades. Keep image, logo and video pixels independent of the backgrounds. */
+#professional {
+  background:linear-gradient(180deg,#0b0f15,#0d141e 36%,#0c1119);
+}
+#work {
+  background:linear-gradient(180deg,#0c1119,#10151d 32%,#0d121a);
+}
+#university {
+  background:linear-gradient(180deg,#0c1118,#0b1016 40%,#0b0f15);
+  box-shadow:inset 0 1px #accfff19;
+}
+#about {
+  background:linear-gradient(165deg,#101622,#0e1118 40%,#0b1016);
+}
+#about .timeline-card::after {box-shadow:0 0 0 4px #0e121a}
+#about .timeline-card:first-child::after {box-shadow:0 0 0 5px #203044}
+
+#professional-showcase .pro-slot .showcase-main {
+  background:linear-gradient(130deg,#141e2b,#0e141d 72%);
+  border-color:#9cc7fc30;
+}
+#personal-showcase {--accent:#98c8ff;--edge:#a6cafa32}
+#personal-viewer {background:#0e141c;border-color:#9cc7fc47}
+#personal-viewer .viewer-tools {background:#101822fa}
+#personal-viewer .viewer-position {color:#b3d3ff}
+#personal-viewer .pro-slot .showcase-main {background:linear-gradient(145deg,#141e2b,#0e141d 75%)}
+
+:is(#personal-showcase,#university-showcase) .gallery-filters {
+  --accent:#91c2ff;--surface:#101821;--selected:#213c5c;--hover:#1a283a;
+  border-color:color-mix(in srgb,var(--accent) 20%,transparent)
+}
+.gallery-filters :is(.discipline-tabs,.software-toggle,.software-menu) {
+  background:var(--surface);border-color:color-mix(in srgb,var(--accent) 29%,var(--surface));
+}
+@media(hover:hover){
+  .gallery-filters :is(.discipline-tabs,.software-menu) button:hover,
+  .gallery-filters .software-toggle:hover {background:var(--hover);color:#fff}
+}
+:is(#personal-showcase,#university-showcase) .gallery-filters :is(button[aria-pressed=true],.software-toggle[data-selected=true]) {
+  color:#fafaff;background:var(--selected);box-shadow:inset 0 0 0 1px var(--accent);
+}
+.gallery-filters .software-toggle[aria-expanded=true] {border-color:var(--accent)}
+.gallery-filters .software-menu button[aria-pressed=true]::after {color:var(--accent)}
+.gallery-filters button:focus-visible {outline-color:var(--accent)}
+
+/* A soft wash behind each intact year row. Combined results use their year labels. */
+#university-showcase .archive-index[data-filtered=false] .archive-cohort {
+  position:relative;isolation:isolate;
+  border-color:color-mix(in srgb,var(--year-color) 18%,transparent);
+}
+#university-showcase .archive-index[data-filtered=false] .archive-cohort::before {
+  content:"";position:absolute;inset:0 -3vw -12px;pointer-events:none;z-index:-1;
+  background:linear-gradient(105deg,var(--year-color),transparent 96%);
+  opacity:.08;
+  mask-image:linear-gradient(to right,transparent,#000 9%,#000 89%,transparent);
+}
+#university-showcase .archive-index[data-filtered=false] .archive-cohort[data-first=true]::before {top:-12px}
+#university-viewer .viewer-tools {
+  background:color-mix(in srgb,var(--year-color) 9%,#0e151d);
+  border-color:color-mix(in srgb,var(--year-color) 18%,transparent);
+}
+#university-showcase #university-viewer .showcase-main {
+  background:linear-gradient(130deg,color-mix(in srgb,var(--year-color) 7%,#10151c),#0e141c 80%);
 }
 </style>
 </head>
@@ -3195,7 +3304,7 @@ Overall, I’m happy with both outcomes for these shots. I found the workflow in
 <div class="image-frame"><img alt="Houdini project view showing a tiled tabletop model and its scene layout." decoding="async" loading="lazy" src="images/thumbs/innovation-project_v001.webp"/></div>
 <div class="project-meta"><div><h3>Innovation Project</h3><p>Third Year · 2024–2025</p></div><span class="project-index">04</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Synoptic Project" class="project" data-categories="year3" data-date="2024–2025" data-description="For my dissertation, I chose to explore a full VFX pipeline by integrating a CG creature inspired by a red panda into live-action footage.&#10;&#10;I took the asset from start to finish, including modelling, rigging, animation, grooming in Houdini and compositing.&#10;&#10;I’m happy with the modelling, texturing and first integration shot. Although I managed to finish both shots, I feel they’re inconsistent in quality and all aspects could be refined further." data-role="All work shown, including modelling, sculpting, rigging, animation, grooming and compositing." data-summary="A dissertation project building and integrating a CG creature through a complete VFX pipeline." data-tools="Nomad Sculpt (sculpting); Nuke (compositing); Houdini (grooming and simulations); Substance Painter (texturing); Karma (rendering)." hidden="" role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: Synoptic Project" class="project" data-categories="year3" data-date="2024–2025" data-description="For my dissertation, I chose to explore a full VFX pipeline by integrating a CG creature inspired by a red panda into live-action footage.&#10;&#10;I took the asset from start to finish, including modelling, rigging, animation, grooming in Houdini and compositing.&#10;&#10;I’m happy with the modelling, texturing and first integration shot. Although I managed to finish both shots, I feel they’re inconsistent in quality and all aspects could be refined further." data-role="All work shown, including modelling, sculpting, rigging, animation, grooming and compositing." data-summary="A dissertation project building and integrating a CG creature through a complete VFX pipeline." data-tools="Nomad Sculpt (sculpting); Nuke (compositing); Houdini (grooming and simulations); Maya; Substance Painter (texturing); Karma (rendering)." hidden="" role="button" tabindex="0">
 <div class="image-frame"><img alt="Furry reddish animal beside a mug in a leafy outdoor scene." decoding="async" loading="lazy" src="images/thumbs/synoptic-project_v001.webp"/></div>
 <div class="project-meta"><div><h3>Synoptic Project</h3><p>Third Year · 2024–2025</p></div><span class="project-index">05</span></div>
 </article>
@@ -3242,7 +3351,7 @@ Overall, I’m happy with both outcomes for these shots. I found the workflow in
 <p>Contributed to client VFX projects during post-production.</p>
 <div class="timeline-branches">
 <div class="branch-label">Skills</div>
-<div class="branch-bubbles"><span class="branch-bubble">Client projects</span><span class="branch-bubble">Post-production</span><span class="branch-bubble">CG</span><span class="branch-bubble" data-kind="task">Client administration</span></div>
+<div class="branch-bubbles"><span class="branch-bubble">Client projects</span><span class="branch-bubble">Post-production</span><span class="branch-bubble">CG</span><span class="branch-bubble">Bookkeeping &amp; time tracking</span><span class="branch-bubble">Project management</span></div>
 </div>
 <div class="timeline-project-links" aria-label="Related freelance projects"><a href="#professional/marks-and-spencer-food-eat-well" data-project-title="Marks &amp; Spencer Food / Eat Well">Marks &amp; Spencer Food</a><a href="#professional/karen-betts" data-project-title="Karen Betts">Karen Betts</a><a href="#professional/london-eye-lenses-breathtaking" data-project-title="London Eye – Lenses – Breathtaking">London Eye</a></div>
 </article>
@@ -4654,7 +4763,9 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       const priority={
         'Silhouette Rotoscoping':['BorisFX Silhouette','Nuke','Houdini'],
         'KeenTools Facetracking':['KeenTools FaceTracker','Nuke','Houdini'],
-        'VFX Integration':['Nuke','Unreal Engine 5','Houdini','Karma'],
+        'VFX Integration':['Nuke','Unreal Engine 5','Houdini','Karma','Maya','Substance Painter'],
+        'Crafting a Visual Experience':['Nomad Sculpt','Maya','Nuke','Houdini'],
+        'Synoptic Project':['Nomad Sculpt','Nuke','Houdini','Maya','Substance Painter'],
         'FX':['Houdini','Karma','Maya']
       }[record.title] || [];
       const rank=tool=>priority.includes(tool.name) ? priority.indexOf(tool.name) : priority.length;
@@ -4868,6 +4979,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       for(const group of [discipline,software]){
         for(const button of group.children) button.setAttribute('aria-pressed',String(button.value===group.value));
       }
+      toggle.dataset.selected=String(Boolean(software.value));
       toggle.replaceChildren();
       const icon=Array.from(software.children).find(b=>b.value===software.value)?.querySelector('img');
       if(icon) toggle.append(icon.cloneNode(false));
