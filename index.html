@@ -2342,12 +2342,14 @@ body.ks-active #showreel{width:100%}
  :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links {gap:0 8px;margin-top:8px}
  :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a {font-size:14px;gap:6px;padding-inline:3px}
  :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
- :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) a {flex-direction:column;gap:3px;padding:4px 0;font-size:clamp(11px,3.3vw,14px);white-space:normal;text-align:center;line-height:1.2}
+ :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) a {flex-direction:column;gap:3px;padding:4px 0;font-size:.875rem;white-space:normal;text-align:center;line-height:1.3;min-width:0;overflow-wrap:anywhere}
  :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) .social-icon-youtube {height:25px;transform:scale(1.22)}
 }
-@media(max-width:360px){
- :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links a:not(:only-child) {font-size:12px}
- :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) a {font-size:11px}
+@media(max-width:425px){
+ #professional-showcase .showcase-links a:not(:only-child) {white-space:normal;text-align:center;max-width:100%}
+ #professional-showcase .showcase-links:has(a:nth-child(2)):not(:has(a:nth-child(3))) a {
+   flex-direction:column;gap:3px;flex:1 1 0;min-width:0;line-height:1.3
+ }
 }
 #professional {overflow:clip}
 #professional-work {width:100%;max-width:1360px;overflow:clip}
@@ -2424,7 +2426,7 @@ body.ks-active #showreel{width:100%}
  #university-showcase .archive-year-books {width:94%}
  :is(#personal-showcase,#university-showcase) .pro-brand {font-size:14px}
  :is(#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) {display:flex}
- :is(#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) a {font-size:13px;flex-direction:row}
+ :is(#personal-showcase,#university-showcase) .showcase-links:has(a:nth-child(3)) a {font-size:.875rem;flex-direction:row}
 }
 
 #professional-showcase .work-categories {display:flex;justify-content:center;align-items:center;gap:22px;margin:-6px 0 16px;flex-wrap:wrap}
@@ -2730,9 +2732,270 @@ html.gallery-open {scrollbar-gutter:stable}
  :is(#professional-showcase,#personal-showcase,#university-showcase) .showcase-title {font-size:clamp(21px,5.7vw,26px);overflow-wrap:anywhere}
 }
 </style>
+<style>
+#university-showcase .archive-index {width:min(1080px,92%);margin:0 auto}
+.archive-cohort {--year-color:#80b7ff}
+.archive-cohort[data-year=year3]{--year-color:#72c6c1}
+.archive-cohort[data-year=year2]{--year-color:#a898de}
+.archive-cohort+.archive-cohort {margin-top:20px;padding-top:23px;border-top:1px solid #b7d3ff26}
+#university .archive-heading {display:flex;align-items:baseline;gap:14px;color:var(--year-color);font-size:clamp(1.17rem,1.6vw,1.42rem);letter-spacing:-.025em;font-weight:600;margin:0 4px 10px;text-align:left}
+#university .archive-heading span {font-size:.9rem;letter-spacing:0;font-weight:400;color:#b9c6d6}
+#university-showcase .archive-index .pro-brands {width:100%;margin:0;gap:clamp(12px,1.5vw,20px);padding:5px 4px;scroll-padding-inline:4px}
+#university-showcase .archive-index .pro-brand {flex:1 0 0;scroll-snap-align:start;padding-bottom:4px}
+#university-showcase .archive-index .tile-title {font-size:clamp(.875rem,1.12vw,1rem)}
+#university-showcase .archive-index .tile-icons {gap:9px}
+#university-showcase .archive-index .tile-icons img {width:22px;height:22px}
+#university-showcase .archive-index {overflow-anchor:none}
+#university, #university-showcase {overflow:visible}
+#university-showcase {gap:0}
+#university-showcase .discipline-tabs button {font-size:clamp(13px,3.25vw,14px);min-width:44px}
+#university-showcase .software-menu {max-height:min(360px,46dvh);scroll-padding:6px}
+#university-showcase .viewer-tools button {flex-shrink:0}
+#university-showcase .gallery-filters {width:min(1072px,92%);margin:0 auto 20px;--accent:#80b7ff}
+#university-showcase :is(.archive-cohort,.gallery-reset,.software-menu)[hidden] {display:none!important}
+#university-showcase .archive-cohort[data-first=true] {border:0;padding-top:0;margin-top:0}
+#university-showcase .archive-index .tile-title {overflow-wrap:anywhere;white-space:normal}
+#university-viewer .showcase-info {min-width:0}
+#university-viewer .showcase-info .showcase-overview {
+  white-space:pre-line;overflow-wrap:anywhere;font-size:1rem;line-height:1.55;max-width:68ch;
+}
+#university-viewer .showcase-title {white-space:normal;overflow-wrap:anywhere}
+#university-viewer .viewer-tools {flex-wrap:wrap}
+#university-viewer .viewer-position {min-width:0;overflow-wrap:anywhere}
+@media(min-width:851px){
+ #university-showcase .archive-index .pro-brands {display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:850px){
+ #university-showcase .gallery-filters {margin-bottom:14px}
+ #university-showcase .software-toggle {max-width:45vw;overflow-wrap:normal;white-space:normal}
+ #university-showcase .discipline-tabs {flex-wrap:wrap}
+}
+@media(max-width:420px){
+ #university-showcase .gallery-filters {column-gap:6px}
+ #university-showcase .software-toggle {max-width:36vw;gap:5px;overflow-wrap:anywhere}
+ #university-viewer .viewer-tools {padding-inline:8px}
+ #university-viewer .gallery-close {margin-left:0}
+}
+#university-viewer {margin:14px 4px 0;min-width:0;border-radius:15px;overflow:clip;
+  border:1px solid color-mix(in srgb,var(--year-color) 26%,#17202b);background:#0e141c}
+#university-viewer[hidden] {display:none!important}
+#university-viewer .viewer-tools {position:relative;background:#101822}
+#university-viewer .viewer-position {color:var(--year-color)}
+#university-viewer .showcase-main:focus:not(:focus-visible) {outline:none}
+@media(max-width:850px){#university-viewer{margin:10px 4vw 0;border-radius:12px}}
+#university-showcase #university-viewer .pro-track {margin:0;width:100%;min-width:0;overflow:clip}
+#university-viewer .pro-slot:not([data-place=front]),#university-viewer [hidden],#university-viewer .pro-count {display:none!important}
+#university-showcase #university-viewer .showcase-main {border:0;box-shadow:none;border-radius:0;outline-offset:-3px}
+#university-viewer .pro-heading {display:block}
+/* Let the year header, thumbnails and viewer share the same responsive grid. */
+@media(max-width:940px){
+ #university-showcase .archive-cohort {
+   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+   gap:18px 14px;align-items:stretch
+ }
+ #university .archive-heading {grid-column:1/-1;grid-row:1;margin:0;flex-wrap:wrap;gap:4px 12px}
+ #university-showcase .archive-index .pro-brands {display:contents}
+ #university-showcase .archive-index .pro-brand {width:100%;min-width:0}
+ #university-showcase .archive-index .tile-title {font-size:.9375rem}
+ #university-showcase #university-viewer {grid-column:1/-1;grid-row:var(--row-three);margin:0}
+ .archive-cohort+.archive-cohort {margin-top:20px;padding-top:20px}
+}
+@media(max-width:650px){
+ #university-showcase .archive-cohort {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+ #university-showcase #university-viewer {grid-row:var(--row-two)}
+}
+</style>
+<style>
+/* Keep each tile in its year for colour and navigation, but pack matches into one grid. */
+#university-showcase .tile-year {display:none}
+#university-showcase .archive-index[data-filtered=true] {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:22px clamp(12px,1.5vw,20px);padding:4px;
+}
+#university-showcase .archive-index[data-filtered=true] .archive-cohort:not([hidden]),
+#university-showcase .archive-index[data-filtered=true] .pro-brands {display:contents}
+#university-showcase .archive-index[data-filtered=true] .archive-heading {display:none}
+#university-showcase .archive-index[data-filtered=true] .pro-brand {grid-template-rows:auto 1fr auto auto}
+#university-showcase .archive-index[data-filtered=true] .tile-year {
+  display:block;grid-row:3;color:var(--year-color);font-size:.875rem;font-weight:500;line-height:1.4;margin-top:4px
+}
+@media(min-width:941px){
+ #university-showcase .archive-index[data-filtered=true] #university-viewer {grid-column:1/-1;grid-row:var(--row-five);margin:0}
+}
+@media(max-width:940px){
+ #university-showcase .archive-index[data-filtered=true] {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;padding:0}
+}
+@media(max-width:650px){
+ #university-showcase .archive-index[data-filtered=true] {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+}
+/* University index and compact project notes */
+#university-showcase .archive-cohort {--accent:var(--year-color)}
+#university-showcase .archive-index .pro-brand[aria-expanded=true] .tile-still {
+ outline:2px solid var(--year-color);outline-offset:2px
+}
+#university-showcase .archive-index .pro-brand[aria-expanded=true] .tile-still::after {box-shadow:none;background:transparent}
+#university-showcase .archive-index .pro-brand[aria-expanded=true] .tile-title {color:var(--year-color)}
+#university-viewer .showcase-info .showcase-label {color:var(--year-color);font-weight:600;font-size:.95rem;letter-spacing:normal;text-transform:none;margin-bottom:9px}
+#university-viewer .showcase-info .showcase-overview {user-select:text;-webkit-user-select:text}
+@media(max-width:940px){
+ #university-viewer .showcase-main .showcase-info {width:100%;padding-top:12px}
+ #university-viewer .showcase-main .showcase-tools-panel {width:100%;padding-top:12px}
+ #university-viewer .showcase-main .showcase-facts {margin-top:6px}
+ #university-viewer .pro-slot .showcase-main {gap:12px;padding:14px}
+}
+/* About */
+#about>.wrap {max-width:1160px}
+#about .about-intro {max-width:810px;margin-inline:auto;text-align:center;padding:clamp(6px,1.3vw,22px) 0 clamp(28px,3vw,42px)}
+#about #about-heading {font-size:clamp(2rem,7.8vw,4.15rem);line-height:1.08;letter-spacing:-.055em;margin:12px auto 18px}
+#about-heading span {color:var(--site-primary)}
+#about .about-intro p {max-width:69ch;margin:12px auto 0;font-size:1rem;line-height:1.6;color:#c6ced9;text-wrap:pretty}
+#about .about-intro .about-lead {font-size:clamp(1.125rem,1.7vw,1.38rem);line-height:1.48;letter-spacing:-.018em;color:#f1f5fb;text-wrap:balance}
+#about .about-contact-line a {font-weight:550;vertical-align:baseline;gap:6px;line-height:1.4;border:0;text-decoration:underline;text-decoration-color:#80b9ff66;text-underline-offset:4px;color:#92c4ff}
+#about .about-contact-line a:hover {color:#fff}
+#about .about-contact-line svg {width:17px;height:17px}
+#about .about-contact-line {line-height:1.9}
+#about .profile-record {max-width:880px;margin-inline:auto;border-top:1px solid #adc9ed30;padding-block:clamp(26px,3.2vw,44px)}
+#about .timeline-network-section {padding:0;border:0;--history-color:#8bbdff}
+#about .education-history {--history-color:#81d0c7;border-top:1px solid #adc9ed30;margin-top:clamp(32px,4vw,48px);padding-top:clamp(26px,3.2vw,40px)}
+#about .timeline-network-section .about-network-heading h2 {color:var(--history-color);text-wrap:balance}
+#about .education-history .timeline-card:first-child h3 {font-size:clamp(1.32rem,2vw,1.62rem);line-height:1.22}
+#about .education-history .timeline-card:first-child::after {box-shadow:0 0 0 5px #163232}
+#about .education-history .timeline-archive-link {color:var(--history-color);text-decoration-color:#81d0c77a}
+#about .education-history .timeline-archive-link:hover {text-decoration-color:currentColor}
+#about .education-history .timeline-compact:not(:last-child) {padding-bottom:38px}
+#about .education-history .timeline-compact .timeline-branches {margin-top:6px}
+#about .about-network-heading {text-align:left;align-items:flex-start;margin:0 0 22px;gap:8px}
+#about .about-network-heading h2 {font-size:clamp(1.65rem,2.65vw,2.3rem);line-height:1.15;letter-spacing:-.04em;margin:0}
+#about .about-network-heading p {font-size:.95rem;line-height:1.5;color:#b9c4d2;margin:0}
+#about .about-network-heading .section-eyebrow {margin:0 0 8px}
+#about .timeline-network {margin:0;padding:0;--axis:6px;--inset:23px}
+#about .timeline-network::before {left:var(--axis);top:9px;bottom:0;transform:none;background:linear-gradient(var(--history-color),#94b8e238 85%,transparent);opacity:.65}
+#about .timeline-card {--role:#8bbdff;position:relative;margin:0;padding:0 0 52px calc(var(--axis) + var(--inset));background:none;border:none;box-shadow:none;text-align:left;overflow-wrap:anywhere}
+#about .timeline-card:last-child {padding-bottom:0}
+#about .timeline-card--education {--role:#81d0c7}
+#about .timeline-card::after {content:"";position:absolute;left:var(--axis);top:8px;transform:translateX(-50%);width:10px;height:10px;background:var(--role);border-radius:50%;box-shadow:0 0 0 4px #0b0d12}
+#about .timeline-card:first-child::after {box-shadow:0 0 0 5px #203044}
+#about .timeline-card+.timeline-card::before {content:"";position:absolute;left:calc(var(--axis) + var(--inset));right:0;top:-26px;height:1px;background:#b9d4f83b}
+#about .timeline-compact+.timeline-compact::before {top:-19px}
+#about .timeline-entry-heading {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:baseline;gap:6px 24px;margin-bottom:12px}
+#about .timeline-entry-heading h3 {margin:0 0 4px}
+#about .timeline-date {text-align:right;font-size:1rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--role);line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+#about .timeline-card h3 {font-size:clamp(1.15rem,1.6vw,1.38rem);letter-spacing:-.025em;text-wrap:pretty}
+#about .timeline-card p {font-size:1rem;color:#c2ccd9;line-height:1.55;margin:0}
+#about .timeline-organisation {font-size:1.045rem;color:#e6edf7;font-weight:550;margin:0;line-height:1.4;text-wrap:pretty}
+#about .timeline-project-links {display:grid;gap:0;margin-top:15px;border-top:1px solid #a7c9ff24}
+#about .credit-row {display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:8px 16px;padding:9px 0}
+#about .credit-row+.credit-row {border-top:1px solid #a7c9ff1c}
+#about .timeline-project-links a {min-width:0;min-height:44px;gap:14px;padding:0;background:none;border:0;font-size:1rem;color:#edf3fd;font-weight:550;line-height:1.35}
+#about .timeline-project-links a:is(:hover,:focus-visible) {color:var(--site-primary)}
+#about .timeline-project-links a img {width:clamp(78px,10vw,102px);aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none}
+#about .credit-logos {display:flex;align-items:center;flex-wrap:wrap}
+#about .credit-tool {position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;color:inherit;border-radius:7px}
+#about .credit-tool img {width:29px;height:29px;object-fit:contain}
+#about .credit-tool.wordmark {width:68px}
+#about .credit-tool.wordmark img {width:58px}
+#about .credit-tool span {position:absolute;z-index:3;bottom:100%;right:0;white-space:nowrap;background:#162234;color:#f2f7ff;border:1px solid #3d5067;padding:5px 9px;border-radius:7px;font:500 .88rem/1.4 var(--site-font-body);box-shadow:0 5px 14px #0005;pointer-events:none;visibility:hidden}
+#about .credit-tool:is(:focus-visible,[aria-expanded=true]) span {visibility:visible}
+@media(hover:hover){#about .credit-tool:hover span {visibility:visible}}
+@media(max-width:620px){
+ #about .credit-row {grid-template-columns:1fr;position:relative;gap:0;padding:10px 0}
+ #about .timeline-project-links a {min-height:32px;padding-left:86px;font-size:.96rem}
+ #about .timeline-project-links a img {position:absolute;left:0;top:50%;transform:translateY(-50%);width:74px;aspect-ratio:16/10}
+ #about .credit-logos {padding-left:80px;min-width:0}
+ #about .credit-tool {width:clamp(34px,10vw,43px)}
+ #about .credit-tool img {width:25px;height:25px}
+ #about .credit-tool.wordmark {width:59px}
+ #about .credit-tool.wordmark img {width:52px}
+}
+#about .timeline-archive-link {display:inline-flex;align-items:center;font-size:.94rem;min-height:44px;line-height:1.4;margin:4px 0 0;border:0;text-decoration:underline;text-underline-offset:4px}
+#about .timeline-branches {border:0;padding:0;margin-top:10px}
+#about .timeline-branches::before,#about .branch-bubble::before {display:none}
+#about .branch-label {font-size:.9rem;font-weight:600;text-transform:none;color:var(--role);letter-spacing:0;margin:0 0 8px}
+#about .branch-bubbles {display:flex;flex-wrap:wrap;align-items:center;gap:7px 8px}
+#about .branch-bubble {
+  display:inline-flex;align-items:center;gap:7px;max-width:100%;min-height:34px;
+  font-size:.9375rem;line-height:1.35;font-weight:500;letter-spacing:normal;
+  padding:5px 12px;border:1px solid #304763;border-radius:999px;
+  background:#142134;color:#e0edff;white-space:normal;overflow-wrap:anywhere
+}
+#about .branch-bubble[data-kind="tool"] {padding-left:8px;color:#f3f7ff;background:#111a25;border-color:#364454}
+#about .branch-bubble img {width:20px;height:20px;flex:none;object-fit:contain}
+#about .branch-bubble[data-kind="task"] {color:#dfe5ed;background:#171c24;border-color:#303946}
+#about .education-history .branch-bubble {color:#dbf4f1;background:#102325;border-color:#294445}
+@media(max-width:520px){
+ #about .branch-bubbles {gap:6px}
+ #about .branch-bubble {padding-inline:10px}
+}
+#about .branch-bubbles + .branch-label {margin-top:15px}
+#about .timeline-card--work.timeline-compact .branch-bubbles {gap:5px 6px}
+#about .timeline-card--work.timeline-compact .branch-bubble {
+  font-size:.875rem;line-height:1.35;min-height:28px;padding:3px 9px
+}
+#about .timeline-compact h3 {font-size:1.11rem}
+@media(max-width:48rem){
+ #about .timeline-entry-heading {grid-template-columns:minmax(0,1fr);row-gap:7px}
+ #about .timeline-date {text-align:left;text-wrap:balance}
+}
+#about :is(a,.credit-tool):focus-visible {outline:2px solid #98caff;outline-offset:2px}
+@media(max-width:650px){
+ #about .timeline-network {--inset:17px}
+ #about .timeline-card {padding-bottom:40px}
+ #about .timeline-card+.timeline-card::before {top:-20px}
+ #about .about-contact-line {line-height:1.85}
+ #about .timeline-organisation {font-size:1rem}
+}
+@media(max-width:340px){
+ #about .credit-logos {padding-left:0;margin-top:6px}
+ #about .timeline-project-links a img {top:10px;transform:none}
+ #about .timeline-project-links a {min-height:47px}
+ #about .credit-tool span {left:0;right:auto}
+ #about .credit-tool:nth-child(n+4) span {left:auto;right:0}
+}
+</style>
+<style>
+/* Portfolio navigation. Keep artwork in the source and leave contact and media icons alone. */
+#site-root .navlinks .nav-icon,
+#site-root #professional-title .section-title-icon,
+#site-root :is(#personal-title,#archive-title) .collection-heading-icon {display:none}
+#site-root .topbar .nav {min-height:62px;column-gap:clamp(14px,2vw,32px)}
+#site-root .topbar .navlinks {justify-self:center;max-width:680px;align-self:stretch;gap:0}
+#site-root .navlinks a:not(.contact-link) {
+  flex:1 0 auto;flex-direction:row;gap:0;min-height:48px;padding:0;border:0;
+  font-size:clamp(.9rem,1.12vw,1rem);font-weight:550;letter-spacing:-.012em;
+  transition:color .18s ease
+}
+#site-root .navlinks a:not(.contact-link):focus-visible {outline-offset:-4px;border-radius:6px}
+#site-root .navlinks a span:not(.nav-label-short) {display:inline}
+#site-root .navlinks:before {bottom:0;height:2px}
+#site-root .topbar .nav-contact {min-height:40px;font-size:.75rem;letter-spacing:.025em}
+@media(max-width:860px){
+  #site-root .topbar .nav {min-height:52px;width:calc(100% - 16px);column-gap:4px;grid-template-columns:38px minmax(0,1fr) 38px}
+  #site-root .topbar .brand {min-height:48px;justify-content:center}
+  #site-root .topbar .brand-mobile {font-size:.9rem}
+  #site-root .topbar .nav-contact {width:38px;height:40px;padding:0;border:0;background:transparent;box-shadow:none}
+  #site-root .topbar .nav-contact .nav-icon {width:20px;height:20px}
+  #site-root .navlinks a:not(.contact-link) {font-size:clamp(.8125rem,3.55vw,.9375rem);letter-spacing:-.023em}
+}
+@media(max-width:425px){
+  #site-root .topbar .nav {width:calc(100% - 10px);column-gap:1px;grid-template-columns:28px minmax(0,1fr) 34px}
+  #site-root .topbar .brand-mobile {font-size:.8125rem}
+  #site-root .topbar .nav-contact {width:34px}
+}
+@media(max-width:359px){
+  #site-root .topbar .nav {grid-template-columns:1fr 1fr;row-gap:0}
+  #site-root .topbar .navlinks {width:100%}
+  #site-root .topbar .brand {justify-self:start;min-height:40px;padding-left:6px}
+  #site-root .topbar .nav-contact {grid-column:2}
+  #site-root .topbar .navlinks {grid-column:1/-1;grid-row:2;flex-wrap:wrap}
+  #site-root .navlinks a:not(.contact-link) {min-height:44px;padding-inline:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  #site-root .navlinks a:not(.contact-link) {transition:none}
+}
+</style>
 </head>
 <body>
-<div data-sites-preview-theme="custom" id="site-root">
+<div id="site-root">
 <header class="topbar">
 <div class="wrap nav">
 <a aria-label="Kieran Schofield home" class="brand" href="#top">
@@ -2742,7 +3005,7 @@ html.gallery-open {scrollbar-gutter:stable}
 <a aria-label="Home" href="#top"><svg aria-hidden="true" class="nav-icon" focusable="false" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5.5 9v11h13V9M9 20v-6h6v6"/></svg><span>Home</span></a>
 <a aria-label="Professional Work" href="#professional"><svg aria-hidden="true" class="nav-icon" focusable="false" viewBox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="7"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg><span class="nav-label-full">Professional</span><span class="nav-label-short">Work</span></a>
 <a aria-label="Personal Projects" href="#personal"><svg aria-hidden="true" class="nav-icon" focusable="false" viewBox="0 0 24 24"><path d="M3 6.5h7l2 2h9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m15.5 11 .8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/></svg><span>Personal</span></a>
-<a aria-label="University Archive" href="#university"><svg aria-hidden="true" class="nav-icon" focusable="false" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg><span class="nav-label-full">University</span><span class="nav-label-short">Uni</span></a>
+<a aria-label="University Archive" href="#university"><svg aria-hidden="true" class="nav-icon" focusable="false" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="5" rx="1"/><path d="M4.5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V8.5M9 12.5h6"/></svg><span class="nav-label-full">University</span><span class="nav-label-short">Uni</span></a>
 <a aria-label="About" href="#about"><svg aria-hidden="true" class="nav-icon" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0M19 4h3M20.5 2.5v3"/></svg><span>About</span></a>
 </nav>
 <a aria-label="Contact me on LinkedIn" class="nav-contact" href="https://www.linkedin.com/in/kieran-schofield-a59137178/" rel="noreferrer" target="_blank"><svg aria-hidden="true" class="nav-icon" focusable="false" viewBox="0 0 24 24"><rect height="17" rx="2" width="17" x="3.5" y="3.5"/><path d="M8.25 10v6m0-8.5v.1M11.5 16v-6m0 2c0-2.8 4.25-2.8 4.25 0v4"/></svg><span>Contact Me</span></a>
@@ -2753,12 +3016,12 @@ html.gallery-open {scrollbar-gutter:stable}
 <div class="ks-stage">
 <div class="hero-video" id="hero-video-wrap" aria-hidden="true">
 <img alt="" class="hero-video-poster" fetchpriority="high" src="images/showreel-poster.webp"/>
-<iframe id="hero-showreel-video" title="Kieran Schofield – Compositing Showreel 2025" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<iframe id="hero-showreel-video" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>
 <div class="ks-shade"></div>
 <div class="ks-identity">
 <div class="kicker">Visual effects · 3D · Compositing</div>
-<h1 id="hero-title" aria-label="Kieran Schofield – VFX Generalist"><span>K</span>ieran <span>S</span>chofield <small>VFX Generalist</small></h1>
+<h1 id="hero-title"><span>K</span>ieran <span>S</span>chofield<small>VFX Generalist</small></h1>
 <p class="ks-bio"><span class="ks-bio-full">VFX Generalist at CHIEF Productions in Manchester, working across commercial visual effects, 3D and compositing.</span><span class="ks-bio-compact">CHIEF Productions · Manchester</span></p>
 </div>
 <button class="ks-center ks-glass" type="button" hidden aria-controls="hero-showreel-video" aria-label="Pause showreel">
@@ -2780,7 +3043,7 @@ html.gallery-open {scrollbar-gutter:stable}
 <span tabindex="0" title="3D integration with Unreal Engine &amp; FX" aria-label="3D integration with Unreal Engine &amp; FX">Unreal Engine &amp; FX</span>
 </div>
 <div class="ks-description" hidden></div>
-<div class="ks-transport" data-nosnippet inert>
+<div class="ks-transport" inert>
 <output aria-live="off">0:00</output>
 <div class="ks-track">
 <div class="ks-shot"><span hidden></span><a hidden></a></div>
@@ -2804,7 +3067,7 @@ html.gallery-open {scrollbar-gutter:stable}
 <button type="button" class="ks-exit ks-glass" aria-label="Back to portfolio" hidden>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
 </button>
-<div class="ks-message" data-nosnippet hidden><span role="status"></span><button type="button" class="ks-retry" hidden>Retry</button> <a class="ks-vimeo" href="https://vimeo.com/1117211289" target="_blank" rel="noopener noreferrer" aria-label="View on Vimeo (opens in a new tab)" title="View on Vimeo"><svg aria-hidden="true" class="ks-vimeo-mark" focusable="false" viewBox="0 0 24 24"><path d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></svg></a></div>
+<div class="ks-message" hidden><span role="status"></span><button type="button" class="ks-retry" hidden>Retry</button> <a class="ks-vimeo" href="https://vimeo.com/1117211289" target="_blank" rel="noopener noreferrer" aria-label="View on Vimeo (opens in a new tab)" title="View on Vimeo"><svg aria-hidden="true" class="ks-vimeo-mark" focusable="false" viewBox="0 0 24 24"><path d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></svg></a></div>
 </div>
 <a aria-label="Scroll to Professional Work" class="hero-scroll-cue" href="#professional"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
 </section>
@@ -2873,71 +3136,66 @@ Overall, I’m happy with both outcomes for these shots. I found the workflow in
 </article>
 </div></div></div>
 <section aria-labelledby="archive-title" class="collection-block archive-collection" id="university">
-<div class="collection-heading"><h2 class="collection-title" id="archive-title"><svg aria-hidden="true" class="collection-heading-icon" focusable="false" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg>University Archive</h2><p class="collection-copy">Archive of university projects completed at Manchester Metropolitan University.</p></div>
-<div aria-label="Choose a year in the university archive" class="archive-year-books" role="group">
-<button aria-pressed="true" class="archive-book archive-book--first" data-year="year1" type="button"><strong>First Year</strong><span class="archive-book-years">2022–2023</span></button>
-<button aria-pressed="false" class="archive-book archive-book--second" data-year="year2" type="button"><strong>Second Year</strong><span class="archive-book-years">2023–2024</span></button>
-<button aria-pressed="false" class="archive-book archive-book--third" data-year="year3" type="button"><strong>Third Year</strong><span class="archive-book-years">2024–2025</span></button>
-</div>
+<div class="collection-heading"><h2 class="collection-title" id="archive-title"><svg aria-hidden="true" class="collection-heading-icon" focusable="false" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="5" rx="1"/><path d="M4.5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5V8.5M9 12.5h6"/></svg>University Archive</h2><p class="collection-copy">Archive of university projects completed at Manchester Metropolitan University.</p></div>
 <div id="university-showcase-mount"></div>
 <div aria-label="University archive projects" class="project-grid archive-year-grid">
-<article aria-controls="project-viewer" aria-label="Open project: 3D Fundamentals" class="project" data-categories="year1" data-date="2022–2023" data-description="This unit covered the core workflows for producing a rendered image. I made a wooden toy train in Arnold and an interior scene in V-Ray. The train was my first modelling project and I’m happy with the result; the room could be stronger, but the experimentation taught me a lot and showed clear progress in Maya modelling and animation." data-role="Modelling, texturing and rendering." data-summary="Two first-year 3D studies: a wooden toy train and an interior scene." data-tools="Maya (modelling); Substance Painter (texturing); Arnold and V-Ray (rendering)." role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: 3D Fundamentals" class="project" data-categories="year1" data-date="2022–2023" data-description="The goal was to learn the fundamentals of 3D modelling, texturing and rendering.&#10;&#10;I modelled a wooden toy train and an interior scene in Maya, rendering them in Arnold and V-Ray respectively.&#10;&#10;I’m particularly happy with the train as my first modelling project. Although the interior could be improved, I learnt a lot through experimenting with different techniques." data-role="Modelling, texturing and rendering." data-summary="Two first-year 3D studies: a wooden toy train and an interior scene." data-tools="Maya (modelling); Substance Painter (texturing); Arnold and V-Ray (rendering)." role="button" tabindex="0">
 <div class="image-frame"><img alt="Red and yellow wooden toy train rendered against a dark background." decoding="async" loading="lazy" src="images/thumbs/3d-fundamentals_v001.webp"/></div>
 <div class="project-meta"><div><h3>3D Fundamentals</h3><p>First Year · 2022–2023</p></div><span class="project-index">01</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: FX Fundamentals" class="project" data-categories="year1" data-date="2022–2023" data-description="A first Houdini showreel demonstrating RBD, FLIP and Pyro simulations. Learning the software and its simulation workflows was the main focus. The melting-metal sword mould was ambitious for my first FLIP shot: it works, but I would improve it with more time and experience." data-role="FX and rendering." data-summary="A first Houdini showreel exploring RBD, FLIP and Pyro." data-tools="Houdini (simulation); Substance Painter (texturing); Karma (rendering)." role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: FX Fundamentals" class="project" data-categories="year1" data-date="2022–2023" data-description="The goal was to learn the fundamentals of creating simulations in Houdini.&#10;&#10;I created a showreel exploring RBD, FLIP and Pyro simulations, including molten metal being poured into a sword mould.&#10;&#10;The sword mould was probably too ambitious for my first FLIP simulation, but I learnt a lot about Houdini’s interface and simulation workflows." data-role="FX and rendering." data-summary="A first Houdini showreel exploring RBD, FLIP and Pyro." data-tools="Houdini (simulation); Substance Painter (texturing); Karma (rendering)." role="button" tabindex="0">
 <div class="image-frame"><img alt="Glowing orange molten stream pouring into a container in a Houdini FX study." decoding="async" loading="lazy" src="images/thumbs/fx-fundamentals_v001.webp"/></div>
 <div class="project-meta"><div><h3>FX Fundamentals</h3><p>First Year · 2022–2023</p></div><span class="project-index">02</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Production VFX" class="project" data-categories="year1" data-date="2022–2023" data-description="A live-action integration exercise featuring a CG robot flying around a corner and interacting with CG apples on a barrel. This was my first time using Nuke and my first experience capturing footage, creating a LiDAR scan and tracking a scene. I’m pleased with the result and found it rewarding to bring my Maya and Nuke learning together." data-role="Compositing and animation." data-summary="A CG robot and interactive apples integrated into a live-action shot." data-tools="Nuke (compositing); Maya (animation); Arnold (rendering). CG models acquired online." role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: Production VFX" class="project" data-categories="year1" data-date="2022–2023" data-description="The goal was to integrate CG elements into live-action footage.&#10;&#10;I captured and tracked my own footage, created a LiDAR scan and animated a robot interacting with apples on a barrel.&#10;&#10;This was my first experience using Nuke, and I found it really rewarding bringing everything I’d learnt in Maya and Nuke together." data-role="Compositing and animation." data-summary="A CG robot and interactive apples integrated into a live-action shot." data-tools="Nuke (compositing); Maya (animation); Arnold (rendering). CG models acquired online." role="button" tabindex="0">
 <div class="image-frame"><img alt="Yellow CG object composited into a live-action corridor beside wheeled bins." decoding="async" loading="lazy" src="images/thumbs/production-vfx_v001.webp"/></div>
 <div class="project-meta"><div><h3>Production VFX</h3><p>First Year · 2022–2023</p></div><span class="project-index">03</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Compositing Fundamentals" class="project" data-categories="year1" data-date="2022–2023" data-description="A foundational Nuke exercise covering rotoscoping, roto cleanup, removal and digital makeup. It was my first formal introduction to these techniques and built a foundation for understanding how they fit into VFX workflows." data-role="Compositing." data-summary="A Nuke fundamentals project covering roto, cleanup, removal and digital makeup." data-tools="Nuke and Photoshop (compositing). Some assets acquired online." role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: Compositing Fundamentals" class="project" data-categories="year1" data-date="2022–2023" data-description="The goal was to learn the fundamentals of compositing in Nuke.&#10;&#10;I completed a series of shots covering rotoscoping, cleanup, object removal and digital makeup.&#10;&#10;I particularly enjoyed learning about the workflow in Nuke and the invisible side of VFX that often goes unnoticed." data-role="Compositing." data-summary="A Nuke fundamentals project covering roto, cleanup, removal and digital makeup." data-tools="Nuke and Photoshop (compositing). Some assets acquired online." role="button" tabindex="0">
 <div class="image-frame"><img alt="Woman holding a phone with a composited screen against a green backdrop." decoding="async" loading="lazy" src="images/thumbs/compositing-fundamentals_v001.webp"/></div>
 <div class="project-meta"><div><h3>Compositing Fundamentals</h3><p>First Year · 2022–2023</p></div><span class="project-index">04</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Team Project" class="project" data-categories="year1" data-date="2022–2023" data-description="A team animation about gambling and its predatory effects, told through a story between two characters. My contributions included compositing the screens, modelling an asset, editing the final piece and creating the script, AI-assisted voice-over and subtitles." data-role="Maya modelling and rendering; compositing; editing; script, AI-assisted voice-over and subtitles." data-summary="A team short using a character-led story to explore gambling and its effects." data-tools="Nuke (compositing); Maya (modelling); Premiere Pro (editing); Arnold (rendering)." role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: Team Project" class="project" data-categories="year1" data-date="2022–2023" data-description="The goal was to create a short animation exploring the predatory nature of gambling through two characters.&#10;&#10;I wrote the script, trained AI voices using ElevenLabs, created subtitles, modelled an asset, composited the screens and edited the final piece.&#10;&#10;I really enjoyed working as a generalist and contributing to so many aspects of the project. Experimenting with AI voices was still relatively new at the time, and I think they helped tie the final edit together." data-role="Maya modelling and rendering; compositing; editing; script, AI-assisted voice-over and subtitles." data-summary="A team short using a character-led story to explore gambling and its effects." data-tools="Nuke (compositing); Maya (modelling); Premiere Pro (editing); Arnold (rendering)." role="button" tabindex="0">
 <div class="image-frame"><img alt="Desk scene with a pixel character, pencil cup and monitor from a team animation." decoding="async" loading="lazy" src="images/thumbs/team-project_v001.webp"/></div>
 <div class="project-meta"><div><h3>Team Project</h3><p>First Year · 2022–2023</p></div><span class="project-index">05</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Compositing" class="project" data-categories="year2" data-date="2023–2024" data-description="A showreel extending beyond the first-year fundamentals, with advanced roto and integration, digital matte painting, and green-screen removal and integration. It also includes a FLIP simulation and layout work." data-role="Compositing, simulation and layout." data-summary="A compositing reel exploring advanced roto, integration, DMP and green screen." data-tools="Nuke (compositing); Houdini (FLIP simulation and layout); Karma (rendering)." role="button" tabindex="0" hidden="">
+<article aria-controls="project-viewer" aria-label="Open project: Compositing" class="project" data-categories="year2" data-date="2023–2024" data-description="The goal was to build on the compositing techniques I learnt in first year.&#10;&#10;I created a showreel covering rotoscoping, digital matte painting and greenscreen keying in Nuke, alongside a FLIP simulation in Houdini.&#10;&#10;I’m particularly happy with the look of the keying shot. Although I feel the FX were the weakest part, I learnt a lot about compositing, particularly Nuke’s 3D system." data-role="Compositing, simulation and layout." data-summary="A compositing reel exploring advanced roto, integration, DMP and green screen." data-tools="Nuke (compositing); Houdini (FLIP simulation and layout); Karma (rendering)." role="button" tabindex="0" hidden="">
 <div class="image-frame"><img alt="Astronaut composite transitioning from green screen to a space scene." decoding="async" loading="lazy" src="images/thumbs/compositing_v001.webp"/></div>
 <div class="project-meta"><div><h3>Compositing</h3><p>Second Year · 2023–2024</p></div><span class="project-index">01</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Modelling" class="project" data-categories="year2" data-date="2023–2024" data-description="A character-development project following Evette from sketches and concept art through Maya modelling and Arnold render passes. The accompanying report documents the stages of development in more detail." data-role="Modelling, texturing and rendering." data-summary="Evette, a 3D character developed from initial sketches through final render passes." data-tools="Maya (modelling); Substance Painter (texturing); Arnold (rendering)." role="button" tabindex="0" hidden="">
+<article aria-controls="project-viewer" aria-label="Open project: Modelling" class="project" data-categories="year2" data-date="2023–2024" data-description="The goal was to develop an original 3D character from initial concept through to a final render.&#10;&#10;I researched and sketched ideas for Evette, developing her backstory and the world she inhabits before modelling, texturing and rendering her in 3D.&#10;&#10;Seeing my pencil sketch come to life in 3D was particularly rewarding. I’m happy with the final character, although I’d refine the topology and push the stylisation further." data-role="Modelling, texturing and rendering." data-summary="Evette, a 3D character developed from initial sketches through final render passes." data-tools="Maya (modelling); Substance Painter (texturing); Arnold (rendering)." role="button" tabindex="0" hidden="">
 <div class="image-frame"><img alt="Stylized blonde character model centered against pink and blue backgrounds." decoding="async" loading="lazy" src="images/thumbs/modelling_v001.webp"/></div>
 <div class="project-meta"><div><h3>Modelling</h3><p>Second Year · 2023–2024</p></div><span class="project-index">02</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Character Rigging" class="project" data-categories="year2" data-date="2023–2024" data-description="A continuation of Evette’s modelling project, creating a custom Maya rig and walk cycle. The animation also shows several outfits designed and modelled for the character, including a separately rigged dress for more believable movement." data-role="Modelling, texturing, rigging, animation and rendering." data-summary="A custom character rig and walk cycle for Evette, including a secondary dress rig." data-tools="Maya (modelling, rigging and animation); Substance Painter (texturing); Arnold (rendering)." hidden="" id="uni-y2-rigging" role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: Character Rigging" class="project" data-categories="year2" data-date="2023–2024" data-description="The goal was to create a custom character rig and walk cycle in Maya.&#10;&#10;I used Evette from my previous assignment, creating several outfits and a separate rig for her dress.&#10;&#10;I really enjoyed seeing Evette move and pose. I got a little carried away adding features, which slowed the rig down. Next time, I’d use Maya’s file referencing to load each outfit separately and take more care optimising the rig." data-role="Modelling, texturing, rigging, animation and rendering." data-summary="A custom character rig and walk cycle for Evette, including a secondary dress rig." data-tools="Maya (modelling, rigging and animation); Substance Painter (texturing); Arnold (rendering)." hidden="" id="uni-y2-rigging" role="button" tabindex="0">
 <div class="image-frame"><img alt="Two poses of a stylized character in different outfits, showing a rigging study." decoding="async" loading="lazy" src="images/thumbs/character-rigging_v001.webp"/></div>
 <div class="project-meta"><div><h3>Character Rigging</h3><p>Second Year · 2023–2024</p></div><span class="project-index">03</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: FX" class="project" data-categories="year2" data-date="2023–2024" data-description="A four-part Houdini FX reel featuring procedural modelling, Pyro smoke, smoke and particles interacting with a custom Maya-rigged character, and a Pyro-powered growth effect with ripple simulations." data-role="All work shown." data-summary="A Houdini reel spanning procedural modelling, Pyro, particles and ripple simulations." data-tools="Maya (character animation); Houdini (procedural modelling and simulations); Substance Painter (texturing); Karma (rendering)." role="button" tabindex="0" hidden="">
+<article aria-controls="project-viewer" aria-label="Open project: FX" class="project" data-categories="year2" data-date="2023–2024" data-description="The goal was to explore different FX techniques in Houdini.&#10;&#10;I created a four-part showreel featuring a procedural terrarium, Pyro, particle interactions with Evette and a ripple simulation.&#10;&#10;I particularly enjoyed building the terrarium and learning about procedural modelling. I think the character and ripple shots were the strongest, and I learnt a lot about incorporating Alembic animations into FX workflows." data-role="All work shown." data-summary="A Houdini reel spanning procedural modelling, Pyro, particles and ripple simulations." data-tools="Maya (character animation); Houdini (procedural modelling and simulations); Substance Painter (texturing); Karma (rendering)." role="button" tabindex="0" hidden="">
 <div class="image-frame"><img alt="Stylized witch holding a staff amid blue and purple smoke effects." decoding="async" loading="lazy" src="images/thumbs/fx_v001.webp"/></div>
 <div class="project-meta"><div><h3>FX</h3><p>Second Year · 2023–2024</p></div><span class="project-index">04</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Thematic Project" class="project" data-categories="year2" data-date="2023–2024" data-description="A team project building a procedural environment in Houdini. I generated the terrain with heightfields, composited the completed environment and led the team by coordinating discussions and tracking progress. The result could be improved, but the project strengthened my procedural environment, communication and team-leadership skills." data-role="Terrain generation and compositing; team lead." data-summary="A collaborative Houdini environment project focused on terrain and procedural workflows." data-tools="Houdini (terrain and modelling); Karma (rendering)." role="button" tabindex="0" hidden="">
+<article aria-controls="project-viewer" aria-label="Open project: Thematic Project" class="project" data-categories="year2" data-date="2023–2024" data-description="The goal was to create a procedural environment in Houdini as a team.&#10;&#10;I led the team, managed the project admin and documented everyone’s weekly progress. I also created the terrain and water shaders, and composited the final environment.&#10;&#10;I enjoyed experimenting with heightfields, although the final environment could be more refined. I also learnt how to adapt our plans while making the most of the work we’d already done." data-role="Terrain generation and compositing; team lead." data-summary="A collaborative Houdini environment project focused on terrain and procedural workflows." data-tools="Houdini (terrain and modelling); Karma (rendering)." role="button" tabindex="0" hidden="">
 <div class="image-frame"><img alt="Rocky landscape with overlaid tracking graphics from a VFX project." decoding="async" loading="lazy" src="images/thumbs/thematic-project_v001.webp"/></div>
 <div class="project-meta"><div><h3>Thematic Project</h3><p>Second Year · 2023–2024</p></div><span class="project-index">05</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: VFX Integration" class="project" data-categories="year3" data-date="2024–2025" data-description="Two live-action integration shots using footage from Pexels: a CG rock extension and portal, followed by a Houdini FLIP-water village with procedural buildings. I’m happy with both shots and their integration; if revisiting them, I’d refine the quickly built village assets, which are less convincing in close-up." data-role="Compositing, layout, environment creation, simulation, texturing and asset creation as shown." data-summary="Two live-action CG integration shots: a portal through a rock face and a water-swept village." data-tools="Nuke (tracking and compositing); Unreal Engine 5 (environment); Houdini (rock, particles, FLIP and procedural buildings); Maya (windmill and boat modelling); Substance Painter; Karma." hidden="" id="uni-y3-integration" role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: VFX Integration" class="project" data-categories="year3" data-date="2024–2025" data-description="The goal of this assignment was to integrate CG elements into two live-action shots using footage from Pexels.&#10;&#10;I created a CG rock extension with a portal using Houdini particles, and a procedural village with a FLIP water simulation.&#10;&#10;I’m happy with how both shots integrated, although I’d spend more time refining the village assets as they’re less convincing in close-up." data-role="Compositing, layout, environment creation, simulation, texturing and asset creation as shown." data-summary="Two live-action CG integration shots: a portal through a rock face and a water-swept village." data-tools="Nuke (tracking and compositing); Unreal Engine 5 (environment); Houdini (rock, particles, FLIP and procedural buildings); Maya (windmill and boat modelling); Substance Painter; Karma." hidden="" id="uni-y3-integration" role="button" tabindex="0">
 <div class="image-frame"><img alt="Foggy waterside village with a windmill and cottage in a VFX integration scene." decoding="async" loading="lazy" src="images/thumbs/vfx-integration_v001.webp"/></div>
 <div class="project-meta"><div><h3>VFX Integration</h3><p>Third Year · 2024–2025</p></div><span class="project-index">01</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Unreal Project: Dreamscaper" class="project" data-categories="year3" data-date="2024–2025" data-description="A group project with games students to take Dreamscaper from concept to playable demo. I led the visual and FX work, including character modelling and animation, environment assets, asset pipelines into Unreal and Niagara effects. I enjoyed collaborating across disciplines and learned how to iterate quickly on a larger project." data-role="3D modelling, texturing, Unreal shaders and layout, Niagara FX, and Maya animation; visual/FX lead." data-summary="A cross-discipline team project developing a game from concept to playable demo." data-tools="Unreal Engine 5 (shaders, layout and Niagara FX); Maya (modelling and animation); Substance Painter (texturing); Arnold (rendering)." hidden="" id="uni-y3-dreamscaper" role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: Unreal Project: Dreamscaper" class="project" data-categories="year3" data-date="2024–2025" data-description="The goal of this assignment was to work alongside games students to develop a playable game demo from an initial concept.&#10;&#10;I led the visual and FX work, including character modelling, animation, environment assets and Niagara effects in Unreal Engine.&#10;&#10;I learnt a lot about collaborating with people from different disciplines and communicating technical ideas in a more conversational way." data-role="3D modelling, texturing, Unreal shaders and layout, Niagara FX, and Maya animation; visual/FX lead." data-summary="A cross-discipline team project developing a game from concept to playable demo." data-tools="Unreal Engine 5 (shaders, layout and Niagara FX); Maya (modelling and animation); Substance Painter (texturing); Arnold (rendering)." hidden="" id="uni-y3-dreamscaper" role="button" tabindex="0">
 <div class="image-frame"><img alt="Stylized teal-faced game character in a blue crystalline Dreamscaper environment." decoding="async" loading="lazy" src="images/thumbs/unreal-project-dreamscaper_v001.webp"/></div>
 <div class="project-meta"><div><h3>Unreal Project: Dreamscaper</h3><p>Third Year · 2024–2025</p></div><span class="project-index">02</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Crafting a Visual Experience" class="project" data-categories="year3" data-date="2024–2025" data-description="A short animation/advertisement themed around 3D printing. I supported compositing across teams and led my own team developing experimental Houdini shaders, alongside FX, sculpting and 2D/3D compositing. Taking on many responsibilities spread my focus thin; a clearer intent and more focused shot plan would have made the final piece more cohesive." data-role="Team leadership and meetings; FX; sculpting; compositing." data-summary="A collaborative 3D-printing animation exploring experimental shaders and compositing." data-tools="Nomad Sculpt (sculpting); Maya (modelling); Nuke (compositing); Houdini (simulations and shaders); Karma (rendering)." role="button" tabindex="0" hidden="">
+<article aria-controls="project-viewer" aria-label="Open project: Crafting a Visual Experience" class="project" data-categories="year3" data-date="2024–2025" data-description="The goal was to create a short animated advertisement centred around 3D printing.&#10;&#10;I led a team experimenting with shaders and Houdini’s newly released Copernicus system. I also worked on FX, sculpting and compositing across teams.&#10;&#10;I feel I took on too many responsibilities. The final product works well as a concept piece but could have been more refined with a clearer direction and smaller scope." data-role="Team leadership and meetings; FX; sculpting; compositing." data-summary="A collaborative 3D-printing animation exploring experimental shaders and compositing." data-tools="Nomad Sculpt (sculpting); Maya (modelling); Nuke (compositing); Houdini (simulations and shaders); Karma (rendering)." role="button" tabindex="0" hidden="">
 <div class="image-frame"><img alt="Grayscale 3D balance scale model with suspended objects and tabletop props." decoding="async" loading="lazy" src="images/thumbs/crafting-a-visual-experience_v001.webp"/></div>
 <div class="project-meta"><div><h3>Crafting a Visual Experience</h3><p>Third Year · 2024–2025</p></div><span class="project-index">03</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Innovation Project" class="project" data-categories="year3" data-date="2024–2025" data-description="I developed a Houdini Digital Asset that generates buildings along a user-drawn curve, building on a procedural terrarium project. The tool supports interior layouts, doors, windows, furniture, roofs, room extensions and randomized props, with controls designed for flexibility and ease of use. It was less about a flashy final model and more about learning HDA workflows, procedural design and thoughtful interfaces." data-role="Houdini Digital Asset development." data-summary="A flexible Houdini tool for generating buildings and interiors along a user-drawn curve." data-tools="Houdini 20 (HDA and procedural modelling). Some model assets acquired online." hidden="" role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: Innovation Project" class="project" data-categories="year3" data-date="2024–2025" data-description="The goal was to learn how to create a Houdini Digital Asset (HDA) that was easy for others to use.&#10;&#10;Building on my second-year procedural terrarium, I developed a tool to generate basic buildings and scatter assets with individual placement controls.&#10;&#10;I learnt a lot about effective menu design, particularly how to accommodate both randomised and individual controls as the number of assets increased." data-role="Houdini Digital Asset development." data-summary="A flexible Houdini tool for generating buildings and interiors along a user-drawn curve." data-tools="Houdini 20 (HDA and procedural modelling). Some model assets acquired online." hidden="" role="button" tabindex="0">
 <div class="image-frame"><img alt="Houdini project view showing a tiled tabletop model and its scene layout." decoding="async" loading="lazy" src="images/thumbs/innovation-project_v001.webp"/></div>
 <div class="project-meta"><div><h3>Innovation Project</h3><p>Third Year · 2024–2025</p></div><span class="project-index">04</span></div>
 </article>
-<article aria-controls="project-viewer" aria-label="Open project: Synoptic Project" class="project" data-categories="year3" data-date="2024–2025" data-description="My dissertation project developing a full VFX pipeline to integrate a CG red-panda-inspired creature into live-action footage, from modelling, sculpting and rigging through animation, grooming and compositing. The model, texturing and first integration are the strongest parts; the animation and second shot are less resolved. The scope was too ambitious for the time, and a more focused plan would have produced a stronger result, but the process taught me a great deal." data-role="All work shown, including modelling, sculpting, rigging, animation, grooming and compositing." data-summary="A dissertation project building and integrating a CG creature through a complete VFX pipeline." data-tools="Nomad Sculpt (sculpting); Nuke (compositing); Houdini (grooming and simulations); Substance Painter (texturing); Karma (rendering)." hidden="" role="button" tabindex="0">
+<article aria-controls="project-viewer" aria-label="Open project: Synoptic Project" class="project" data-categories="year3" data-date="2024–2025" data-description="For my dissertation, I chose to explore a full VFX pipeline by integrating a CG creature inspired by a red panda into live-action footage.&#10;&#10;I took the asset from start to finish, including modelling, rigging, animation, grooming in Houdini and compositing.&#10;&#10;I’m happy with the modelling, texturing and first integration shot. Although I managed to finish both shots, I feel they’re inconsistent in quality and all aspects could be refined further." data-role="All work shown, including modelling, sculpting, rigging, animation, grooming and compositing." data-summary="A dissertation project building and integrating a CG creature through a complete VFX pipeline." data-tools="Nomad Sculpt (sculpting); Nuke (compositing); Houdini (grooming and simulations); Substance Painter (texturing); Karma (rendering)." hidden="" role="button" tabindex="0">
 <div class="image-frame"><img alt="Furry reddish animal beside a mug in a leafy outdoor scene." decoding="async" loading="lazy" src="images/thumbs/synoptic-project_v001.webp"/></div>
 <div class="project-meta"><div><h3>Synoptic Project</h3><p>Third Year · 2024–2025</p></div><span class="project-index">05</span></div>
 </article>
@@ -2947,185 +3205,135 @@ Overall, I’m happy with both outcomes for these shots. I found the workflow in
 <div class="wrap">
 <div class="about-intro">
 <div class="section-eyebrow">About</div>
-<h2 id="about-heading">Kieran Schofield</h2>
+<h2 id="about-heading"><span>K</span>ieran <span>S</span>chofield</h2>
 <p class="about-lead">I'm Kieran Schofield, a Manchester-based VFX artist working in commercial post-production, specialising in compositing, CG integration and FX using Nuke, Houdini and Maya.</p>
 <p>Across the site you can find my professional work, personal projects and an archive of work from my time studying at Manchester Metropolitan University.</p>
 <p class="about-contact-line">If you want to chat or have any questions, feel free to <a href="https://www.linkedin.com/in/kieran-schofield-a59137178/" rel="noreferrer" target="_blank"><span>reach out on LinkedIn!</span><svg aria-hidden="true" class="nav-icon" focusable="false" viewBox="0 0 24 24"><rect height="17" rx="2" width="17" x="3.5" y="3.5"/><path d="M8.25 10v6m0-8.5v.1M11.5 16v-6m0 2c0-2.8 4.25-2.8 4.25 0v4"/></svg></a><br/>You can also view my 3D work on <a href="https://www.artstation.com/kieranschofield" rel="noopener noreferrer" target="_blank">ArtStation Portfolio<svg aria-hidden="true" class="social-icon" focusable="false" viewBox="0 0 24 24"><path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z"/></svg></a></p>
 </div>
-<section aria-labelledby="skills-heading" class="about-network-section skills-section">
-<div class="skills-heading">
-<h2 id="skills-heading">Skills &amp; Software</h2>
+<div class="profile-record">
+<section aria-labelledby="timeline-heading" class="timeline-network-section">
+<div class="about-network-heading">
+<h2 id="timeline-heading">Professional Work</h2>
 </div>
-<div class="skills-categories">
-<article aria-labelledby="skills-category-3d" class="skills-category skills-category--3d">
-<h3 id="skills-category-3d">3D &amp; Asset Creation</h3>
-<div class="skills-software-grid">
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/maya_logo_v001.svg"></span><div><h4>Maya</h4><p>Modelling, rigging &amp; animation</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/nomad_sculpt_logo_v001.ico"></span><div><h4>Nomad Sculpt</h4><p>Digital sculpting</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/substance_3d_painter_icon_v001.svg"></span><div><h4>Substance Painter</h4><p>PBR texturing &amp; material authoring</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/kiri_engine_logo_v001.png"></span><div><h4>KIRI Engine</h4><p>Photogrammetry and 3D scanning for capturing real-world objects as detailed 3D models.</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/polycam_logo_v001.png"></span><div><h4>Polycam</h4><p>LiDAR scanning and photogrammetry for capturing real-world environments, objects and set geometry.</p></div></div>
+<div class="timeline-network" id="timeline-items">
+<article class="timeline-card timeline-card--work">
+<div class="timeline-entry-heading">
+<div>
+<h3>VFX Generalist</h3>
+<div class="timeline-organisation">CHIEF Productions</div>
+</div>
+<span class="timeline-date">September 2026 — Present</span>
+</div>
+<p>Working across commercial VFX productions in post-production. Contributing to compositing, CG and asset creation as part of a collaborative VFX team.</p>
+<div class="timeline-branches">
+<div class="branch-label">Skills</div>
+<div class="branch-bubbles"><span class="branch-bubble">Compositing</span><span class="branch-bubble">CG</span><span class="branch-bubble">Asset creation</span><span class="branch-bubble" data-kind="task">Assisted in pipeline development</span></div>
+</div>
+<div class="timeline-project-links" aria-label="Related CHIEF Productions projects"><a href="#professional/blinds-direct" data-project-title="Blinds Direct">Blinds Direct</a></div>
+</article>
+<article class="timeline-card timeline-card--work">
+<div class="timeline-entry-heading">
+<div>
+<h3>Freelance Visual Effects Artist</h3>
+<div class="timeline-organisation">UK-based, available for freelance and on-location work</div>
+</div>
+<span class="timeline-date">September 2025 — August 2026</span>
+</div>
+<p>Contributed to client VFX projects during post-production.</p>
+<div class="timeline-branches">
+<div class="branch-label">Skills</div>
+<div class="branch-bubbles"><span class="branch-bubble">Client projects</span><span class="branch-bubble">Post-production</span><span class="branch-bubble">CG</span><span class="branch-bubble" data-kind="task">Client administration</span></div>
+</div>
+<div class="timeline-project-links" aria-label="Related freelance projects"><a href="#professional/marks-and-spencer-food-eat-well" data-project-title="Marks &amp; Spencer Food / Eat Well">Marks &amp; Spencer Food</a><a href="#professional/karen-betts" data-project-title="Karen Betts">Karen Betts</a><a href="#professional/london-eye-lenses-breathtaking" data-project-title="London Eye – Lenses – Breathtaking">London Eye</a></div>
+</article>
+<article class="timeline-card timeline-card--work">
+<div class="timeline-entry-heading">
+<div>
+<h3>VFX Lab Demonstrator (Teaching Assistant)</h3>
+<div class="timeline-organisation">Manchester Metropolitan University</div>
+</div>
+<span class="timeline-date">September 2023 — August 2025</span>
+</div>
+<p>Supported first- and second-year students with practical VFX and animation workflows.</p>
+<div class="timeline-branches">
+<div class="branch-label">Skills</div>
+<div class="branch-bubbles"><span class="branch-bubble">3D</span><span class="branch-bubble">Compositing</span><span class="branch-bubble">Rigging</span><span class="branch-bubble">FX workflows</span><span class="branch-bubble" data-kind="task">Covering lectures</span><span class="branch-bubble" data-kind="task">Teaching</span><span class="branch-bubble" data-kind="task">Student support</span></div>
+<div class="branch-label">Software</div>
+<div class="branch-bubbles"><span class="branch-bubble" data-kind="tool"><img src="images/skills/maya_logo_v001.svg" alt="" width="20" height="20"/>Maya</span><span class="branch-bubble" data-kind="tool"><img src="images/skills/houdini_icon_v001.svg" alt="" width="20" height="20"/>Houdini</span><span class="branch-bubble" data-kind="tool"><img src="images/skills/nuke_icon_v001.svg" alt="" width="20" height="20"/>Nuke</span><span class="branch-bubble" data-kind="tool"><img src="images/skills/substance_3d_painter_icon_v001.svg" alt="" width="20" height="20"/>Substance Painter</span></div>
 </div>
 </article>
-<article aria-labelledby="skills-category-fx" class="skills-category skills-category--fx">
-<h3 id="skills-category-fx">FX &amp; Procedural</h3>
-<div class="skills-software-grid">
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/houdini_icon_v001.svg"></span><div><h4>Houdini</h4><p>Procedural modelling, HDAs, RBD, FLIP &amp; Pyro simulations, particles &amp; grooming</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/unreal_engine_logo_v001.svg"></span><div><h4>Unreal Engine 5 &amp; Niagara</h4><p>Environment layout, lighting, shaders &amp; real-time FX</p></div></div>
+<article class="timeline-card timeline-card--work timeline-compact">
+<div class="timeline-entry-heading">
+<div>
+<h3>Workforce Business Intelligence Assistant</h3>
+<div class="timeline-organisation">NHS CHFT (Calderdale Huddersfield Foundation Trust)</div>
 </div>
-</article>
-<article aria-labelledby="skills-category-lighting" class="skills-category skills-category--lighting">
-<h3 id="skills-category-lighting">Lighting &amp; Rendering</h3>
-<div class="skills-software-grid">
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/arnold_full_icon_v001.svg"></span><div><h4>Arnold</h4><p>Shader development, lighting &amp; rendering</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/karma_symbol_v001.svg"></span><div><h4>Karma</h4><p>Shader development, lighting &amp; MaterialX rendering</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/vray_logo_v001.svg"></span><div><h4>V-Ray</h4><p>Shader development, lighting &amp; rendering</p></div></div>
+<span class="timeline-date">October 2019 — August 2022</span>
 </div>
-</article>
-<article aria-labelledby="skills-category-compositing" class="skills-category skills-category--compositing">
-<h3 id="skills-category-compositing">Compositing</h3>
-<div class="skills-software-grid">
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/nuke_icon_v001.svg"></span><div><h4>Nuke</h4><p>Keying, rotoscoping, 2D tracking, paint &amp; cleanup, CG integration, compositing &amp; custom workflow gizmos and toolsets</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon skills-software-icon--wordmark"><img alt="" src="images/skills/3dequalizer_logo_v001.png"></span><div><h4>3D Equalizer</h4><p>Camera solving &amp; matchmove</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/keentools_logo_v001.svg"></span><div><h4>KeenTools FaceTracker</h4><p>Facial tracking &amp; CG integration</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon skills-software-icon--silhouette"><img alt="" src="images/skills/silhouette_logo_v002.svg"></span><div><h4>Silhouette</h4><p>Spline rotoscoping &amp; matte refinement</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/comfyui_logo_v001.svg"></span><div><h4>ComfyUI</h4><p>AI-assisted mattes and painting elements</p></div></div>
-<div class="skills-software"><span aria-hidden="true" class="skills-software-icon"><img alt="" src="images/skills/photoshop_logo_v001.svg"></span><div><h4>Photoshop</h4><p>Image patching</p></div></div>
+<p>Completed a one-year apprenticeship before progressing to two years of full-time work, both remotely and on site. Supported staff by phone and Teams, providing technical support alongside business intelligence and administrative duties.</p>
+<div class="timeline-branches">
+<div class="branch-label">Responsibilities</div>
+<div class="branch-bubbles"><span class="branch-bubble" data-kind="task">Administration</span><span class="branch-bubble" data-kind="task">Phone &amp; Teams support</span><span class="branch-bubble" data-kind="task">Technical support</span><span class="branch-bubble" data-kind="task">ESR system admin</span><span class="branch-bubble" data-kind="task">Remote &amp; on-site</span><span class="branch-bubble" data-kind="task">Data &amp; reporting</span><span class="branch-bubble" data-kind="task">Business intelligence</span><span class="branch-bubble" data-kind="task">Excel spreadsheets</span><span class="branch-bubble" data-kind="task">SQL databases</span></div>
 </div>
 </article>
 </div>
 </section>
-<section aria-labelledby="timeline-heading" class="timeline-network-section">
+<section aria-labelledby="education-heading" class="timeline-network-section education-history">
 <div class="about-network-heading">
+<h2 id="education-heading">Education</h2>
+</div>
+<div class="timeline-network" id="education-items">
+<article class="timeline-card timeline-card--education">
+<div class="timeline-entry-heading">
 <div>
-<div class="section-eyebrow">Experience &amp; Qualifications</div>
-<h2 id="timeline-heading">Work &amp; Education</h2>
-</div>
-<p>A timeline of the roles and courses that brought me into visual effects, with related skills branching off each step.</p>
-</div>
-<div aria-controls="timeline-items" aria-label="Filter work and education" class="timeline-filter-controls" role="group">
-<button aria-pressed="true" class="timeline-filter" data-timeline-filter="all" type="button"><svg aria-hidden="true" class="timeline-filter-icon" focusable="false" viewBox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"/><rect height="7" rx="1" width="7" x="14" y="3"/><rect height="7" rx="1" width="7" x="3" y="14"/><rect height="7" rx="1" width="7" x="14" y="14"/></svg><span>All</span></button>
-<button aria-pressed="false" class="timeline-filter" data-timeline-filter="education" type="button"><svg aria-hidden="true" class="timeline-filter-icon" focusable="false" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg><span>Education</span></button>
-<button aria-pressed="false" class="timeline-filter" data-timeline-filter="work" type="button"><svg aria-hidden="true" class="timeline-filter-icon" focusable="false" viewBox="0 0 24 24"><rect height="13" rx="2" width="18" x="3" y="7"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg><span>Work</span></button>
-</div>
-<div aria-hidden="true" class="timeline-lane-headings">
-<span>Education</span><span></span><span>Work</span>
-</div>
-<div class="timeline-network" id="timeline-items">
-<article class="timeline-point has-work">
-<span aria-hidden="true" class="timeline-marker"></span>
-<div class="timeline-card timeline-card--work">
-<div class="timeline-card-topline"><span class="timeline-kind">Work</span><span class="timeline-date">September 2026 — Present</span></div>
-<h3>VFX Generalist</h3>
-<div class="timeline-organisation">CHIEF Productions</div>
-<p>Working across commercial VFX productions in post-production. Contributing to compositing, CG and asset creation as part of a collaborative VFX team.</p>
-<div class="timeline-branches">
-<div class="branch-label">Related work &amp; tools</div>
-<div class="branch-bubbles"><span class="branch-bubble">Compositing</span><span class="branch-bubble">CG</span><span class="branch-bubble">Asset creation</span><span class="branch-bubble">Nuke</span><span class="branch-bubble">3D Equalizer</span><span class="branch-bubble">Houdini</span><span class="branch-bubble">Maya</span><span class="branch-bubble">Assisted in pipeline development</span></div>
-</div>
-<div class="timeline-project-links" aria-label="Related CHIEF Productions projects"><a href="#professional/blinds-direct" data-project-title="Blinds Direct">Blinds Direct</a></div>
-<a class="timeline-archive-link" href="#professional">Browse my professional VFX work</a>
-</div>
-</article>
-<article class="timeline-point has-work">
-<span aria-hidden="true" class="timeline-marker"></span>
-<div class="timeline-card timeline-card--work">
-<div class="timeline-card-topline"><span class="timeline-kind">Work</span><span class="timeline-date">September 2025 — August 2026</span></div>
-<h3>Freelance Visual Effects Artist</h3>
-<div class="timeline-organisation">UK-based, available for freelance and on-location work</div>
-<p>Contributed to client VFX projects during post-production.</p>
-<div class="timeline-branches">
-<div class="branch-label">Related work</div>
-<div class="branch-bubbles"><span class="branch-bubble">Client projects</span><span class="branch-bubble">Post-production</span><span class="branch-bubble">CG</span><span class="branch-bubble">Nuke</span><span class="branch-bubble">Houdini</span><span class="branch-bubble">Maya</span><span class="branch-bubble">Client administration</span></div>
-</div>
-<div class="timeline-project-links" aria-label="Related freelance projects"><a href="#professional/marks-and-spencer-food-eat-well" data-project-title="Marks &amp; Spencer Food / Eat Well">Marks &amp; Spencer Food</a><a href="#professional/karen-betts" data-project-title="Karen Betts">Karen Betts</a><a href="#professional/london-eye-lenses-breathtaking" data-project-title="London Eye – Lenses – Breathtaking">London Eye</a></div>
-<a class="timeline-archive-link" href="#professional">Browse my professional VFX work</a>
-</div>
-</article>
-<article class="timeline-point has-education has-work">
-<span aria-hidden="true" class="timeline-marker"></span>
-<div class="timeline-card timeline-card--education">
-<div class="timeline-card-topline"><span class="timeline-kind">Education</span><span class="timeline-date">2022 — 2025</span></div>
 <h3>Manchester Metropolitan University</h3>
 <div class="timeline-organisation">BSc (Hons) Computer Science, Computer Animation &amp; Visual Effects</div>
+</div>
+<span class="timeline-date">2022 — 2025</span>
+</div>
 <p>Grade: First</p>
 <div class="timeline-branches">
 <div class="branch-label">Study areas</div>
 <div class="branch-bubbles"><span class="branch-bubble">Computer Science</span><span class="branch-bubble">Computer Animation</span><span class="branch-bubble">Visual Effects</span></div>
 </div>
 <a class="timeline-archive-link" href="#university">Browse the archive of my VFX work from my studies</a>
-</div>
-<div class="timeline-card timeline-card--work">
-<div class="timeline-card-topline"><span class="timeline-kind">Work</span><span class="timeline-date">September 2023 — August 2025</span></div>
-<h3>VFX Lab Demonstrator (Teaching Assistant)</h3>
-<div class="timeline-organisation">Manchester Metropolitan University</div>
-<p>Supported first- and second-year students with practical VFX and animation workflows.</p>
-<div class="timeline-branches">
-<div class="branch-label">Related areas &amp; tools</div>
-<div class="branch-bubbles"><span class="branch-bubble">3D</span><span class="branch-bubble">Compositing</span><span class="branch-bubble">Rigging</span><span class="branch-bubble">FX workflows</span><span class="branch-bubble">Maya</span><span class="branch-bubble">Houdini</span><span class="branch-bubble">Nuke</span><span class="branch-bubble">Substance Painter</span><span class="branch-bubble">Covering lectures</span><span class="branch-bubble">Teaching</span><span class="branch-bubble">Student support</span></div>
-</div>
-</div>
 </article>
-<article class="timeline-point has-education has-work">
-<span aria-hidden="true" class="timeline-marker"></span>
-<div class="timeline-card timeline-card--education">
-<div class="timeline-card-topline"><span class="timeline-kind">Education</span><span class="timeline-date">2021</span></div>
+<article class="timeline-card timeline-card--education timeline-compact">
+<div class="timeline-entry-heading">
+<div>
 <h3>Calderdale College</h3>
 <div class="timeline-organisation">Level 2 BTEC Diploma (Specialist 37–48) in Business Administration</div>
+</div>
+<span class="timeline-date">2021</span>
+</div>
 <div class="timeline-branches">
 <div class="branch-label">Qualification</div>
 <div class="branch-bubbles"><span class="branch-bubble">Business Administration</span><span class="branch-bubble">Level 2 BTEC</span></div>
 </div>
-</div>
-<div class="timeline-card timeline-card--work">
-<div class="timeline-card-topline"><span class="timeline-kind">Work</span><span class="timeline-date">October 2019 — August 2022</span></div>
-<h3>Workforce Business Intelligence Assistant</h3>
-<div class="timeline-organisation">NHS CHFT (Calderdale Huddersfield Foundation Trust)</div>
-<p>Completed a one-year apprenticeship before progressing to two years of full-time work, both remotely and on site. Supported staff by phone and Teams, providing technical support alongside business intelligence and administrative duties.</p>
-<div class="timeline-branches">
-<div class="branch-label">Related responsibilities</div>
-<div class="branch-bubbles"><span class="branch-bubble">Administration</span><span class="branch-bubble">Phone &amp; Teams support</span><span class="branch-bubble">Technical support</span><span class="branch-bubble">ESR system admin</span><span class="branch-bubble">Remote &amp; on-site</span><span class="branch-bubble">Data &amp; reporting</span><span class="branch-bubble">Business intelligence</span><span class="branch-bubble">Excel spreadsheets</span><span class="branch-bubble">SQL databases</span></div>
-</div>
-</div>
 </article>
-<article class="timeline-point has-education">
-<span aria-hidden="true" class="timeline-marker"></span>
-<div class="timeline-card timeline-card--education">
-<div class="timeline-card-topline"><span class="timeline-kind">Education</span><span class="timeline-date">2016 — 2018</span></div>
+<article class="timeline-card timeline-card--education timeline-compact">
+<div class="timeline-entry-heading">
+<div>
 <h3>Kirklees College</h3>
 <div class="timeline-organisation">Level 3 BTEC Extended Diploma in Computing in Business</div>
+</div>
+<span class="timeline-date">2016 — 2018</span>
+</div>
 <p>Grade: D*DD</p>
 <div class="timeline-branches">
 <div class="branch-label">Qualification</div>
 <div class="branch-bubbles"><span class="branch-bubble">Computing in Business</span><span class="branch-bubble">Level 3 BTEC</span></div>
 </div>
-</div>
 </article>
 </div>
 </section>
+</div>
 </div>
 </section>
 </main>
 <footer class="wrap footer"><span>KIERAN SCHOFIELD VFX GENERALIST<br/>© 2026 Kieran Schofield – All Rights Reserved</span><nav aria-label="Social links" class="footer-links"><a aria-label="ArtStation Portfolio" class="social-icon-link" data-icon="artstation" data-label="ArtStation Portfolio" href="https://www.artstation.com/kieranschofield" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="social-icon" focusable="false" viewBox="0 0 24 24"><path d="M0 17.723l2.027 3.505h.001a2.424 2.424 0 0 0 2.164 1.333h13.457l-2.792-4.838H0zm24 .025c0-.484-.143-.935-.388-1.314L15.728 2.728a2.424 2.424 0 0 0-2.142-1.289H9.419L21.598 22.54l1.92-3.325c.378-.637.482-.919.482-1.467zm-11.129-3.462L7.428 4.858l-5.444 9.428h10.887z"/></svg></a><a aria-label="LinkedIn" class="social-icon-link" data-icon="linkedin" data-label="LinkedIn" href="https://www.linkedin.com/in/kieran-schofield-a59137178/" rel="noreferrer" target="_blank"><svg aria-hidden="true" class="social-icon social-icon-linkedin" focusable="false" viewBox="0 0 24 24"><rect height="17" rx="2" width="17" x="3.5" y="3.5"/><path d="M8.25 10v6m0-8.5v.1M11.5 16v-6m0 2c0-2.8 4.25-2.8 4.25 0v4"/></svg></a><a aria-label="Vimeo" class="social-icon-link" data-icon="vimeo" data-label="Vimeo" href="https://vimeo.com/user246299472" rel="noreferrer" target="_blank"><svg aria-hidden="true" class="social-icon social-icon-vimeo" focusable="false" viewBox="0 0 24 24"><path d="M23.9765 6.4168c-.105 2.338-1.739 5.5429-4.894 9.6088-3.2679 4.247-6.0258 6.3699-8.2898 6.3699-1.409 0-2.578-1.294-3.553-3.881l-1.9179-7.1138c-.719-2.584-1.488-3.878-2.312-3.878-.179 0-.806.378-1.8809 1.132l-1.129-1.457a315.06 315.06 0 003.501-3.1279c1.579-1.368 2.765-2.085 3.5539-2.159 1.867-.18 3.016 1.1 3.447 3.838.465 2.953.789 4.789.971 5.5069.5389 2.45 1.1309 3.674 1.7759 3.674.502 0 1.256-.796 2.265-2.385 1.004-1.589 1.54-2.797 1.612-3.628.144-1.371-.395-2.061-1.614-2.061-.574 0-1.167.121-1.777.391 1.186-3.8679 3.434-5.7568 6.7619-5.6368 2.4729.06 3.6279 1.664 3.4929 4.7969z"/></svg></a><a aria-label="Little Black Book" class="social-icon-link" data-icon="lbb" data-label="Little Black Book" href="https://lbbonline.com/people/Kieran-Schofield" rel="noopener noreferrer" target="_blank"><span aria-hidden="true" class="social-icon-lbb"></span></a></nav></footer>
 </div>
-<script>(() => {
-  const timeline = document.getElementById('timeline-items');
-  if (!timeline) return;
-  const buttons = [...document.querySelectorAll('[data-timeline-filter]')];
-  const points = [...timeline.querySelectorAll('.timeline-point')];
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const filter = button.dataset.timelineFilter;
-    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    points.forEach(point => {
-      const education = point.classList.contains('has-education') && (filter === 'all' || filter === 'education');
-      const work = point.classList.contains('has-work') && (filter === 'all' || filter === 'work');
-      point.hidden = !education && !work;
-      point.querySelector('.timeline-card--education')?.toggleAttribute('hidden', !education);
-      point.querySelector('.timeline-card--work')?.toggleAttribute('hidden', !work);
-    });
-  }));
-})();
-
+<script>
 const professionalFilterButtons = [...document.querySelectorAll('[data-prof-filter]')];
 const professionalRows = [...document.querySelectorAll('.prof-row[data-prof-categories]')];
 professionalFilterButtons.forEach(button => button.addEventListener('click', () => {
@@ -4062,10 +4270,10 @@ document.querySelectorAll('.collection-block').forEach(collection => {
         if (match) return `images/skills/${match[1]}`;
         return '';
       };
-      if (!professional) state.tileTools=[];
+      state.tileTools=[];
       tools.forEach(tool => {
         const iconSource = iconFor(tool.name);
-        if (!professional && iconSource && !/pexels/i.test(tool.name) &&
+        if (iconSource && !/pexels/i.test(tool.name) &&
             !state.tileTools.some(item=>item.src===iconSource)) {
           state.tileTools.push({name:tool.name,src:iconSource});
         }
@@ -4212,11 +4420,11 @@ document.querySelectorAll('.collection-block').forEach(collection => {
         });
         frame.src = source.href;
         frame.title = `${mediaTitle} — ${item.type === 'vimeo' ? 'Vimeo' : 'YouTube'} video`;
-        frame.loading = 'lazy';
+        frame.loading = professional ? 'lazy' : 'eager';
         frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         frame.setAttribute('allowfullscreen', '');
         frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        if (item.type === 'youtube') {
+        if (item.type === 'youtube' && professional) {
           const play = node('button', 'pro-play');
           play.type = 'button';
           play.setAttribute('aria-label', `Play ${mediaTitle} on YouTube`);
@@ -4224,14 +4432,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
           poster.loading = 'lazy';
           poster.alt = '';
           const still = 'https://img.youtube.com/vi/' + youtubeVideoId(item.src) + '/hqdefault.jpg';
-          if(!professional){
-            const wide=still.replace('hqdefault','maxresdefault');
-            const fallback=()=>setImageSource(poster,card._thumb);
-            poster.onload=()=>{
-              if(poster.src===wide && poster.naturalWidth<320) fallback();
-            };
-            setImageSource(poster,wide,fallback);
-          } else setImageSource(poster, record.image || (state.mediaIndex === 0 && card?._thumb) || still, () => {
+          setImageSource(poster, record.image || still, () => {
             poster.onerror = () => poster.remove();
             poster.src = still;
           });
@@ -4312,7 +4513,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
           subtitle: isPersonal && date !== 'Not added yet'
             ? `Created ${date}${personalSummary ? `, ${personalSummary}` : ''}`
             : isUniversity ? projectSubtitleText : summary || projectSubtitleText,
-          overview: description || 'Project notes not added yet.', empty: !description,
+          overview: (isUniversity ? card.dataset.description : description) || 'Project notes not added yet.', empty: !description,
           role: role || 'Not added yet',
           contribution: contribution || 'Not added yet',
           hideContribution: genericContribution,
@@ -4347,6 +4548,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       facts.hidden = factBoxes.every(box => box.hidden);
       overviewLabel.hidden = overview.hidden = details.empty;
       renderTools(details.tools);
+      if(professional) record.timelineTools=state.tileTools;
       links.replaceChildren();
       const externalLinks = record.card ? (() => {
         const card = record.card;
@@ -4399,10 +4601,18 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       count.textContent = String(options.position).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
       main.setAttribute('aria-label',details.title + ', project ' + options.position + ' of ' + total);
       links.hidden = !links.childElementCount;
-      renderMedia(0);
+      if(professional) renderMedia(0);
+      else mediaPicker.hidden=true;
     }
     populate(records[0]);
+    state.activateMedia=()=>renderMedia(state.mediaIndex);
     state.resetPlayback = () => {
+      if (!professional) {
+        stage.replaceChildren();
+        mediaRail.replaceChildren();
+        mediaPicker.hidden=true;
+        return;
+      }
       if (stage.querySelector('iframe') || stage.querySelector('video')) renderMedia(state.mediaIndex);
     };
     return state;
@@ -4412,7 +4622,8 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     const professional = id === 'professional-showcase';
     const root = node('section','project-showcase');
     root.id=id;
-    const gallery=id==='personal-showcase';
+    const archive=id==='university-showcase';
+    const gallery=archive || id==='personal-showcase';
     root.setAttribute('aria-roledescription',gallery?'gallery':'carousel');
     root.setAttribute('aria-label', label);
     const brands=node('div','pro-brands');
@@ -4423,8 +4634,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       root.append(brands);
 
       track.hidden=true;
-    } else if(id==='university-showcase') root.append(track,options.yearBooks[0].parentElement,brands);
-    else root.append(brands,track);
+    } else root.append(brands,track);
     mount.replaceWith(root);
     const state={root,records,selected:null,buttons:new Map(),visible:false,manuallyPaused:!professional || motionReduced,timer:null};
     const slots=new Map();
@@ -4444,10 +4654,11 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       const priority={
         'Silhouette Rotoscoping':['BorisFX Silhouette','Nuke','Houdini'],
         'KeenTools Facetracking':['KeenTools FaceTracker','Nuke','Houdini'],
+        'VFX Integration':['Nuke','Unreal Engine 5','Houdini','Karma'],
         'FX':['Houdini','Karma','Maya']
       }[record.title] || [];
       const rank=tool=>priority.includes(tool.name) ? priority.indexOf(tool.name) : priority.length;
-      const tools=[...card.tileTools].sort((a,b)=>rank(a)-rank(b)).slice(0,3);
+      const tools=[...card.tileTools].sort((a,b)=>rank(a)-rank(b)).slice(0,Math.max(3,priority.length));
       for (const tool of tools) {
         const icon=node('img');
         icon.src=tool.src;
@@ -4455,21 +4666,28 @@ document.querySelectorAll('.collection-block').forEach(collection => {
         icon.alt=tool.name;
         icons.append(icon);
       }
-      const titleText=record.title==='Unreal Project: Dreamscaper' ? 'Dreamscaper' : record.title;
-      button.replaceChildren(still,node('span','tile-title',titleText),icons);
+      button.replaceChildren(still,node('span','tile-title',record.title),icons);
       button.setAttribute('aria-label',['Show '+record.title,...tools.map(tool=>tool.name)].filter(Boolean).join(', '));
     }
-    function chooseFromArchive(record,event){
-      const changed=state.selected!==record;
-      choose(record);
-      if(!changed || !event.isTrusted) return;
-      const top=track.getBoundingClientRect().top;
-      const header=document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0;
-      if(top<header-1 || top>=window.innerHeight){
-        window.scrollBy({top:top-header-10,behavior:motionReduced?'instant':'smooth'});
-      }
-    }
     function buildCards(){
+      const rows=new Map();
+      if(archive){
+        brands.className='archive-index';
+        for(const {key,label} of options.years){
+          const first=records.find(r=>r.year===key);
+          if(!first) continue;
+          const group=node('section','archive-cohort');
+          group.dataset.year=key;
+          const heading=node('h3','archive-heading',label);
+          heading.id='archive-'+key;
+          heading.append(node('span','',first.card.dataset.date));
+          group.setAttribute('aria-labelledby',heading.id);
+          const row=node('div','pro-brands');
+          group.append(heading,row);
+          brands.append(group);
+          rows.set(key,row);
+        }
+      }
       records.forEach((record,index)=>{
       if (record.card) record.title=projectTitle(record.card);
       const brand=node('button','pro-brand',brandNames[record.title] || record.thumbnailTitle || record.title);
@@ -4477,17 +4695,19 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       brand.setAttribute('aria-label','Show '+record.title);
       if(gallery){
         brand.setAttribute('aria-controls',section+'-viewer');
-        brand.setAttribute('aria-haspopup','dialog');
+        if(!archive) brand.setAttribute('aria-haspopup','dialog');
         brand.setAttribute('aria-expanded','false');
         brand.addEventListener('click',()=>state.selected===record?closeViewer():state.openProject(record));
-      } else if(section==='university'){
-        brand.addEventListener('click',event=>chooseFromArchive(record,event));
       } else brand.addEventListener('click',()=>choose(record));
-      brands.append(brand);
+      (archive?rows.get(record.year):brands).append(brand);
       state.buttons.set(record,brand);
       const slot=node('div','pro-slot');
       const card=makeFeature(id,label,null,[record],{...options,deck:state,position:record.yearPosition ?? index+1,total:record.yearTotal});
       if (!professional) populateTile(brand,record,card);
+      if(archive){
+        brand.setAttribute('aria-label','Show '+record.title+', '+record.yearLabel);
+        brand.append(node('span','tile-year',record.yearLabel));
+      }
       const side=node('button','pro-side');
       side.type='button';
       side.tabIndex=-1;
@@ -4525,21 +4745,84 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     const disciplines={
       'Silhouette Rotoscoping':['Compositing','3D'],
       'KeenTools Facetracking':['Compositing','3D'],
-      'Mouf':['3D','Games'],
+      'Mouf':['3D'],
       'Magic Tomes':['3D'],
       'NieR: Smaller Stubby':['3D'],
-      'Monsters Of Mystery':['Games']
+      'Monsters Of Mystery':['Games'],
+      'VFX Integration':['Compositing'],
+      'Unreal Project: Dreamscaper':['3D'],
+      'Crafting a Visual Experience':['Compositing','3D'],
+      'Innovation Project':['3D'],
+      'Synoptic Project':['Compositing','3D'],
+      'Compositing':['Compositing'],
+      'Modelling':['3D'],
+      'Character Rigging':['3D'],
+      'FX':['3D'],
+      'Thematic Project':['3D','Compositing'],
+      '3D Fundamentals':['3D'],
+      'FX Fundamentals':['3D'],
+      'Production VFX':['Compositing'],
+      'Compositing Fundamentals':['Compositing'],
+      'Team Project':['3D','Compositing']
     };
     const skills=r=>disciplines[r.title] || [];
-    const softwareUsed=r=>slots.get(r).card.tileTools.map(tool=>tool.name);
-    const modal=gallery?node('dialog','project-lightbox'):null;
+    const filterName=name=>archive ? name.replace(/^(Houdini|Unreal Engine) \d+(?:\.\d+)*$/, '$1') : name;
+    const softwareUsed=r=>slots.get(r).card.tileTools.map(tool=>filterName(tool.name));
+    const modal=archive?node('section','archive-inline'):gallery?node('dialog','project-lightbox'):null;
+    if(archive) modal.hidden=true;
+    const viewerOpen=()=>archive?!modal.hidden:modal.open;
+    function showInline(){
+      const tile=state.buttons.get(state.selected);
+      const row=tile.parentElement;
+      const cohort=row.parentElement;
+      const behavior=motionReduced?'instant':'smooth';
+      const changedYear=modal.parentElement!==cohort;
+      const focused=modal.contains(document.activeElement)?document.activeElement:null;
+      // When an earlier panel collapses above a tapped thumbnail, keep that tile stationary.
+      const before=tile.getBoundingClientRect();
+      const preserve=!modal.hidden && before.top>=0 && before.bottom<=window.innerHeight;
+      const expanding=modal.hidden||changedYear;
+      if(changedYear) cohort.append(modal);
+      modal.hidden=false;
+      if(expanding && !motionReduced && modal.animate){
+        modal.animate([{clipPath:'inset(0 0 90% round 14px)',opacity:.4},
+          {clipPath:'inset(0 0 0 round 14px)',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.7,.2,1)'});
+      }
+      if(changedYear && focused && !focused.closest('[inert]')) focused.focus({preventScroll:true});
+      const bounds=tile.getBoundingClientRect();
+      if(preserve && bounds.top<before.top-1)
+        window.scrollBy({top:bounds.top-before.top,behavior:'instant'});
+      slots.get(state.selected).card.activateMedia();
+      // Keep the row in sight if the panel fits. For taller projects reveal the media first.
+      const box=modal.getBoundingClientRect();
+      const top=Math.max(0,document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+10;
+      const bottom=window.innerHeight-12;
+      const available=bottom-top;
+      const required=box.height>available ? available*.78 : box.height;
+      if(box.top<top-1 || box.top+required>bottom+1){
+        const delta=box.top<top ? box.top-top : box.top+required-bottom;
+        window.scrollBy({top:delta,behavior});
+      }
+    }
     let position,prev,next,toggle,updateSoftware;
-    function placeViewer(){
+    function placeViewer(scroll=true){
       if(!state.selected) return;
-      const heading='Personal Projects';
+      const heading=archive?state.selected.yearLabel:'Personal Projects';
       position.textContent=heading+' · '+(visible.indexOf(state.selected)+1)+' / '+visible.length;
       prev.hidden=next.hidden=visible.length<2;
       modal.setAttribute('aria-label',state.selected.title);
+      if(archive){
+        // A filtered grid spans years and has no heading row.
+        const combined=brands.dataset.filtered==='true';
+        const list=combined ? visible : visible.filter(r=>r.year===state.selected.year);
+        const rank=list.indexOf(state.selected);
+        const start=combined ? 2 : 3;
+        modal.style.setProperty('--row-two',String(start+Math.floor(rank/2)));
+        modal.style.setProperty('--row-three',String(start+Math.floor(rank/3)));
+        modal.style.setProperty('--row-five',String(start+Math.floor(rank/5)));
+        if(scroll) showInline();
+        return;
+      }
       modal.scrollTop=0;
       if(modal.open) return;
       const rect=origin?.getBoundingClientRect();
@@ -4560,13 +4843,20 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       mediaObserver?.disconnect?.();
       state.selected=null;
       track.hidden=true;
-      modal.close();
-      document.documentElement.classList.remove('gallery-open');
+      if(archive) modal.hidden=true;
+      else {
+        modal.close();
+        document.documentElement.classList.remove('gallery-open');
+      }
       active.setAttribute('aria-expanded','false');
       active.setAttribute('aria-pressed','false');
       try {sessionStorage.removeItem('ks-selection:'+section+':'+(root.dataset.year||''))}catch{}
       if(window.location?.hash.startsWith('#'+section+'/')) window.history.replaceState(window.history.state,'','#'+section);
-      if(restore) (origin || active).focus({preventScroll:true});
+      if(restore){
+        (archive?active:(origin || active)).focus({preventScroll:true});
+        if(archive && active.getBoundingClientRect().top<(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0))
+          active.scrollIntoView({block:'center',inline:'nearest',behavior:motionReduced?'instant':'smooth'});
+      }
       origin=null;
     }
     function filterGallery(){
@@ -4584,13 +4874,27 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       toggle.append(node('span','',software.value||'Software'));
       reset.hidden=!discipline.value && !software.value;
       results.textContent=visible.length ? visible.length+(visible.length===1?' project':' projects') : 'No matches';
-      placeViewer();
+      if(archive){
+        brands.dataset.filtered=String(!reset.hidden);
+        let first=true;
+        for(const cohort of brands.children){
+          const matches=visible.filter(r=>r.year===cohort.dataset.year);
+          cohort.hidden=!matches.length;
+          cohort.dataset.first=String(first && !cohort.hidden);
+          if(cohort.hidden) continue;
+          first=false;
+          const rail=state.buttons.get(matches[0]).parentElement;
+          rail.scrollLeft=0;
+          rail.setAttribute('aria-label',matches[0].yearLabel+' projects');
+        }
+      }
+      placeViewer(false);
     }
     function resetGallery(){
       discipline.value=software.value='';
       filterGallery();
     }
-    function setupGallery(){
+    function setupFilters(){
       const bar=node('div','gallery-filters');
       const picker=node('div','software-picker');
       discipline=node('div','discipline-tabs');
@@ -4633,11 +4937,12 @@ document.querySelectorAll('.collection-block').forEach(collection => {
           group.append(b);
         }
       }
-      if(section==='personal') optionsFor(discipline,['','Compositing','3D','Games'].map(name=>[name]),'discipline');
+      optionsFor(discipline,(archive ? ['','Compositing','3D'] : ['','Compositing','3D','Games']).map(name=>[name]),'discipline');
       updateSoftware=()=>{
         setMenu(false);
         software.replaceChildren();
-        const tools=new Map(records.flatMap(r=>slots.get(r).card.tileTools.map(t=>[t.name,t.src])));
+        const tools=new Map(records.flatMap(r=>slots.get(r).card.tileTools.map(t=>[filterName(t.name),t.src])));
+        if(archive) tools.delete('Karma');
         optionsFor(software,[[''],...Array.from(tools).sort(([a],[b])=>a.localeCompare(b))],'software');
       };
       picker.append(toggle,software);
@@ -4646,9 +4951,13 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       reset=node('button','gallery-reset','Clear filters');
       reset.type='button';
       reset.addEventListener('click',()=>{resetGallery();(discipline.children[0] || toggle).focus({preventScroll:true})});
-      if(section==='personal') bar.append(discipline);
+      bar.append(discipline);
       bar.append(results,reset,picker);
       root.prepend(bar);
+      return setMenu;
+    }
+    function setupGallery(){
+      const setMenu=setupFilters();
       modal.id=section+'-viewer';
       const toolsBar=node('div','viewer-tools');
       position=node('span','viewer-position');
@@ -4667,23 +4976,26 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       control('Close project','×',()=>closeViewer(),'gallery-close');
       modal.append(toolsBar,track);
       root.append(modal);
-      modal.addEventListener('cancel',e=>{e.preventDefault();closeViewer()});
-      const outside=e=>{
-        const r=modal.getBoundingClientRect();
-        return e.target===modal && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
-      };
-      let backdrop=false;
-      modal.addEventListener('pointerdown',e=>{backdrop=outside(e)});
-      modal.addEventListener('click',e=>{if(backdrop && outside(e))closeViewer();backdrop=false});
+      if(!archive){
+        modal.addEventListener('cancel',e=>{e.preventDefault();closeViewer()});
+        const outside=e=>{
+          const r=modal.getBoundingClientRect();
+          return e.target===modal && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
+        };
+        let backdrop=false;
+        modal.addEventListener('pointerdown',e=>{backdrop=outside(e)});
+        modal.addEventListener('click',e=>{if(backdrop && outside(e))closeViewer();backdrop=false});
+      }
       window.addEventListener('hashchange',()=>{
-        if(modal.open && !window.location.hash.startsWith('#'+section+'/')) closeViewer(false);
+        if(viewerOpen() && !window.location.hash.startsWith('#'+section+'/')) closeViewer(false);
       });
       state.closeViewer=closeViewer;
       state.viewer=modal;
+      state.viewerOpen=viewerOpen;
       state.openProject=record=>{
-        setMenu(false);
+        setMenu?.(false);
         if(!visible.includes(record)) resetGallery();
-        if(!modal.open){
+        if(!archive && !modal.open){
           origin=state.buttons.get(record);
           const bounds=origin.getBoundingClientRect();
           if(bounds.bottom<80 || bounds.top>window.innerHeight) origin.scrollIntoView({block:'center',behavior:'instant'});
@@ -4720,16 +5032,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       elapsed=0;
       if(state.selected) slots.get(state.selected).card.resetPlayback();
       state.selected=record;
-      if(section==='university'){
-        root.dataset.year=record.year;
-        for(const book of options.yearBooks)
-          book.setAttribute('aria-pressed',String(book.dataset.year===record.year));
-        for(const r of records){
-          const hidden=r.year!==record.year;
-          state.buttons.get(r).hidden=hidden;
-          r.card.hidden=hidden;
-        }
-      }
+      if(archive) root.dataset.year=record.year;
       const at=records.indexOf(record);
       records.forEach((r,i)=>{
         const {slot,card,side}=slots.get(r);
@@ -4747,13 +5050,9 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       if(gallery){
         track.hidden=false;
         for(const [r,b] of state.buttons) b.setAttribute('aria-expanded',String(r===record));
+        // The inline panel may move between rows. Attach the player only after that move.
         placeViewer();
-      } else if(section==='university'){
-        const choice=state.buttons.get(record);
-        const left=choice.offsetLeft, right=left+choice.offsetWidth;
-        if(left<brands.scrollLeft || right>brands.scrollLeft+brands.clientWidth){
-          brands.scrollTo({left:Math.max(0,left+(choice.offsetWidth-brands.clientWidth)/2),behavior:motionReduced?'instant':'smooth'});
-        }
+        if(!archive) slots.get(record).card.activateMedia();
       }
       pose();
       startTimer();
@@ -4903,28 +5202,17 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       buildCards();
       if(gallery){
         track.hidden=true;
-        if(!discipline) setupGallery();
-        updateSoftware();
-        filterGallery();
+        if(!state.viewer) setupGallery();
+        updateSoftware(); filterGallery();
       }
       const saved=savedSelection();
       const previous=saved && records.find(r=>projectHash(r)===saved);
       if (previous) state.manuallyPaused=true;
       const target=(old && records.find(r=>r.card===old)) || previous;
       if(gallery){
-        if(modal.open && target && visible.includes(target)) select(target);
-      } else if(n) select(target || (section==='university' && records.find(r=>r.year===root.dataset.year)) || records[0]);
+        if(viewerOpen() && target && visible.includes(target)) select(target);
+      } else if(n) select(target || records[0]);
     };
-    if(section==='university'){
-      root.dataset.year=options.savedYear;
-      for(const book of options.yearBooks) book.addEventListener('click',event=>{
-        const year=book.dataset.year;
-        if(year===root.dataset.year) return;
-        const saved=savedSelection(year);
-        const group=records.filter(r=>r.year===year);
-        if(group.length) chooseFromArchive(group.find(r=>projectHash(r)===saved)||group[0],event);
-      });
-    }
     state.refresh(records,false);
     if (professional && records.length) {
       const all = records;
@@ -5042,22 +5330,58 @@ document.querySelectorAll('.collection-block').forEach(collection => {
 
   const universityCards = [...document.querySelectorAll('#university > .archive-year-grid > .project')];
   const universityMount = document.getElementById('university-showcase-mount');
-  let universityState = null;
   if (universityMount) {
-    let savedYear;
-    try {savedYear=sessionStorage.getItem('ks-archive-year')} catch {}
-    if (!/^year[123]$/.test(savedYear)) savedYear='year3';
-    const yearBooks=[...document.querySelectorAll('#university .archive-book[data-year]')];
-    // One circular track keeps neighbouring cards mounted across year boundaries.
-    const archiveRecords=yearBooks.flatMap(book=>{
-      const year=book.dataset.year;
-      const group=universityCards.filter(card=>card.dataset.categories.split(/\s+/).includes(year));
-      return group.map((card,index)=>({card,year,yearPosition:index+1,yearTotal:group.length}));
-    });
-    universityState=makeFeature('university-showcase','University archive',universityMount,archiveRecords,{yearBooks,savedYear});
+    const years = [
+      {key:'year3', label:'Third Year'},
+      {key:'year2', label:'Second Year'},
+      {key:'year1', label:'First Year'}
+    ];
+    const archiveRecords=years.flatMap(({key,label})=>
+      universityCards.filter(card=>card.dataset.categories.split(/\s+/).includes(key))
+        .map(card=>({card,year:key,yearLabel:label})));
+    const archive=makeFeature('university-showcase','University archive',universityMount,archiveRecords,{years});
     for(const record of archiveRecords){
-      record.card.setAttribute('aria-controls','university-showcase');
-      record.card.addEventListener('click',()=>universityState.buttons.get(record)?.click());
+      record.card.setAttribute('aria-controls','university-viewer');
+      record.card.addEventListener('click',()=>archive.openProject(record));
+    }
+  }
+
+  for(const link of document.querySelectorAll('.timeline-project-links a[data-project-title]')){
+    const project=professionalRecords.find(r=>r.title===link.dataset.projectTitle);
+    if(!project) continue;
+    const image=node('img');
+    image.alt='';
+    image.loading='lazy';
+    image.src=project.image;
+    link.prepend(image);
+    link.href='#professional/'+slug(project.title);
+    const row=node('div','credit-row');
+    const logos=node('div','credit-logos');
+    logos.setAttribute('role','group');
+    logos.setAttribute('aria-label',project.title+' software');
+    link.replaceWith(row);
+    row.append(link,logos);
+    for(const tool of project.timelineTools||[]){
+      const button=node('button','credit-tool');
+      button.type='button';
+      button.setAttribute('aria-label',tool.name);
+      button.setAttribute('aria-expanded','false');
+      if(tool.src.includes('3dequalizer')) button.classList.add('wordmark');
+      const icon=node('img');
+      icon.alt='';
+      icon.src=tool.src;
+      icon.loading='lazy';
+      button.append(icon,node('span','',tool.name));
+      button.addEventListener('click',()=>{
+        const open=button.getAttribute('aria-expanded')==='true';
+        button.focus({preventScroll:true});
+        button.setAttribute('aria-expanded',String(!open));
+      });
+      button.addEventListener('blur',()=>button.setAttribute('aria-expanded','false'));
+      button.addEventListener('keydown',e=>{
+        if(e.key==='Escape') button.blur();
+      });
+      logos.append(button);
     }
   }
 
@@ -5086,7 +5410,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     if (!state || !card) return;
     const record = state.records.find(item => item.card === card);
     if (!record) return;
-    for(const other of modules) if(other!==state && other.viewer?.open) other.closeViewer(false);
+    for(const other of modules) if(other!==state && other.viewerOpen?.()) other.closeViewer(false);
     if(state.openProject) state.openProject(record);
     else state.buttons.get(record)?.click();
     if (visit) {
@@ -5103,7 +5427,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     showReelProject(detail.hash, detail.fromIntro ? null : detail);
   });
   returnButton.addEventListener('click', () => {
-    modules.find(m=>m.viewer?.open)?.closeViewer(false);
+    modules.find(m=>m.viewerOpen?.())?.closeViewer(false);
     history.pushState(null, '', '#top');
     document.dispatchEvent(new CustomEvent('ks-resume', { detail: resumeTime }));
   });
@@ -5114,7 +5438,6 @@ document.querySelectorAll('.collection-block').forEach(collection => {
 
   document.querySelectorAll('.timeline-project-links a[data-project-title]').forEach(link => {
     link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const record = professionalRecords.find(item => item.title === link.dataset.projectTitle);
       if (!professionalState || !record) return;
       event.preventDefault();
