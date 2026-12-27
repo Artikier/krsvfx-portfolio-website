@@ -2564,14 +2564,13 @@ body.ks-active #showreel{width:100%}
 .software-menu button:is(:hover,[aria-pressed=true]) {background:#1c2b3e}
 .software-picker img {width:21px;height:21px;object-fit:contain}
 .gallery-filters button:focus-visible,.viewer-tools button:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
-html.gallery-open,html.gallery-open body {overflow:hidden;overscroll-behavior:none}
-html.gallery-open {scrollbar-gutter:stable}
 #personal-viewer {
-  color:inherit;position:fixed;inset:0;margin:auto;padding:0;width:min(1040px,94vw);max-width:none;
-  max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;
-  border:1px solid #354457;border-radius:16px;background:#0e141c;box-shadow:0 22px 90px #000b;
+  grid-column:1/-1;grid-row:var(--row-four);min-width:0;white-space:normal;text-align:left;
+  border:1px solid #354457;border-radius:15px;overflow:clip;
 }
-#personal-viewer::backdrop {background:#04070dbd;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#personal-viewer .viewer-tools {position:relative;flex-wrap:wrap}
+#personal-viewer .showcase-main:focus:not(:focus-visible) {outline:none}
+@media(max-width:940px){#personal-viewer {grid-row:var(--row-three)}}
 #personal-showcase .pro-track {margin:0;overflow:clip}
 #personal-showcase .pro-slot .showcase-main {border:0;border-radius:0;box-shadow:none;outline-offset:-3px}
 #personal-showcase .pro-count {display:none}
@@ -2587,7 +2586,7 @@ html.gallery-open {scrollbar-gutter:stable}
  .gallery-filters button {font-size:13px}
 }
 @media(max-width:650px){
- #personal-viewer {width:100vw;max-height:96dvh;border-inline:none;border-radius:12px}
+ #personal-viewer {grid-row:var(--row-two);border-radius:12px}
  .viewer-tools {padding-left:13px}
  .discipline-tabs button {font-size:clamp(11px,3.25vw,14px);min-height:44px}
  .gallery-results {font-size:12px}
@@ -4812,7 +4811,6 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       brand.setAttribute('aria-label','Show '+record.title);
       if(gallery){
         brand.setAttribute('aria-controls',section+'-viewer');
-        if(!archive) brand.setAttribute('aria-haspopup','dialog');
         brand.setAttribute('aria-expanded','false');
         brand.addEventListener('click',()=>state.selected===record?closeViewer():state.openProject(record));
       } else brand.addEventListener('click',()=>choose(record));
@@ -4858,7 +4856,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       }
     }
     state.remember = () => {if (state.selected) remember(state.selected)};
-    let visible=records, origin=null, discipline, software, results, reset;
+    let visible=records, discipline, software, results, reset;
     const disciplines={
       'Silhouette Rotoscoping':['Compositing','3D'],
       'KeenTools Facetracking':['Compositing','3D'],
@@ -4885,13 +4883,13 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     const skills=r=>disciplines[r.title] || [];
     const filterName=name=>archive ? name.replace(/^(Houdini|Unreal Engine) \d+(?:\.\d+)*$/, '$1') : name;
     const softwareUsed=r=>slots.get(r).card.tileTools.map(tool=>filterName(tool.name));
-    const modal=archive?node('section','archive-inline'):gallery?node('dialog','project-lightbox'):null;
-    if(archive) modal.hidden=true;
-    const viewerOpen=()=>archive?!modal.hidden:modal.open;
+    const modal=gallery?node('section','archive-inline'):null;
+    if(gallery) modal.hidden=true;
+    const viewerOpen=()=>gallery && !modal.hidden;
     function showInline(){
       const tile=state.buttons.get(state.selected);
       const row=tile.parentElement;
-      const cohort=row.parentElement;
+      const cohort=archive?row.parentElement:brands;
       const behavior=motionReduced?'instant':'smooth';
       const changedYear=modal.parentElement!==cohort;
       const focused=modal.contains(document.activeElement)?document.activeElement:null;
@@ -4928,30 +4926,14 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       position.textContent=heading+' · '+(visible.indexOf(state.selected)+1)+' / '+visible.length;
       prev.hidden=next.hidden=visible.length<2;
       modal.setAttribute('aria-label',state.selected.title);
-      if(archive){
-        // A filtered grid spans years and has no heading row.
-        const combined=brands.dataset.filtered==='true';
-        const list=combined ? visible : visible.filter(r=>r.year===state.selected.year);
-        const rank=list.indexOf(state.selected);
-        const start=combined ? 2 : 3;
-        modal.style.setProperty('--row-two',String(start+Math.floor(rank/2)));
-        modal.style.setProperty('--row-three',String(start+Math.floor(rank/3)));
-        modal.style.setProperty('--row-five',String(start+Math.floor(rank/5)));
-        if(scroll) showInline();
-        return;
+      // Only unfiltered archive rows have a year heading above their tiles.
+      const grouped=archive && brands.dataset.filtered!=='true';
+      const list=grouped ? visible.filter(r=>r.year===state.selected.year) : visible;
+      const rank=list.indexOf(state.selected);
+      for(const [name,columns] of [['two',2],['three',3],['four',4],['five',5]]){
+        modal.style.setProperty('--row-'+name,String((grouped?3:2)+Math.floor(rank/columns)));
       }
-      modal.scrollTop=0;
-      if(modal.open) return;
-      const rect=origin?.getBoundingClientRect();
-      document.documentElement.classList.add('gallery-open');
-      modal.showModal();
-      if(rect && rect.bottom>80 && rect.top<window.innerHeight && !motionReduced && modal.animate){
-        const box=modal.getBoundingClientRect();
-        const x=rect.left+rect.width/2-box.left-box.width/2;
-        const y=rect.top+rect.height/2-box.top-box.height/2;
-        modal.animate([{transform:'translate('+x+'px,'+y+'px) scale(.36)',opacity:0},{transform:'none',opacity:1}],
-          {duration:240,easing:'cubic-bezier(.18,.78,.3,1)'});
-      }
+      if(scroll) showInline();
     }
     function closeViewer(restore=true){
       if(!state.selected) return;
@@ -4960,21 +4942,16 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       mediaObserver?.disconnect?.();
       state.selected=null;
       track.hidden=true;
-      if(archive) modal.hidden=true;
-      else {
-        modal.close();
-        document.documentElement.classList.remove('gallery-open');
-      }
+      modal.hidden=true;
       active.setAttribute('aria-expanded','false');
       active.setAttribute('aria-pressed','false');
       try {sessionStorage.removeItem('ks-selection:'+section+':'+(root.dataset.year||''))}catch{}
       if(window.location?.hash.startsWith('#'+section+'/')) window.history.replaceState(window.history.state,'','#'+section);
       if(restore){
-        (archive?active:(origin || active)).focus({preventScroll:true});
-        if(archive && active.getBoundingClientRect().top<(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0))
+        active.focus({preventScroll:true});
+        if(active.getBoundingClientRect().top<(document.querySelector('.topbar')?.getBoundingClientRect().bottom||0))
           active.scrollIntoView({block:'center',inline:'nearest',behavior:motionReduced?'instant':'smooth'});
       }
-      origin=null;
     }
     function filterGallery(){
       visible=records.filter(r=>(!discipline.value||skills(r).includes(discipline.value)) &&
@@ -5093,17 +5070,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       next=control('Next project','›',()=>moveProject(1),'gallery-next');
       control('Close project','×',()=>closeViewer(),'gallery-close');
       modal.append(toolsBar,track);
-      root.append(modal);
-      if(!archive){
-        modal.addEventListener('cancel',e=>{e.preventDefault();closeViewer()});
-        const outside=e=>{
-          const r=modal.getBoundingClientRect();
-          return e.target===modal && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);
-        };
-        let backdrop=false;
-        modal.addEventListener('pointerdown',e=>{backdrop=outside(e)});
-        modal.addEventListener('click',e=>{if(backdrop && outside(e))closeViewer();backdrop=false});
-      }
+      if(archive) root.append(modal);
       window.addEventListener('hashchange',()=>{
         if(viewerOpen() && !window.location.hash.startsWith('#'+section+'/')) closeViewer(false);
       });
@@ -5113,11 +5080,6 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       state.openProject=record=>{
         setMenu?.(false);
         if(!visible.includes(record)) resetGallery();
-        if(!archive && !modal.open){
-          origin=state.buttons.get(record);
-          const bounds=origin.getBoundingClientRect();
-          if(bounds.bottom<80 || bounds.top>window.innerHeight) origin.scrollIntoView({block:'center',behavior:'instant'});
-        }
         choose(record);
         main.focus({preventScroll:true});
       };
@@ -5170,7 +5132,6 @@ document.querySelectorAll('.collection-block').forEach(collection => {
         for(const [r,b] of state.buttons) b.setAttribute('aria-expanded',String(r===record));
         // The inline panel may move between rows. Attach the player only after that move.
         placeViewer();
-        if(!archive) slots.get(record).card.activateMedia();
       }
       pose();
       startTimer();
@@ -5321,6 +5282,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       if(gallery){
         track.hidden=true;
         if(!state.viewer) setupGallery();
+        if(!archive) brands.append(modal);
         updateSoftware(); filterGallery();
       }
       const saved=savedSelection();
