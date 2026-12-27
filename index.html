@@ -2186,10 +2186,20 @@ body.ks-active #showreel{width:100%}
  #showreel[data-view=intro] h1{font-size:min(9vw,15cqh)}
 }
 /* One fixed edge, with room in the document for the measured header. */
-#site-root{padding-top:var(--header-h,79px)}
+/* Match the fixed nav before its measured height is available. */
+:root{--header-h:63px}
+@media(max-width:860px){:root{--header-h:53px}}
+@media(max-width:359px){:root{--header-h:85px}}
+#site-root{padding-top:var(--header-h)}
 #site-root .topbar{position:fixed;inset:0 0 auto;z-index:2000;margin:0;width:100%;background:#080d14f7;isolation:isolate}
 #site-root .topbar .nav{margin-block:0}
-@media(max-width:860px){#site-root{padding-top:var(--header-h,65px)}}
+/* Only the temporary mount reserves space. The real carousel sizes itself. */
+@media (scripting:enabled){
+  #professional-showcase-mount:empty{min-height:37rem}
+}
+@media (scripting:enabled) and (max-width:940px){
+  #professional-showcase-mount:empty{min-height:clamp(54rem, 44rem + 30vw, 61rem)}
+}
 #showreel .ks-stage.ks-outside .ks-glass{opacity:0;pointer-events:none}
 #showreel .ks-stage:not([data-expanded]) .ks-controls{max-width:95%}
 /* One transport row. Only verified cuts divide the seek track. */
@@ -3160,7 +3170,7 @@ body.ks-active #showreel{width:100%}
 <div class="ks-transport" inert>
 <output aria-live="off">0:00</output>
 <div class="ks-track">
-<div class="ks-shot"><span hidden></span><a hidden></a></div>
+<div class="ks-shot"><span hidden></span></div>
 <input type="range" min="0" max="1" step="0.01" value="0" aria-label="Seek in showreel" disabled>
 <div class="ks-cuts" aria-hidden="true"></div>
 </div>
@@ -3188,7 +3198,7 @@ body.ks-active #showreel{width:100%}
 <dialog aria-labelledby="document-preview-title" class="reel-dialog document-preview-dialog" id="document-preview-dialog">
 <div class="reel-dialog-head"><h2 id="document-preview-title">Development document</h2><button aria-label="Close document preview" class="reel-dialog-close" type="button">×</button></div>
 <div aria-label="Development document pages" class="document-preview-pages" id="document-preview-pages" role="region" tabindex="0"></div>
-<a class="document-preview-download" download id="document-preview-download">Download original PDF</a>
+<a class="document-preview-download" href="documents/modelling-development.pdf" download id="document-preview-download">Download original PDF</a>
 </dialog>
 <div class="rule"></div>
 <section class="professional section" id="professional">
@@ -3741,7 +3751,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
   }
   const normalise=value=>value.toLowerCase().replace(/^(?:shot|clip)\s*\d+\s*[:.–—-]\s*/,'').replace(/[^a-z0-9]+/g,' ').trim();
   const controls=find('.ks-controls'), cuts=find('.ks-cuts');
-  const shotLink=find('.ks-shot a'), shotText=find('.ks-shot span');
+  const shotLink=document.createElement('a'), shotText=find('.ks-shot span');
   function placeShots(){
     if(!projectLinks){
       strip.hidden=description.hidden=true;
@@ -3768,7 +3778,8 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     const chapter=chapters.filter(c=>c.startTime<=seconds).at(-1);
     if(chapter===currentShot)return;
     currentShot=chapter;
-    shotLink.hidden=shotText.hidden=true;
+    shotLink.remove();
+    shotText.hidden=true;
     if(!chapter){for(const shot of shots)shot.removeAttribute('aria-current');return}
     const name=normalise(chapter.title);
     const numbered=name.match(/^(?:shot |clip )?0?([1-6])$/);
@@ -3782,7 +3793,10 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     const project=item?.hash ? item : null;
     const label=item?.textContent || (/\b(keying|greenscreen|green screen)\b/.test(name)?'Nuke keying':chapter.title);
     const target=project?shotLink:shotText;
-    if(project)shotLink.href=project.hash;
+    if(project){
+      shotLink.href=project.hash;
+      shotText.after(shotLink);
+    }
     target.textContent=label;
     target.title=item?.title||chapter.title;
     target.setAttribute('aria-label',target.title);
