@@ -2031,6 +2031,8 @@ html.ks-theatre #showreel{position:fixed;inset:0;height:100dvh;width:100%;z-inde
 
 .ks-stage:fullscreen{width:100%;height:100%;inset:0!important}
 #showreel .hero-video{background:black}
+#showreel .ks-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;pointer-events:none}
+#showreel[data-view=intro] .ks-loop.has-frame{opacity:1}
 #showreel .hero-video:not(.is-playing) iframe{opacity:0;transition:none}
 #showreel .hero-video:not(.is-playing) .hero-video-poster{transition:none;opacity:1}
 #showreel .hero-video:after{display:none}
@@ -3140,6 +3142,7 @@ body.ks-active #showreel{width:100%}
 <div class="ks-stage">
 <div class="hero-video" id="hero-video-wrap" aria-hidden="true">
 <img alt="" class="hero-video-poster" fetchpriority="high" src="images/showreel-poster.webp"/>
+<video class="ks-loop" data-src="images/reel-loop.mp4" data-small="images/reel-loop-mobile.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
 <iframe id="hero-showreel-video" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>
 <div class="ks-shade"></div>
@@ -3540,7 +3543,8 @@ document.querySelectorAll('.collection-block').forEach(collection => {
   'use strict';
   const root = document.getElementById('showreel');
   const find = selector => root.querySelector(selector);
-  const stage = find('.ks-stage'), video = find('.hero-video'), iframe = find('iframe');
+  const stage = find('.ks-stage'), video = find('.hero-video');
+  let iframe = find('iframe');
   const center=find('.ks-center');
   const projectLinks=root.dataset.projectLinks==='on';
   const toggle = find('#open-reel'), close = find('.ks-exit'), sound = find('.ks-sound');
@@ -3550,7 +3554,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
   replay.onclick=()=>{start(true);toggle.focus({preventScroll:true})};
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let unavailable=false, player, ready=false, active=false, muted=false, inView=true, dragging=false;
-  let idleTimer, timeout, sequence=0, glyphFrame, amount=0, restarting=false;
+  let idleTimer, timeout, sequence=0, glyphFrame, amount=0;
   const format = seconds => Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
   const nativeFull = () => (document.fullscreenElement || document.webkitFullscreenElement) === stage;
   const theatre=()=>document.documentElement.classList.contains('ks-theatre');
@@ -3611,21 +3615,27 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     toggle.setAttribute('aria-label',playing?'Pause showreel':active?'Resume showreel':'Play showreel');
     wake();
   }
-  // A seek to the preview offset can fire even if Vimeo never decodes a frame.
-  let lastTime = null, playing = false, stallTimer, previewRun = 0;
+  const loop=find('.ks-loop');
+  loop.muted=true;
+  loop.addEventListener('playing',()=>loop.classList.add('has-frame'));
+  loop.addEventListener('error',()=>loop.classList.remove('has-frame'));
+  let lastTime = null, playing = false, stallTimer, loading=false;
   function coverPlayer() {
     clearTimeout(stallTimer);
-    previewRun = 0;
     lastTime = null;
     playing = false;
     video.classList.remove('is-playing');
   }
   function preview() {
-    if(!ready || active || unavailable)return;
-    if(reduced || document.hidden || !inView){action(player.pause());return;}
-    action(player.setMuted(true));
-    action(player.play());
+    if(active || reduced || navigator.connection?.saveData || document.hidden || !inView){
+      loop.pause();
+      return;
+    }
+    if(!loop.hasAttribute('src'))loop.src=matchMedia('(max-width: 700px)').matches ? loop.dataset.small : loop.dataset.src;
+    action(loop.play());
   }
+  if(window.IntersectionObserver) inView=root.getBoundingClientRect().bottom>0;
+  preview();
   function reset(focus=true) {
     coverPlayer();
     seek.disabled=true;
@@ -3638,15 +3648,8 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     view('intro');
     document.dispatchEvent(new Event('ks-reel-reset'));
     if(focus){window.scrollTo({top:0,behavior:'instant'});toggle.focus({preventScroll:true});}
-    if(!ready)return;
-    action(player.setMuted(true));
-    if(!reduced && inView && !document.hidden){
-      action(player.setCurrentTime(6));
-      preview();
-    }else{
-      action(player.pause());
-      video.classList.remove('is-playing');
-    }
+    if(ready)action(player.pause());
+    preview();
   }
   function fail() {
     clearTimeout(timeout);
@@ -3657,6 +3660,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     video.classList.remove('is-playing');
     if(inFull())leaveFull();
     view('intro');
+    preview();
     toggle.setAttribute('aria-label','Retry showreel');
     root.dataset.failed='true';
     message('Vimeo unavailable');
@@ -3671,9 +3675,12 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       delete root.dataset.failed;
       unavailable=false;
       if(!ready){
-        message('Reconnecting…');
-        window.location.reload();
-        return;
+        loading=false;
+        const clean=iframe.cloneNode(false);
+        clean.removeAttribute('src');
+        iframe.replaceWith(clean);
+        iframe=clean;
+        player=null;
       }
     }
     clearTimeout(timeout);
@@ -3692,11 +3699,19 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     view('playing');
     message('');
     timeout=setTimeout(()=>{if(ticket===sequence && active)fail()},9500);
-    if(!ready){message('Connecting to Vimeo…');return;}
+    loop.pause();
+    if(!ready){message('Connecting to Vimeo…');loadVimeo();return;}
+    playReady(fresh,ticket);
+  }
+  function playReady(fresh,ticket){
     // Send in the same user gesture so mobile browsers can authorise sound.
     if(fresh)action(player.setCurrentTime(0));
     player.setMuted(muted).catch(()=>{if(active && ticket===sequence)showMute(true)});
-    player.play().then(()=>{
+    player.play().catch(error=>{
+      if(ticket!==sequence || !active || muted || error.name!=='NotAllowedError')throw error;
+      showMute(true);
+      return player.setMuted(true).then(()=>{if(ticket===sequence && active)return player.play()});
+    }).then(()=>{
       if(ticket!==sequence || !active)return;
       playing=true;
       message('');
@@ -3921,19 +3936,26 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     if(document.hidden && active && root.dataset.view==='playing')pause();
     else if(!active)preview();
   });
+  function loadVimeo(){
+    if(loading)return;
+    loading=true;
+    iframe.src='https://player.vimeo.com/video/1117211289?autoplay=0&muted=0&controls=0&playsinline=1&loop=0&title=0&byline=0&portrait=0&app_id=122963';
+    if(window.Vimeo?.Player){connect();return}
+    const sdk=document.createElement('script');
+    sdk.src='https://player.vimeo.com/api/player.js';
+    sdk.onload=connect;
+    sdk.onerror=()=>{loading=false;if(active)fail()};
+    document.head.append(sdk);
+  }
   function connect(){
     if(player)return;
-    const id='1117211289';
-    iframe.src='https://player.vimeo.com/video/'+id+'?autoplay='+(reduced?'0':'1')+'&muted=1&controls=0&playsinline=1&loop=0&title=0&byline=0&portrait=0&app_id=122963#t=6s';
     try{player=new Vimeo.Player(iframe)}catch{fail();return}
     player.on('timeupdate',({seconds,duration:total})=>{
       if(total>0 && total!==duration){duration=total;drawCuts()}
-      if(!ready || unavailable)return;
+      if(!ready || unavailable || !active)return;
       const advanced = lastTime !== null && seconds > lastTime && seconds - lastTime < 1.5;
-      previewRun = advanced && playing ? previewRun + seconds - lastTime : 0;
       lastTime = seconds;
-      if (!active && previewRun < 2 && !video.classList.contains('is-playing')) return;
-      if (playing && advanced && (active || !reduced)) {
+      if (playing && advanced) {
         clearTimeout(timeout);
         video.classList.add('is-playing');
         clearTimeout(stallTimer);
@@ -3945,12 +3967,8 @@ document.querySelectorAll('.collection-block').forEach(collection => {
       if(active){
         if(duration>0){seek.max=duration;seek.disabled=false}
         if(!dragging)showTime(seconds);
-      }else if(seconds>=54 && !restarting && inView && !reduced){
-        restarting=true;
-        action(player.setCurrentTime(6)).finally(()=>{restarting=false});
       }
     });
-    player.on('bufferstart',()=>{if(!active)coverPlayer()});
     player.on('ended',()=>{
       if(active){
         ++sequence;
@@ -3960,7 +3978,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
         view('ended');
         if(inView || inFull())replay.focus({preventScroll:true});
       }
-      else if(inView&&!reduced){action(player.setCurrentTime(6));preview()}
+
     });
     player.on('pause',()=>{
       if(active&&root.dataset.view==='playing'&&ready){
@@ -3971,31 +3989,24 @@ document.querySelectorAll('.collection-block').forEach(collection => {
     player.on('playing',()=>{playing=true});
     player.on('play',()=>{
       playing=true;
-      if((!active && (reduced||!inView||document.hidden)))action(player.pause());
+      if(!active)action(player.pause());
     });
     player.on('error', e => {
       if (['getChapters','getMuted','setMuted','getPaused'].includes(e.method)) return;
       if (!active) coverPlayer();
       else fail();
     });
+    const current=player;
     player.ready().then(()=>{
+      if(player!==current)return;
       ready=true;unavailable=false;
       if(projectLinks && player.getChapters)player.getChapters().then(list=>{chapters=list.filter(c=>Number.isFinite(c.startTime)&&c.startTime>=0&&c.title).sort((a,b)=>a.startTime-b.startTime);
         drawCuts();matchShot(Number(seek.value))}).catch(()=>{});
       delete root.dataset.failed;
       message('');
-      if(active)start(true);else {toggle.setAttribute('aria-label','Play showreel');preview()}
-    }).catch(fail);
-  }
-  // Leave a direct route to the reel when an embed or the SDK is unavailable.
-  setTimeout(()=>{if(!ready && !active && !unavailable){fail()}},10000);
-  if(window.Vimeo?.Player)connect();
-  else {
-    const sdk=document.createElement('script');
-    sdk.src='https://player.vimeo.com/api/player.js';
-    sdk.onload=connect;
-    sdk.onerror=fail;
-    document.head.append(sdk);
+      if(active && root.dataset.view==='playing')playReady(true,sequence);
+      else toggle.setAttribute('aria-label','Play showreel');
+    }).catch(()=>{if(player===current && active)fail()});
   }
 })();
 </script>
