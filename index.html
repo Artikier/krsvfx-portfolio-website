@@ -2549,14 +2549,14 @@ body.ks-active #showreel{width:100%}
  #university-showcase .pro-brands {width:min(978px,94%)}
 }
 /* Personal project index and lightbox */
-#personal-showcase {width:min(1080px,92%);--columns:4}
+#personal-showcase {width:min(1080px,92%);--columns:5}
 #personal-showcase .pro-brands {
   display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));
-  gap:24px 18px;width:100%;padding:0;overflow:visible;scroll-snap-type:none;
+  gap:24px clamp(12px,1.5vw,20px);width:100%;padding:0;overflow:visible;scroll-snap-type:none;
 }
 #personal-showcase .tile-still {aspect-ratio:1;background:#090d13}
 #personal-showcase .tile-still img,#personal-showcase .pro-play img {object-fit:contain}
-#personal-showcase .tile-title {font-size:clamp(15px,1.24vw,18px);line-height:1.35}
+#personal-showcase .tile-title {font-size:clamp(.875rem,1.12vw,1rem);overflow-wrap:anywhere;line-height:1.35}
 #personal-showcase .pro-track {grid-column:1/-1;min-width:0;width:100%;margin:0 0 10px}
 #personal-showcase .pro-slot:not([data-place=front]),#personal-showcase [hidden] {display:none!important}
 .gallery-filters,.discipline-tabs,.viewer-tools,.software-toggle,.software-menu button {display:flex;align-items:center}
@@ -2577,7 +2577,7 @@ body.ks-active #showreel{width:100%}
 .software-picker img {width:21px;height:21px;object-fit:contain}
 .gallery-filters button:focus-visible,.viewer-tools button:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
 #personal-viewer {
-  grid-column:1/-1;grid-row:var(--row-four);min-width:0;white-space:normal;text-align:left;
+  grid-column:1/-1;grid-row:var(--row-five);min-width:0;white-space:normal;text-align:left;
   border:1px solid #354457;border-radius:15px;overflow:clip;
 }
 #personal-viewer .viewer-tools {position:relative;flex-wrap:wrap}
@@ -2734,7 +2734,7 @@ body.ks-active #showreel{width:100%}
 #university-showcase .pro-brand[aria-pressed=true] .tile-still::after {
   box-shadow:inset 0 0 0 2px var(--accent);
 }
-:is(#university-showcase,#personal-showcase) .tile-title {color:#e2e9f2;letter-spacing:-.012em;line-height:1.38}
+:is(#university-showcase,#personal-showcase) .tile-title {color:#b4c1d0;font-weight:500;letter-spacing:-.012em;line-height:1.38}
 :is(#university-showcase,#personal-showcase) .pro-brand:is([aria-pressed=true],:focus-visible) .tile-title {color:var(--accent)}
 #university-showcase .archive-book-years {color:#c1ccda}
 #about :is(.about-intro h2,.skills-heading h2,.about-network-heading h2) {text-shadow:var(--title-depth);color:#f4f7fc}
@@ -3235,29 +3235,51 @@ body.ks-active #showreel{width:100%}
 <section class="section" id="work">
 <div class="wrap">
 <div aria-labelledby="personal-title" class="collection-block personal-collection" id="personal"><div class="collection-heading" id="personal-projects"><h2 class="collection-title" id="personal-title"><svg aria-hidden="true" class="collection-heading-icon" focusable="false" viewBox="0 0 24 24"><path d="M3 6.5h7l2 2h9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m15.5 11 .8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/></svg>Personal Projects</h2><p class="collection-copy">Projects created independently for research, experimentation and personal development.</p></div><div id="personal-showcase-mount"></div><div class="project-grid" id="project-grid">
-<article aria-controls="personal-showcase" aria-label="Open project: Silhouette Rotoscoping" class="project" data-date="November 2025" data-thumb="images/thumbs/borisfx-silhouette-rotoscoping-study_v001.webp" data-description="This is a breakdown of a personal study using BorisFX Silhouette. The main goal was to explore both AI-assisted and manual rotoscoping workflows.
+<article aria-controls="personal-showcase" aria-label="Open project: Silhouette Rotoscoping" class="project" data-date="November 2025" data-thumb="images/thumbs/borisfx-silhouette-rotoscoping-study_v001.webp" data-description="The goal of this study was to explore BorisFX Silhouette.
 
-Overall, I’m happy with both outcomes for these shots. I found the workflow intuitive and similar to, but more streamlined than, my prior experience with rotoscoping techniques in Nuke across both manual and AI-assisted methods." data-role="All work shown." data-summary="A Silhouette study exploring manual and AI-assisted rotoscoping for CG integration." data-tools="BorisFX Silhouette (rotoscoping); Houdini (modelling); Substance Painter (texturing); Arnold (rendering); Nuke (3D/2D integration); Pexels (footage)." data-youtube="https://www.youtube-nocookie.com/embed/MnPaiLLBjjU?rel=0" id="pp-silhouette" role="button" tabindex="0">
+I experimented with both manual and AI-assisted rotoscoping workflows to create mattes, before integrating CG elements in Nuke.
+
+I’m happy with how both shots turned out. Having previously used Nuke for rotoscoping, I found Silhouette intuitive and the workflow more streamlined overall." data-role="All work shown." data-summary="A Silhouette study exploring manual and AI-assisted rotoscoping for CG integration." data-tools="BorisFX Silhouette (rotoscoping); Houdini (modelling); Substance Painter (texturing); Arnold (rendering); Nuke (3D/2D integration); Pexels (footage)." data-youtube="https://www.youtube-nocookie.com/embed/MnPaiLLBjjU?rel=0" id="pp-silhouette" role="button" tabindex="0">
 <div class="image-frame"><img alt="Roto comparison showing a person in a red shirt with traced silhouette lines." decoding="async" loading="lazy" src="images/thumbs/borisfx-silhouette-rotoscoping-study_v001.webp"/></div>
 <div class="project-meta"><div><h3>Silhouette Rotoscoping</h3><p>BorisFX Silhouette study · 2025</p></div><span class="project-index">01</span></div>
 </article>
-<article aria-controls="personal-showcase" aria-label="Open project: KeenTools Facetracking" class="project" data-date="March 2025" data-description="A facial-tracking study integrating a stylised CG face onto live-action footage. The final image works well and KeenTools proved intuitive to learn; the track slips slightly near the end and would benefit from refinement." data-role="All work shown." data-summary="A KeenTools facial-tracking and CG integration study." data-tools="KeenTools FaceTracker (tracking); Houdini (modelling); Substance Painter (texturing); Karma (rendering); Nuke (rotoscoping and grading); Pexels (footage)." data-youtube="https://www.youtube-nocookie.com/embed/s8l1wGASu8I?rel=0" id="pp-keentools" role="button" tabindex="0">
+<article aria-controls="personal-showcase" aria-label="Open project: KeenTools Facetracking" class="project" data-date="March 2025" data-description="The goal of this study was to explore facial tracking using KeenTools FaceTracker.
+
+I modelled stylised horns in Houdini, textured them in Substance Painter and composited the final render in Nuke to match the live-action footage.
+
+I found KeenTools quite intuitive and I’m happy with the overall result, although the track slips slightly towards the end and could be refined further." data-role="All work shown." data-summary="A KeenTools facial-tracking and CG integration study." data-tools="KeenTools FaceTracker (tracking); Houdini (modelling); Substance Painter (texturing); Karma (rendering); Nuke (rotoscoping and grading); Pexels (footage)." data-youtube="https://www.youtube-nocookie.com/embed/s8l1wGASu8I?rel=0" id="pp-keentools" role="button" tabindex="0">
 <div class="image-frame"><img alt="Split-screen facial track comparing a live-action face with an aligned CG face." decoding="async" loading="lazy" src="images/thumbs/keentools-facetracking_v001.webp"/></div>
 <div class="project-meta"><div><h3>KeenTools Facetracking</h3><p>KeenTools study · 2025</p></div><span class="project-index">02</span></div>
 </article>
-<article aria-controls="personal-showcase" aria-label="Open project: Mouf" class="project" data-date="January 2025" data-description="Created with a four-person team in three days for the 2025 MMU CAVE JAM, this first-person looping animation turns a repetitive work routine into a horror story. The team won first place through student and industry voting; the changing environments and visual details reinforce the cycle’s unsettling theme." data-role="Art direction and story; Unreal Engine 5 animation, pipeline integration and lighting; asset modelling and texturing." data-summary="A first-person horror loop about the monotony of work, made for a three-day team jam." data-tools="Houdini (modelling); Unreal Engine (animation, integration and lighting); Substance Painter (texturing)." data-youtube="https://www.youtube-nocookie.com/embed/u6hYaja-4s4?rel=0" id="pp-mouf" role="button" tabindex="0">
+<article aria-controls="personal-showcase" aria-label="Open project: Mouf" class="project" data-date="January 2025" data-description="The goal was to create a short looping animation in three days as part of the 2025 MMU CAVE JAM.
+
+Working in a team of four, I contributed to the story and art direction, modelled and textured assets, and handled animation, integration and lighting in Unreal Engine 5.
+
+I’m particularly happy with how we conveyed the monotony of work through horror, and proud that we achieved first place through both student and industry voting." data-role="Art direction and story; Unreal Engine 5 animation, pipeline integration and lighting; asset modelling and texturing." data-summary="A first-person horror loop about the monotony of work, made for a three-day team jam." data-tools="Houdini (modelling); Unreal Engine (animation, integration and lighting); Substance Painter (texturing)." data-youtube="https://www.youtube-nocookie.com/embed/u6hYaja-4s4?rel=0" id="pp-mouf" role="button" tabindex="0">
 <div class="image-frame"><img alt="Dim industrial room with a circular door, lockers and pipes from the Mouf workplace-horror project." decoding="async" loading="lazy" src="images/thumbs/mouf_v001.webp"/></div>
 <div class="project-meta"><div><h3>Mouf</h3><p>Cave Jam · 2025</p></div><span class="project-index">03</span></div>
 </article>
-<article aria-controls="personal-showcase" aria-label="Open project: Magic Tomes" class="project" data-date="August 2024" data-description="A personal technical study modelling and rigging a magical book, then texturing it in three distinct styles. The short project helped streamline my texturing and rigging workflows and taught me how to combine modelling, rigging and texturing more efficiently." data-role="All work shown." data-summary="A Maya book model and rig, explored through three Substance Painter looks." data-tools="Maya (modelling, rigging and animation); Substance Painter (texturing); Arnold (rendering)." data-youtube="https://www.youtube-nocookie.com/embed/ypZmp-B6Mxo?rel=0" role="button" tabindex="0">
+<article aria-controls="personal-showcase" aria-label="Open project: Magic Tomes" class="project" data-date="August 2024" data-description="The goal of this study was to explore modelling, rigging and texturing a magical book.
+
+I modelled and rigged the book in Maya before creating three distinct variations in Substance Painter.
+
+I’m happy with how the three designs turned out and learnt a lot about streamlining my rigging and texturing workflows." data-role="All work shown." data-summary="A Maya book model and rig, explored through three Substance Painter looks." data-tools="Maya (modelling, rigging and animation); Substance Painter (texturing); Arnold (rendering)." data-youtube="https://www.youtube-nocookie.com/embed/ypZmp-B6Mxo?rel=0" role="button" tabindex="0">
 <div class="image-frame"><img alt="Open 3D book model with gridded pages from the Magic Tomes study." decoding="async" loading="lazy" src="images/thumbs/magic-tomes_v001.webp"/></div>
 <div class="project-meta"><div><h3>Magic Tomes</h3><p>2024</p></div><span class="project-index">04</span></div>
 </article>
-<article aria-controls="personal-showcase" aria-label="Open project: NieR: Smaller Stubby" class="project" data-date="August 2023" data-description="A model of a Smaller Stubby from NieR:Automata holding a Lunar Tear, made as a personal modelling exercise before learning to rig. I’m happy with the final renders and learned a lot about lighting, materials, Maya’s Outliner and how topology and edge flow affect future deformation." data-role="All work shown." data-summary="A Maya character modelling study inspired by NieR:Automata." data-tools="Maya (modelling and animation); Substance Painter (texturing); Arnold (rendering)." data-youtube="https://www.youtube-nocookie.com/embed/BahgUmxj0Q8?rel=0" role="button" tabindex="0">
+<article aria-controls="personal-showcase" aria-label="Open project: NieR: Smaller Stubby" class="project" data-date="August 2023" data-description="The goal of this study was to develop my modelling skills and become more familiar with Maya between my first and second year of university.
+
+I chose to create some fan art of a game I enjoy, modelling a Smaller Stubby from NieR:Automata holding a Lunar Tear.
+
+I’m particularly happy with the final renders and learnt a lot about character modelling, grouping in Maya and animating without a rig." data-role="All work shown." data-summary="A Maya character modelling study inspired by NieR:Automata." data-tools="Maya (modelling and animation); Substance Painter (texturing); Arnold (rendering)." data-youtube="https://www.youtube-nocookie.com/embed/BahgUmxj0Q8?rel=0" role="button" tabindex="0">
 <div class="image-frame"><img alt="Small grey NieR:Automata robot with glowing yellow eyes holding a white Lunar Tear." decoding="async" loading="lazy" src="images/thumbs/nier-smaller-stubby_v001.webp"/></div>
 <div class="project-meta"><div><h3>NieR: Smaller Stubby</h3><p>2023</p></div><span class="project-index">05</span></div>
 </article>
-<article aria-controls="personal-showcase" aria-label="Open project: Monsters Of Mystery" class="project" data-date="August 2017–2018" data-description="My first game project, developed over summer 2017 and later used as the basis for a college assignment. It grew into a playable game with platforming, brick-breaker, riverboat and space-boss levels, plus menus, a shop and local multiplayer. I’m proud of taking an idea from concept to a complete executable and of what I learned about planning, scope, coding and asset creation." data-role="All assets and code." data-summary="A multi-level 2D game and my first complete game-development project." data-tools="GameMaker Studio 1.4 (programming); Photoshop (art and animation)." data-youtube="https://www.youtube-nocookie.com/embed/9_On8rNKrL4?rel=0" role="button" tabindex="0">
+<article aria-controls="personal-showcase" aria-label="Open project: Monsters Of Mystery" class="project" data-date="August 2017–2018" data-description="The goal was to create my first complete game over the summer of 2017, which I later developed further for a college assignment.
+
+I created a variety of levels with different gameplay mechanics, alongside menus, a shop and local multiplayer.
+
+I’m proud of taking an idea from concept to a finished game and learnt a lot about planning, programming and asset creation along the way." data-role="All assets and code." data-summary="A multi-level 2D game and my first complete game-development project." data-tools="GameMaker Studio 1.4 (programming); Photoshop (art and animation)." data-youtube="https://www.youtube-nocookie.com/embed/9_On8rNKrL4?rel=0" role="button" tabindex="0">
 <div class="image-frame"><img alt="Pixel-art characters in a dark, blue-lit game environment." decoding="async" loading="lazy" src="images/thumbs/monsters-of-mystery_v001.webp"/></div>
 <div class="project-meta"><div><h3>Monsters Of Mystery</h3><p>2017–2018</p></div><span class="project-index">06</span></div>
 </article>
@@ -4652,7 +4674,7 @@ document.querySelectorAll('.collection-block').forEach(collection => {
           subtitle: isPersonal && date !== 'Not added yet'
             ? `Created ${date}${personalSummary ? `, ${personalSummary}` : ''}`
             : isUniversity ? projectSubtitleText : summary || projectSubtitleText,
-          overview: (isUniversity ? card.dataset.description : description) || 'Project notes not added yet.', empty: !description,
+          overview: ((isPersonal || isUniversity) ? card.dataset.description : description) || 'Project notes not added yet.', empty: !description,
           role: role || 'Not added yet',
           contribution: contribution || 'Not added yet',
           hideContribution: genericContribution,
