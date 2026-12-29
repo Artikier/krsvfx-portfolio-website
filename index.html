@@ -4550,6 +4550,11 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
         if (match) return `images/skills/${match[1]}`;
         return '';
       };
+      const karma=tools.findIndex(t=>t.name==='Karma');
+      if(karma>=0 && tools.some(t=>/^Houdini\b/.test(t.name))){
+        const [renderer]=tools.splice(karma,1);
+        tools.splice(tools.findIndex(t=>/^Houdini\b/.test(t.name))+1,0,renderer);
+      }
       state.tileTools=[];
       tools.forEach(tool => {
         const iconSource = iconFor(tool.name);
@@ -5013,10 +5018,10 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       const icons=node('span','tile-icons');
       const priority={
         'Silhouette Rotoscoping':['BorisFX Silhouette','Nuke','Maya'],
-        'KeenTools Facetracking':['KeenTools FaceTracker','Nuke','Houdini'],
+        'KeenTools Facetracking':['KeenTools FaceTracker','Nuke','Houdini','Karma'],
         'VFX Integration':['Nuke','Unreal Engine 5','Houdini','Karma','Maya','Substance Painter'],
-        'Crafting a Visual Experience':['Nomad Sculpt','Maya','Nuke','Houdini'],
-        'Synoptic Project':['Nomad Sculpt','Nuke','Houdini','Maya','Substance Painter'],
+        'Crafting a Visual Experience':['Nomad Sculpt','Maya','Nuke','Houdini','Karma'],
+        'Synoptic Project':['Nomad Sculpt','Nuke','Houdini','Karma','Maya','Substance Painter'],
         'FX':['Houdini','Karma','Maya']
       }[record.title] || [];
       const rank=tool=>priority.includes(tool.name) ? priority.indexOf(tool.name) : priority.length;
@@ -5102,19 +5107,19 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       'Monsters Of Mystery':['Games'],
       'VFX Integration':['Compositing'],
       'Unreal Project: Dreamscaper':['3D','Games'],
-      'Crafting a Visual Experience':['Compositing','3D'],
+      'Crafting a Visual Experience':['3D'],
       'Innovation Project':['3D'],
       'Synoptic Project':['Compositing','3D'],
       'Compositing':['Compositing'],
       'Modelling':['3D'],
       'Character Rigging':['3D'],
       'FX':['3D'],
-      'Thematic Project':['3D','Compositing'],
+      'Thematic Project':['3D'],
       '3D Fundamentals':['3D'],
       'FX Fundamentals':['3D'],
       'Production VFX':['Compositing'],
       'Compositing Fundamentals':['Compositing'],
-      'Team Project':['3D','Compositing']
+      'Team Project':['3D']
     };
     const skills=r=>disciplines[r.title] || [];
     const filterName=name=>name.replace(/^(Houdini|Unreal Engine) \d+(?:\.\d+)*$/, '$1');
@@ -5601,8 +5606,14 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       if(e.key==='Escape'){setMenu(false);toggle.focus({preventScroll:true});e.stopPropagation()}
     });
     let software='';
-    const tools=new Map(galleries.flatMap(m=>m.tools()));
-    for(const [name,src] of [[''],...Array.from(tools).sort(([a],[b])=>a.localeCompare(b))]){
+    const tools=new Map();
+    for(const [name,src] of galleries.flatMap(m=>m.tools())){
+      const entry=tools.get(name) || {src,count:0};
+      entry.count++;
+      tools.set(name,entry);
+    }
+    const ranked=[...tools].sort(([a,x],[b,y])=>y.count-x.count || a.localeCompare(b));
+    for(const [name,{src}] of [['',{}],...ranked]){
       const b=node('button','',name||'All software');
       b.type='button';
       b.value=name;
