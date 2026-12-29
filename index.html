@@ -1365,7 +1365,7 @@ html { scroll-padding-top: calc(var(--header-h, 80px) + 12px); }
 #professional-showcase .showcase-fact:last-child { grid-column:auto; }
 #professional-showcase .showcase-fact:first-child { grid-column:auto; }
 #professional-showcase .showcase-fact span { margin-bottom:7px; color:#9bb8dc; font-size:9px; }
-#professional-showcase .showcase-fact strong { font-size:13px; }
+#professional-showcase .showcase-fact .prof-contribution strong { display:inline; font-size:inherit; font-weight:700; line-height:inherit; color:inherit; }
 #professional-showcase .showcase-fact .showcase-contribution { font-size:12px; }
 #professional-showcase .showcase-links { justify-content:center; gap:10px; margin-top:11px; }
 #professional-showcase .showcase-links a { width:42px; height:42px; min-height:42px; justify-content:center; padding:0; border-radius:50%; }
@@ -2798,9 +2798,9 @@ body.ks-active #showreel{width:100%}
 #about .about-contact-line a:hover {color:#fff}
 #about .about-contact-line svg {width:17px;height:17px}
 #about .about-contact-line {line-height:1.9}
-#about .profile-record {max-width:880px;margin-inline:auto;border-top:1px solid #adc9ed30;padding-block:clamp(26px,3.2vw,44px)}
+#about .profile-record {max-width:880px;margin-inline:auto;border:0;padding-block:18px}
 #about .timeline-network-section {padding:0;border:0;--history-color:#8bbdff}
-#about .education-history {--history-color:#8bbdff;border-top:1px solid #adc9ed30;margin-top:clamp(32px,4vw,48px);padding-top:clamp(26px,3.2vw,40px)}
+#about .education-history {--history-color:#8bbdff;border:0;margin-top:52px;padding-top:0}
 #about .timeline-network-section .about-network-heading h2 {color:var(--history-color);text-wrap:balance}
 #about .education-history .timeline-card:first-child h3 {font-size:clamp(1.32rem,2vw,1.62rem);line-height:1.22}
 #about .education-history .timeline-card:first-child::after {box-shadow:0 0 0 5px #163232}
@@ -2819,13 +2819,17 @@ body.ks-active #showreel{width:100%}
 #about .timeline-card--education {--role:#8bbdff}
 #about .timeline-card::after {content:"";position:absolute;left:var(--axis);top:8px;transform:translateX(-50%);width:10px;height:10px;background:var(--role);border-radius:50%;box-shadow:0 0 0 4px #0b0d12}
 #about .timeline-card:first-child::after {box-shadow:0 0 0 5px #203044}
-#about .timeline-card+.timeline-card::before {content:"";position:absolute;left:calc(var(--axis) + var(--inset));right:0;top:-26px;height:1px;background:#b9d4f83b}
-#about .timeline-compact+.timeline-compact::before {top:-19px}
 #about .timeline-card--work:not(:last-child) {padding-bottom:64px}
-#about .timeline-card--work+.timeline-card--work::before {top:-32px;background:#b9d4f85c}
-#about .timeline-entry-heading {display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:baseline;gap:6px 24px;margin-bottom:12px}
+#about .timeline-entry-heading {display:flex;flex-wrap:wrap;align-items:baseline;gap:7px 14px;margin-bottom:10px}
+#about .timeline-entry-heading>div {min-width:0;max-width:100%}
 #about .timeline-entry-heading h3 {margin:0 0 4px}
-#about .timeline-date {text-align:right;font-size:1rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--role);line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+#about .timeline-date {
+  display:inline-block;max-width:100%;padding:3px 9px;border-radius:6px;
+  border:1px solid color-mix(in srgb,var(--role) 34%,transparent);
+  background:color-mix(in srgb,var(--role) 7%,transparent);
+  text-align:left;font-size:.9375rem;font-weight:600;letter-spacing:0;text-transform:none;
+  color:var(--role);line-height:1.45;font-variant-numeric:tabular-nums;text-wrap:balance
+}
 #about .timeline-card h3 {font-size:clamp(1.15rem,1.6vw,1.38rem);letter-spacing:-.025em;text-wrap:pretty}
 #about .timeline-card p {font-size:1rem;color:#c2ccd9;line-height:1.55;margin:0}
 #about .timeline-organisation {font-size:1.045rem;color:#e6edf7;font-weight:550;margin:0;line-height:1.4;text-wrap:pretty}
@@ -2879,16 +2883,14 @@ body.ks-active #showreel{width:100%}
 }
 #about .timeline-compact h3 {font-size:1.11rem}
 @media(max-width:48rem){
- #about .timeline-entry-heading {grid-template-columns:minmax(0,1fr);row-gap:7px}
+ #about .timeline-entry-heading {flex-direction:column;align-items:flex-start;row-gap:7px}
  #about .timeline-date {text-align:left;text-wrap:balance}
 }
 #about :is(a,.credit-tool):focus-visible {outline:2px solid #98caff;outline-offset:2px}
 @media(max-width:650px){
  #about .timeline-network {--inset:17px}
  #about .timeline-card {padding-bottom:40px}
- #about .timeline-card+.timeline-card::before {top:-20px}
  #about .timeline-card--work:not(:last-child) {padding-bottom:50px}
- #about .timeline-card--work+.timeline-card--work::before {top:-25px}
  #about .about-contact-line {line-height:1.85}
  #about .timeline-organisation {font-size:1rem}
 }
@@ -2998,7 +3000,7 @@ body.ks-active #showreel{width:100%}
 }
 </style>
 <style>
-#professional-showcase .pro-brands{width:min(960px,92%);margin:22px auto 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;border:none;align-items:start}
+#professional-showcase .pro-brands{margin:22px auto 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;border:none;align-items:start}
 #professional-showcase .pro-brand{display:block;width:100%;text-align:left;padding:0;line-height:1.25;color:#e2e9f2;touch-action:auto;font-size:clamp(16px,1.5vw,21px)}
 #professional-showcase .pro-brand::after{display:none}
 #professional-showcase .commercial-frame{display:block;aspect-ratio:16/9;background:#090b10;border-radius:10px;position:relative;overflow:hidden;outline:1px solid #cde0ff28;outline-offset:-1px}
@@ -3014,7 +3016,7 @@ body.ks-active #showreel{width:100%}
  .commercial-tools img{width:19px;height:19px}
 }
 #professional-showcase .pro-brand:is(:focus-visible,[aria-expanded=true]){color:#a4caff}
-#professional-showcase .pro-brand:is(:focus-visible,[aria-expanded=true]) .commercial-frame{outline:2px solid #91bcff}
+#professional-showcase .pro-brand:is(:focus-visible,[aria-expanded=true]){outline:2px solid var(--accent,#91bcff);outline-offset:-1px}
 #professional-viewer .pro-heading{display:block;width:100%;padding:0 2px}
 #professional-viewer .pro-heading .showcase-subtitle{margin:8px 0 0;text-wrap:pretty}
 #professional-showcase #professional-viewer .showcase-main{padding:clamp(16px,3vw,28px);gap:20px 26px}
@@ -3029,7 +3031,7 @@ body.ks-active #showreel{width:100%}
 #professional-viewer .pro-slot .showcase-main{border:0;box-shadow:none;border-radius:0;touch-action:auto;cursor:auto;user-select:text}
 #professional-viewer .showcase-main:focus:not(:focus-visible){outline:0}
 @media(max-width:650px){
- #professional-showcase .pro-brands{gap:18px 12px;width:93%;margin-top:16px}
+ #professional-showcase .pro-brands{gap:18px 12px;margin-top:16px}
  #professional-showcase .pro-brand{font-size:clamp(14px,3.85vw,17px)}
  #professional-showcase .commercial-frame{border-radius:7px}
  .commercial-caption{padding-top:7px}
@@ -3039,7 +3041,7 @@ body.ks-active #showreel{width:100%}
 }
 @media(min-width:651px){
  #professional{padding-top:clamp(24px,4svh,50px)}
- #professional-showcase .pro-brands{width:min(960px,92%,max(640px,calc(177svh - 552px)));margin-top:16px;gap:18px}
+ #professional-showcase .pro-brands{margin-top:16px;gap:18px}
 }
 </style>
 <style>
@@ -3123,16 +3125,80 @@ body.ks-active #showreel{width:100%}
  #showreel .ks-stage .ks-center:hover,#showreel .ks-stage .ks-exit:hover{color:var(--reel-accent)}
 }
 </style>
-<style>
-
-  #site-root{--site-primary:#6a97ce;--ks-blue:#6a97ce;--site-on-background:#f1f5fa;--site-background:#0c131b;--title-depth:none}
+<style id="gallery-layout">
+#site-root {--gallery-width:90%}
+@media(max-width:940px){#site-root {--gallery-width:94%}}
+@media(max-width:650px){#site-root {--gallery-width:95%}}
+@media(min-width:1440px){
+  #site-root {--gallery-width:min(92%,1800px)}
+}
+#professional-work,#work>.work-galleries>.wrap,#university-showcase {max-width:none;width:100%}
+#professional-showcase .pro-brands {
+  width:min(var(--gallery-width),1440px);gap:8px;align-items:stretch;
+}
+#professional-showcase .pro-brand {
+  --credit-line:color-mix(in srgb,currentColor 17%,transparent);
+  display:flex;flex-direction:column;align-items:stretch;text-align:center;
+  border:1px solid var(--credit-line);border-radius:4px;overflow:hidden;
+  background:color-mix(in srgb,var(--site-background,#0c131b) 94%,var(--site-on-background,#f1f5fa));
+}
+#professional-showcase .commercial-frame {flex:none;width:100%;border-radius:0;outline:none}
+#professional-showcase .commercial-caption {
+  border-top:1px solid var(--credit-line);padding:8px 6px 0;line-height:1.25;font-weight:600;color:#f1f5fa;
+}
+#professional-showcase .commercial-credit {
+  display:flex;flex:1 0 auto;flex-direction:row;align-items:center;justify-content:center;
+  gap:5px 10px;margin:4px 6px 9px;line-height:1.3;min-width:0;
+}
+#professional-showcase .commercial-role {text-wrap:balance}
+#professional-showcase .commercial-tools {justify-content:center;gap:4px;max-width:100%}
+#professional-showcase .commercial-tools img {width:24px;height:24px}
+@media(min-width:941px){
+  #professional-showcase .pro-brands {width:min(90%,1440px)}
+}
+@media(max-width:750px){
+  #professional-showcase .commercial-credit {flex-direction:column;flex-wrap:nowrap;margin:3px 5px 8px}
+  #professional-showcase .commercial-role {flex:1;display:grid;align-items:center;width:100%}
+}
+@media(max-width:650px){
+  #professional-showcase .pro-brands {gap:8px 6px}
+  #professional-showcase .commercial-tools img {width:21px;height:21px}
+}
+#personal-showcase,#university-showcase .archive-index,#work .work-galleries.combined {
+  width:min(var(--gallery-width),1200px);margin-inline:auto
+}
+#university-showcase .archive-index .pro-brands {padding-inline:0}
+#professional-viewer,#personal-viewer,#university-viewer {max-width:1200px;margin-inline:auto;width:100%}
+#professional-viewer {max-width:1440px}
+:is(#personal-showcase,#university-showcase) .pro-brand {justify-items:center;text-align:center}
+:is(#personal-showcase,#university-showcase) .tile-icons {justify-content:center;max-width:100%;flex-wrap:wrap}
+@media(min-width:941px){
+  #professional .section-head h2,#personal .collection-title,#university .collection-title {
+    font-size:clamp(25px,2.9325vw,40.8px)
+  }
+  :is(#professional-viewer,#personal-viewer,#university-viewer) .pro-slot .showcase-main {
+    grid-template-columns:minmax(0,65fr) minmax(0,35fr)
+  }
+}
+@media(max-width:940px){
+  #site-root :is(#professional-viewer,#personal-viewer,#university-viewer) .pro-slot .showcase-main {
+    padding-inline:12px
+  }
+  #site-root :is(#professional-viewer,#personal-viewer,#university-viewer) .showcase-visual {
+    margin-inline:-8px
+  }
+}
+#work .combined :is(#personal-viewer,#university-viewer),#university-showcase #university-viewer {margin-inline:auto}
+</style>
+<style id="portfolio-theme">
+#site-root{--site-primary:#6a97ce;--ks-blue:#6a97ce;--site-on-background:#f1f5fa;--site-background:#0c131b;--title-depth:none}
   body,#site-root,#site-root :is(#work,#university,#professional,#about,.footer){background:#0c131b!important;color:#f1f5fa!important;box-shadow:none}
   #site-root .rule{background:#272e36}
   #site-root :is(.project-showcase,.filter-dock,.timeline-network-section,.timeline-card,.archive-cohort){
     --accent:#6a97ce;--edge:#272e36;--history-color:#6a97ce;--role:#6a97ce;--surface:#272e36;--selected:#344253;--hover:#344253;--year-color:#6a97ce
   }
   #site-root :is(.navlinks a,.brand,.nav-contact,.footer a,.section-head h2,.collection-title,.about-intro h2,.about-lead,.timeline-card h3,.timeline-organisation,.timeline-project-links a,.tile-title,.showcase-title,.showcase-overview,.showcase-tool,.showcase-contribution,.showcase-links a,.viewer-tools button,.social-icon-link){color:#f1f5fa!important;text-shadow:none!important}
-  #site-root :is(.brand small,.collection-copy,.commercial-credit,.gallery-results,.tile-title,.showcase-subtitle,.archive-heading span,.about-intro p:not(.about-lead),.timeline-card p,.footer span){color:#b8bdc2!important}
+  #site-root :is(.brand small,.collection-copy,.commercial-credit,.gallery-results,.tile-title:where(:not(.commercial-caption)),.showcase-subtitle,.archive-heading span,.about-intro p:not(.about-lead),.timeline-card p,.footer span){color:#b8bdc2!important}
   #site-root :is(.brand-initial,.brand-mobile,.navlinks a[aria-current],.navlinks a:hover,.filter-label,.gallery-reset,.showcase-label,.showcase-tools-title,.viewer-position,.showcase-fact>span:first-child,.work-categories span,.tile-source,.archive-heading,.section-eyebrow,.timeline-date,.branch-label,.about-network-heading h2,.about-intro a,.timeline-archive-link,#about-heading span,.pro-brand:is(:hover,[aria-expanded=true]) .tile-title){color:#6a97ce!important}
   #site-root .topbar{color:#f1f5fa!important}
   #site-root .navlinks::before{background:#6a97ce;box-shadow:none}
@@ -3142,7 +3208,7 @@ body.ks-active #showreel{width:100%}
   #site-root :is(.nav-contact,.viewer-tools button,.social-icon-link,.credit-tool):hover{background:#344253!important;color:#f1f5fa!important;border-color:#6a97ce!important}
   #site-root #about .about-network-heading h2{color:#6a97ce!important}
   #site-root .gallery-filters [aria-pressed=true]::after{color:#6a97ce!important}
-  #site-root .pro-brand[aria-expanded=true] :is(.commercial-frame,.tile-still){outline:2px solid #6a97ce!important}
+  #site-root #professional-showcase .pro-brand[aria-expanded=true],#site-root .pro-brand[aria-expanded=true] .tile-still{outline:2px solid #6a97ce!important}
   #site-root #about .timeline-card::after{background:#6a97ce;box-shadow:0 0 0 4px #1d242c}
   #site-root #showreel{--site-primary:#5f8fcb;--reel-surface:#272e36;--reel-ink:#f1f5fa;--reel-accent:#6a97ce}
   #site-root #showreel .kicker{color:#5f8fcb}
@@ -3154,17 +3220,46 @@ body.ks-active #showreel{width:100%}
   #site-root .topbar{background:color-mix(in srgb,#0c131b 90%,transparent)!important;backdrop-filter:blur(0px);-webkit-backdrop-filter:blur(0px)}
   #site-root #showreel{--reel-opacity:75%;--reel-blur:0px}
   
-  #site-root :is(.gallery-filters button,.software-menu,.archive-inline,.nav-contact,.branch-bubble,.credit-tool,.showcase-stage,.tile-still,.tile-still::after,.commercial-frame,.viewer-tools button,.social-icon-link,.document-preview-dialog){border-radius:8px!important}
+  #site-root :is(.gallery-filters button,.software-menu,.archive-inline,.nav-contact,.branch-bubble,.credit-tool,.showcase-stage,.tile-still,.tile-still::after,.viewer-tools button,.social-icon-link,.document-preview-dialog){border-radius:8px!important}
+  #site-root #professional-showcase .pro-brand{border-radius:4px!important}
   #site-root #showreel{--reel-radius:8px;--reel-shape:8px}
   
   #site-root :is(#professional,#university,#about,.filter-dock){padding-block-start:calc(clamp(30px,4vw,56px) * 0.79)!important}
   #site-root :is(#professional,#university,#work .work-galleries>.wrap,#about){padding-block-end:calc(clamp(36px,4vw,60px) * 0.79)!important}
-  #site-root #about .timeline-card:not(:last-child){padding-bottom:43px}
-  #site-root #about .timeline-card+.timeline-card::before{top:-21px}
+  #site-root #about .timeline-card:not(:last-child){padding-bottom:30px}
   
   #site-root :is(.pro-brands,.work-galleries.combined,.archive-cohort){gap:12px!important}
+  #site-root #professional-showcase .pro-brands{gap:8px!important}
+  @media(max-width:650px){#site-root #professional-showcase .pro-brands{column-gap:6px!important}}
 
   #site-root :is(h1,h1 small,h2,h3,.showcase-title,.archive-heading){letter-spacing:-0.015em!important}
+  #site-root #professional{background:#111a24!important}
+  #site-root #work{background:#131b24!important}
+  #site-root #university,#site-root #about{background:#0c131b!important}
+  #site-root #about .timeline-network-section{
+    --history-color:#80b7ff;--timeline-wash:#121b26;
+    position:relative;isolation:isolate
+  }
+  #site-root #about .education-history{
+    --history-color:#72c6c1;--timeline-wash:#132027;
+  }
+  #site-root #about .timeline-network-section::before{
+    content:"";position:absolute;inset:-18px max(-24px,-2vw);z-index:-1;
+    background:var(--timeline-wash);pointer-events:none;border-radius:8px
+  }
+  #site-root #about .timeline-network-section .timeline-card{--history-color:inherit;--role:var(--history-color)}
+  #site-root #about .timeline-network-section :is(.timeline-date,.about-network-heading h2,.timeline-archive-link,.branch-label){color:var(--history-color)!important}
+  #site-root #about .timeline-network-section .timeline-card::after{background:var(--history-color);box-shadow:0 0 0 4px var(--timeline-wash)}
+  #site-root #university-showcase .archive-index[data-filtered=false] .archive-cohort::before{
+    inset:-8px max(-20px,-2vw) -8px;opacity:1;background:var(--year-wash);mask-image:none;border-radius:8px
+  }
+  #site-root #university-showcase .archive-cohort{--accent:var(--year-color)}
+  #site-root #university-showcase .archive-cohort :is(.archive-heading,.tile-source,.viewer-position,.showcase-label,.pro-brand:is(:hover,[aria-expanded=true]) .tile-title){color:var(--year-color)!important}
+  #site-root #university-showcase .archive-cohort .pro-brand[aria-expanded=true] .tile-still{outline-color:var(--year-color)!important}
+  #site-root #university-showcase .archive-cohort .archive-inline{border-color:color-mix(in srgb,var(--year-color) 38%,#1d242c)!important}
+  #site-root #university-showcase .archive-cohort[data-year="year1"]{--year-color:#80b7ff;--year-wash:#131d29}
+#site-root #university-showcase .archive-cohort[data-year="year2"]{--year-color:#a898de;--year-wash:#151b27}
+#site-root #university-showcase .archive-cohort[data-year="year3"]{--year-color:#72c6c1;--year-wash:#121e25}
 </style>
 </head>
 <body>
@@ -3255,23 +3350,23 @@ body.ks-active #showreel{width:100%}
 <div class="section-head"><div class="section-title-group"><h2 id="professional-title">Professional Work</h2></div></div>
 <div id="professional-showcase-mount"></div>
 <div class="professional-list">
-<article class="prof-row" data-contribution="Nuke compositing support: roto mattes and cleanup with ComfyUI; keying in Nuke; camera tracking in 3D Equalizer." data-image-alt="Warm living room interior with window blinds in a Blinds Direct commercial still." data-prof-categories="commercial" data-thumbnail-fit="contain" data-tools="Nuke (keying); ComfyUI (roto mattes and cleanup); 3D Equalizer (camera tracking)">
-<div><h3>Blinds Direct</h3><p>2026 · CHIEF Productions / The Longhouse Post</p><p class="prof-contribution">Nuke compositing support: roto mattes and cleanup with ComfyUI; keying in Nuke; camera tracking in 3D Equalizer.</p></div>
+<article class="prof-row" data-image-alt="Warm living room interior with window blinds in a Blinds Direct commercial still." data-prof-categories="commercial" data-thumbnail-fit="contain" data-tools="Nuke (keying); ComfyUI (roto mattes and cleanup); 3D Equalizer (camera tracking)">
+<div><h3>Blinds Direct</h3><p>2026 · CHIEF Productions / The Longhouse Post</p><ul class="prof-contribution" style="margin:0;padding-inline-start:1.2em"><li><strong>Delivery lightbox;</strong> Removed tracking markers, painted and composited the delivery lettering in Nuke.</li><li style="margin-top:.45em"><strong>Room-to-factory transition;</strong> Rotoscoping, keying and cleanup to support the transition between environments.</li></ul></div>
 <div class="credit"><span>Kieran Schofield</span> — <span class="credit-role">VFX Generalist</span></div>
 <a class="text-link" href="https://youtu.be/p0dhbSnRBM0" rel="noreferrer" target="_blank">YouTube</a>
 </article>
-<article class="prof-row" data-contribution="Nuke compositing support: roto and cleanup with Nuke CopyCat; render wrangling and rendering support with Arnold (Maya) and Karma (Houdini)." data-image-alt="Smiling man in a red shirt among people in an M&amp;S Food campaign still." data-prof-categories="commercial" data-thumbnail-cache-key="2" data-tools="Nuke Copycat (roto and cleanup); Arnold; Maya (renders); Karma; Houdini (assisted renders)">
-<div><h3>Marks &amp; Spencer Food / Eat Well</h3><p>2026 · CHIEF Productions / The Longhouse Post</p><p class="prof-contribution">Nuke compositing support: roto and cleanup with Nuke CopyCat; render wrangling and rendering support with Arnold (Maya) and Karma (Houdini).</p></div>
+<article class="prof-row" data-image-alt="Smiling man in a red shirt among people in an M&amp;S Food campaign still." data-prof-categories="commercial" data-thumbnail-cache-key="2" data-tools="Nuke Copycat (roto and cleanup); Arnold; Maya (renders); Karma; Houdini (assisted renders)">
+<div><h3>Marks &amp; Spencer Food / Eat Well</h3><p>2026 · CHIEF Productions / The Longhouse Post</p><ul class="prof-contribution" style="margin:0;padding-inline-start:1.2em"><li><strong>Footballers;</strong> AI-assisted rotoscoping using Nuke CopyCat to generate isolation mattes for footballers across multiple shots.</li><li style="margin-top:.45em"><strong>Fruit bowl;</strong> Texture refinement, shader adjustments and asset preparation in Maya. Rendered CG elements using Arnold and integrated them into live-action footage using AOVs.</li><li style="margin-top:.45em"><strong>Flipbook;</strong> Render wrangling, troubleshooting and replacing shader materials in Houdini using Karma.</li></ul></div>
 <div class="credit"><span>Kieran Schofield</span> — <span class="credit-role">Freelance VFX Artist</span></div>
 <div class="prof-links"><a class="text-link" href="https://www.instagram.com/wearechief/reel/DZNGUyOsxz6/?hl=en-gb" rel="noreferrer" target="_blank">Instagram</a><a class="text-link" href="https://www.youtube.com/watch?v=qKBI3Aob0bA" rel="noreferrer" target="_blank">YouTube</a><a class="text-link" href="https://lbbonline.com/work/184105" rel="noreferrer" target="_blank">Little Black Book</a></div>
 </article>
-<article class="prof-row" data-contribution="Modelled in Houdini, textured in Substance Painter and rendered in Karma. Compositing in Nuke for integration, including roto, cleanup and Smart Vectors for logo integration." data-image-alt="Woman in beige beside a pale green miniature car by the sea in a Karen Betts commercial still." data-prof-categories="commercial" data-tools="Houdini (modelling); Substance Painter (texturing); Karma (rendering); Nuke (compositing, roto, cleanup and Smart Vectors)">
-<div><h3>Karen Betts</h3><p>2026 · CHIEF Productions / The Longhouse Post</p><p class="prof-contribution">Modelled in Houdini, textured in Substance Painter and rendered in Karma. Compositing in Nuke for integration, including roto, cleanup and Smart Vectors for logo integration.</p></div>
+<article class="prof-row" data-image-alt="Woman in beige beside a pale green miniature car by the sea in a Karen Betts commercial still." data-prof-categories="commercial" data-tools="Houdini (modelling); Substance Painter (texturing); Karma (rendering); Nuke (compositing, roto, cleanup and Smart Vectors)">
+<div><h3>Karen Betts</h3><p>2026 · CHIEF Productions / The Longhouse Post</p><ul class="prof-contribution" style="margin:0;padding-inline-start:1.2em"><li><strong>Car stand shot;</strong> Took full responsibility for the shot, modelling the stand in Houdini, texturing it in Substance Painter and rendering it using Karma. Completed the final composite in Nuke.<br><strong>Blowing leaves;</strong> Created the leaf FX using a particle system in Houdini.</li><li style="margin-top:.45em"><strong>Mirror branding;</strong> Tracked and composited the Karen Betts logo across multiple shots using Smart Vectors in Nuke.</li></ul></div>
 <div class="credit"><span>Kieran Schofield</span> — <span class="credit-role">Freelance VFX Artist</span></div>
 <div class="prof-links"><a class="text-link" href="https://www.instagram.com/wearechief/reel/DbqCmo9Mc1j/?hl=en-gb" rel="noreferrer" target="_blank">Instagram</a><a class="text-link" href="https://lbbonline.com/work/176564" rel="noreferrer" target="_blank">Little Black Book</a></div>
 </article>
-<article class="prof-row" data-contribution="Placed markers for camera tracking, captured LiDAR scans of the set, and created camera previsualisation in Maya to plan and visualise camera movement ahead of filming." data-image-alt="Close-up of an eye reflecting a lit scene in the London Eye commercial." data-image-src="https://i.vimeocdn.com/video/2188969667-f89918f58379343b06ed8dec00ed555a5c4d738966e9e086e0e1d7f6aaab2488-d_1280x720?region=us" data-prof-categories="commercial" data-thumbnail-title="London Eye" data-tools="Maya (camera previsualisation); Kiri Engine (LiDAR scanning); Polycam (LiDAR scanning)" data-vimeo-external="true">
-<div><h3>London Eye – Lenses – Breathtaking</h3><p>2026 · CHIEF Productions / The Longhouse Post</p><p class="prof-contribution">Freelance On-set VFX Assistant: placed markers for camera tracking; captured LiDAR scans of the set; created camera previsualisation in Maya and Arnold to plan and visualise camera movement ahead of filming.</p></div>
+<article class="prof-row" data-image-alt="Close-up of an eye reflecting a lit scene in the London Eye commercial." data-image-src="https://i.vimeocdn.com/video/2188969667-f89918f58379343b06ed8dec00ed555a5c4d738966e9e086e0e1d7f6aaab2488-d_1280x720?region=us" data-prof-categories="commercial" data-thumbnail-title="London Eye" data-tools="Maya (camera previsualisation); Kiri Engine (LiDAR scanning); Polycam (LiDAR scanning)" data-vimeo-external="true">
+<div><h3>London Eye – Lenses – Breathtaking</h3><p>2026 · CHIEF Productions / The Longhouse Post</p><ul class="prof-contribution" style="margin:0;padding-inline-start:1.2em"><li><strong>On-set tracking;</strong> Placed tracking markers to support camera tracking in post-production.</li><li style="margin-top:.45em"><strong>LiDAR capture;</strong> Captured scans of the set for use in the VFX pipeline.</li><li style="margin-top:.45em"><strong>Previsualisation;</strong> Created camera previsualisation in Maya to plan camera movement ahead of filming.</li></ul></div>
 <div class="credit"><span>Kieran Schofield</span> — <span class="credit-role">Freelance On-set VFX Assistant</span></div>
 <a class="text-link" href="https://vimeo.com/1217318440?fl=pl&amp;fe=cm" rel="noreferrer" target="_blank">Vimeo</a>
 </article>
@@ -3284,9 +3379,9 @@ body.ks-active #showreel{width:100%}
 <div aria-labelledby="personal-title" class="collection-block personal-collection" id="personal"><div class="collection-heading" id="personal-projects"><h2 class="collection-title" id="personal-title">Personal Projects</h2><p class="collection-copy">Projects created independently for research, experimentation and personal development.</p></div><div id="personal-showcase-mount"></div><div class="project-grid" id="project-grid">
 <article aria-controls="personal-showcase" aria-label="Open project: Silhouette Rotoscoping" class="project" data-date="November 2025" data-thumb="images/thumbs/borisfx-silhouette-rotoscoping-study_v001.webp" data-description="The goal of this study was to explore BorisFX Silhouette.
 
-I experimented with both manual and AI-assisted rotoscoping workflows to create mattes, before integrating CG elements in Nuke.
+I used both manual and AI-assisted rotoscoping to create mattes in Silhouette. I modelled the fence and used online assets to build the scene, then rendered the assets in Maya and composited the shots in Nuke.
 
-I’m happy with how both shots turned out. Having previously used Nuke for rotoscoping, I found Silhouette intuitive and the workflow more streamlined overall." data-role="All work shown." data-summary="A Silhouette study exploring manual and AI-assisted rotoscoping for CG integration." data-tools="BorisFX Silhouette (rotoscoping); Houdini (modelling); Substance Painter (texturing); Arnold (rendering); Nuke (3D/2D integration); Pexels (footage)." data-youtube="https://www.youtube-nocookie.com/embed/MnPaiLLBjjU?rel=0" id="pp-silhouette" role="button" tabindex="0">
+I’m happy with how both shots turned out. Having previously used Nuke for rotoscoping, I found Silhouette intuitive and the workflow more streamlined overall." data-role="Rotoscoping, fence modelling, scene assembly, rendering and compositing." data-summary="A Silhouette study exploring manual and AI-assisted rotoscoping for CG integration." data-tools="BorisFX Silhouette (rotoscoping); Nuke (compositing); Maya (rendering); Houdini (modelling); Substance Painter (texturing); Pexels (footage)." data-youtube="https://www.youtube-nocookie.com/embed/MnPaiLLBjjU?rel=0" id="pp-silhouette" role="button" tabindex="0">
 <div class="image-frame"><img alt="Roto comparison showing a person in a red shirt with traced silhouette lines." decoding="async" loading="lazy" src="images/thumbs/borisfx-silhouette-rotoscoping-study_v001.webp"/></div>
 <div class="project-meta"><div><h3>Silhouette Rotoscoping</h3><p>BorisFX Silhouette study · 2025</p></div><span class="project-index">01</span></div>
 </article>
@@ -3552,7 +3647,8 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       return;
     }
     const line = bar.offsetHeight + 140;
-    const visibleLinks = links.map(l=>l.el.closest('.combined') ?
+    const visibleLinks = links.map(l=>l.el.id==='personal' && !l.el.closest('[hidden]') && document.querySelector('.filter-dock') ?
+      {...l,el:document.querySelector('.filter-dock')} : l.el.closest('.combined') ?
       {...l,el:l.el.querySelector('.pro-brand:not([hidden])')} : l).filter(l=>l.el?.getClientRects().length);
     let current = visibleLinks[0];
     visibleLinks.forEach(l => { if (l.el.getBoundingClientRect().top <= line) current = l; });
@@ -3566,7 +3662,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
     document.body.classList.toggle('about-view', isAbout);
     if (isAbout) window.scrollTo(0, 0);
     else if (wasAbout) {
-      const target = links.find(l => l.a.hash === location.hash)?.el
+      const target = ['#personal','#personal-projects'].includes(location.hash) ? document.querySelector('.filter-dock') : links.find(l => l.a.hash === location.hash)?.el
         || document.getElementById(location.hash.slice(1));
       requestAnimationFrame(() => {
         target?.scrollIntoView({ block: 'start' });
@@ -4393,7 +4489,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
     const secondFactLabel = secondFact === 'role' ? 'Credited role' : 'Date completed';
     const factEls = ['My contribution', secondFactLabel].map(labelText => {
       const box = node('div', 'showcase-fact');
-      const value = node('p', 'showcase-contribution', 'Details to be added');
+      const value = node(professional && labelText === 'My contribution' ? 'div' : 'p', 'showcase-contribution', 'Details to be added');
       box.append(node('span', '', labelText), value);
       if (professional && labelText === 'Credited role') facts.prepend(box);
       else facts.append(box);
@@ -4540,7 +4636,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
         button.setAttribute('aria-label', `Show ${labelText}`);
         button.setAttribute('aria-pressed', String(index === state.mediaIndex));
         button.append(preview, node('span', 'showcase-media-thumb-label', labelText));
-        button.addEventListener('click', () => renderMedia(index));
+        button.addEventListener('click', () => renderMedia(index, true));
         mediaRail.append(button);
       });
       mediaCount.textContent = `${state.mediaIndex + 1} / ${state.media.length}`;
@@ -4550,7 +4646,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
         mediaRail.scrollTo({ left: Math.max(0, target), behavior: motionReduced ? 'auto' : 'smooth' });
       }
     }
-    function renderMedia(index = 0) {
+    function renderMedia(index = 0, autoplay = false) {
       const record = state.selected;
       if (!record) return;
       const card = record.card;
@@ -4595,6 +4691,11 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
         const frame = node('iframe');
         const source = new URL(item.src, document.baseURI);
         if (item.type === 'youtube') source.searchParams.set('enablejsapi', '1');
+        if(autoplay){
+          source.searchParams.set('autoplay','1');
+          source.searchParams.set('playsinline','1');
+          document.dispatchEvent(new CustomEvent('ks-project-start',{detail:options.deck}));
+        }
         frame.addEventListener('load',()=>{
           const send=payload=>frame.contentWindow?.postMessage(JSON.stringify(payload),source.origin);
           if(item.type==='youtube'){
@@ -4604,11 +4705,11 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
         });
         frame.src = source.href;
         frame.title = `${mediaTitle} — ${item.type === 'vimeo' ? 'Vimeo' : 'YouTube'} video`;
-        frame.loading = professional ? 'lazy' : 'eager';
+        frame.loading = professional && !autoplay ? 'lazy' : 'eager';
         frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         frame.setAttribute('allowfullscreen', '');
         frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        if (item.type === 'youtube' && professional) {
+        if (item.type === 'youtube' && professional && !autoplay) {
           const play = node('button', 'pro-play');
           play.type = 'button';
           play.setAttribute('aria-label', `Play ${mediaTitle} on YouTube`);
@@ -4660,6 +4761,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
         video.preload = 'metadata';
         video.setAttribute('aria-label', `${mediaTitle} video`);
         stage.append(video);
+        if(autoplay) video.play().catch(()=>{ /* Native controls remain available. */ });
       } else {
         const img = node('img');
         img.loading = 'lazy';
@@ -4670,8 +4772,8 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       }
       renderMediaPicker();
     }
-    previousMedia.addEventListener('click', () => renderMedia(state.mediaIndex - 1));
-    nextMedia.addEventListener('click', () => renderMedia(state.mediaIndex + 1));
+    previousMedia.addEventListener('click', () => renderMedia(state.mediaIndex - 1, true));
+    nextMedia.addEventListener('click', () => renderMedia(state.mediaIndex + 1, true));
     function inferDate(value) {
       const match = (value || '').match(/(?:19|20)\d{2}(?:\s*[–-]\s*(?:19|20)?\d{2})?/);
       return match ? match[0] : '';
@@ -4723,7 +4825,8 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       subtitle.textContent = details.subtitle;
       overview.textContent = details.overview;
       overview.classList.toggle('is-empty', details.empty);
-      factEls[0].textContent = details.contribution;
+      if (professional && record.contributionList) factEls[0].replaceChildren(record.contributionList.cloneNode(true));
+      else factEls[0].textContent = details.contribution;
       factEls[1].textContent = secondFact === 'role' ? details.role : details.date;
       factBoxes[0].hidden = details.hideContribution;
       factBoxes[1].hidden = secondFact === 'role' ? !details.role || details.role === 'Not added yet' : details.hideDate;
@@ -4785,7 +4888,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       mediaPicker.hidden=true;
     }
     populate(records[0]);
-    state.activateMedia=()=>renderMedia(state.mediaIndex || 0);
+    state.activateMedia=autoplay=>renderMedia(state.mediaIndex || 0, autoplay);
     state.resetPlayback = () => {
       if (!professional) {
         stage.replaceChildren();
@@ -4909,7 +5012,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       still.append(poster);
       const icons=node('span','tile-icons');
       const priority={
-        'Silhouette Rotoscoping':['BorisFX Silhouette','Nuke','Houdini'],
+        'Silhouette Rotoscoping':['BorisFX Silhouette','Nuke','Maya'],
         'KeenTools Facetracking':['KeenTools FaceTracker','Nuke','Houdini'],
         'VFX Integration':['Nuke','Unreal Engine 5','Houdini','Karma','Maya','Substance Painter'],
         'Crafting a Visual Experience':['Nomad Sculpt','Maya','Nuke','Houdini'],
@@ -4955,7 +5058,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       brand.setAttribute('aria-label','Show '+record.title);
       brand.setAttribute('aria-controls',section+'-viewer');
       brand.setAttribute('aria-expanded','false');
-      brand.addEventListener('click',()=>state.selected===record?closeViewer():state.openProject(record));
+      brand.addEventListener('click',()=>state.selected===record?closeViewer():state.openProject(record,true));
       (archive?rows.get(record.year):brands).append(brand);
       state.buttons.set(record,brand);
       const slot=node('div','pro-slot');
@@ -4991,7 +5094,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
     state.remember = () => {if (state.selected) remember(state.selected)};
     let visible=records, combined=null;
     const disciplines={
-      'Silhouette Rotoscoping':['Compositing','3D'],
+      'Silhouette Rotoscoping':['Compositing'],
       'KeenTools Facetracking':['Compositing','3D'],
       'Mouf':['3D'],
       'Magic Tomes':['3D'],
@@ -5019,7 +5122,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
     const modal=node('section','archive-inline');
     modal.hidden=true;
     const viewerOpen=()=>!modal.hidden;
-    function showInline(){
+    function showInline(autoplay){
       const tile=state.buttons.get(state.selected);
       const row=tile.parentElement;
       const cohort=archive?row.parentElement:brands;
@@ -5040,7 +5143,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       const bounds=tile.getBoundingClientRect();
       if(preserve && bounds.top<before.top-1)
         window.scrollBy({top:bounds.top-before.top,behavior:'instant'});
-      slots.get(state.selected).card.activateMedia();
+      slots.get(state.selected).card.activateMedia(autoplay);
       // Keep the row in sight if the panel fits. For taller projects reveal the media first.
       const box=modal.getBoundingClientRect();
       const top=Math.max(0,document.querySelector('.topbar')?.getBoundingClientRect().bottom||0)+10;
@@ -5053,7 +5156,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       }
     }
     let position,prev,next;
-    function placeViewer(scroll=true){
+    function placeViewer(scroll=true,autoplay=false){
       if(mobilePreviews) syncClips();
       if(!state.selected) return;
       const pool=combined || visible;
@@ -5068,7 +5171,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       for(const [name,columns] of [['two',2],['three',3],['four',4],['five',5]]){
         modal.style.setProperty('--row-'+name,String((grouped?3:2)+Math.floor(rank/columns)));
       }
-      if(scroll) showInline();
+      if(scroll) showInline(autoplay);
     }
     function closeViewer(restore=true){
       if(!state.selected) return;
@@ -5145,15 +5248,15 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       state.closeViewer=closeViewer;
       state.viewer=modal;
       state.viewerOpen=viewerOpen;
-      state.openProject=record=>{
+      state.openProject=(record,autoplay=false)=>{
         if(!professional && !visible.includes(record)) sharedFilters.clear();
         if(combined) for(const other of modules) if(other!==state && other.viewerOpen?.()) other.closeViewer(false);
-        choose(record);
+        choose(record,autoplay);
         main.focus({preventScroll:true});
       };
     }
-    function choose(record){
-      if (record!==state.selected) select(record);
+    function choose(record,autoplay){
+      if (record!==state.selected) select(record,autoplay);
       remember(record);
     }
     function moveProject(direction){
@@ -5161,8 +5264,8 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       if(!pool.length) return;
       const target=pool[(pool.indexOf(state.selected)+direction+pool.length)%pool.length];
       if(combined && !state.buttons.has(target)){
-        modules.find(m=>m.buttons.has(target)).openProject(target);
-      }else choose(target);
+        modules.find(m=>m.buttons.has(target)).openProject(target,true);
+      }else choose(target,true);
 
     }
     function pose(offset=0) {
@@ -5176,8 +5279,9 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
         slot.style.setProperty('--away',Math.min(1,Math.abs(x)));
       });
     }
-    function select(record){
+    function select(record,autoplay=false){
       if(state.selected) slots.get(state.selected).card.resetPlayback();
+      for(const other of modules) if(other!==state) other.pauseProject?.();
       state.selected=record;
       if(archive) root.dataset.year=record.year;
       const at=records.indexOf(record);
@@ -5196,7 +5300,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       track.hidden=false;
       for(const [r,b] of state.buttons) b.setAttribute('aria-expanded',String(r===record));
       // The inline panel may move between rows. Attach the player only after that move.
-      placeViewer();
+      placeViewer(true,autoplay);
       pose();
     }
       root.addEventListener('keydown', e => {
@@ -5285,6 +5389,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
         frame.contentWindow?.postMessage(JSON.stringify(pause),origin);
       }
     }
+    state.pauseProject=pauseProject;
     document.addEventListener('ks-project-start',e=>{
       if(e.detail!==state) pauseProject();
     });
@@ -5392,7 +5497,8 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       summary: subtitle,
       overview: `${subtitle}. My credited role was ${role}.`,
       role,
-      contribution: row.dataset.contribution?.trim() || role,
+      contributionList: row.querySelector('.prof-contribution'),
+      contribution: row.querySelector('.prof-contribution')?.textContent.trim() || role,
       tools: clean(row.dataset.tools),
       categories: (row.dataset.profCategories || 'commercial').trim().split(/\s+/).filter(Boolean),
       thumbnailTitle: row.dataset.thumbnailTitle || title,
@@ -5420,7 +5526,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       card.addEventListener('click', () => {
         state.refresh(personalCards.map(item => ({ card: item })), true);
         const record = state.records.find(item => item.card === card);
-        state.openProject(record);
+        state.openProject(record,true);
       });
     });
   }
@@ -5439,7 +5545,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
     const archive=makeFeature('university-showcase','University archive',universityMount,archiveRecords,{years});
     for(const record of archiveRecords){
       record.card.setAttribute('aria-controls','university-viewer');
-      record.card.addEventListener('click',()=>archive.openProject(record));
+      record.card.addEventListener('click',()=>archive.openProject(record,true));
     }
   }
 
@@ -5559,8 +5665,9 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
     function reveal(id){
       const section=document.getElementById(id);
       if(section.closest('[hidden]')) clear();
+      if(id==='personal') return dock;
       if(section.closest('.combined')) return section.querySelector('.pro-brand:not([hidden])') || section;
-      return id==='personal' ? dock : section;
+      return section;
     }
     reset.addEventListener('click',()=>{
       clear();
@@ -5568,11 +5675,19 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
     });
     window.addEventListener('hashchange',()=>{
       const id=location.hash.slice(1);
-      if(['personal','university'].includes(id) && work.querySelector('.combined')){
+      if(id==='personal' || id==='personal-projects') dock.scrollIntoView({block:'start'});
+      else if(id==='university' && work.querySelector('.combined')){
         reveal(id).scrollIntoView({block:'start'});
       }
     });
     apply();
+    if(['#personal','#personal-projects'].includes(location.hash)){
+      const land=()=>dock.scrollIntoView({block:'start',behavior:'instant'});
+      if(document.readyState==='complete') land();
+      else window.addEventListener('load',()=>{
+        if(['#personal','#personal-projects'].includes(location.hash) && !work.querySelector('.combined')) land();
+      },{once:true});
+    }
     return {apply,clear,reveal};
   }
   sharedFilters=createSharedFilters();
@@ -5674,7 +5789,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       if (location.hash !== link.hash) history.pushState(null, '', link.hash);
       document.body.classList.remove('about-view');
       if (!professionalState.buttons.has(record)) professionalState.filter?.('all');
-      professionalState.openProject(record);
+      professionalState.openProject(record,true);
     });
   });
 
@@ -5692,7 +5807,5 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
 
 })();
 </script>
-<!-- Preview only -->
-
 </body>
 </html>
