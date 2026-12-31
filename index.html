@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Kieran Schofield | VFX Generalist</title>
+<title>Kieran Schofield | Manchester VFX Generalist</title>
 
 <meta name="description" content="I'm Kieran Schofield, a Manchester-based VFX Generalist at CHIEF Productions, specialising in compositing, CG integration and FX using Nuke, Houdini and Maya.">
 <meta name="author" content="Kieran Schofield">
@@ -19,14 +19,14 @@
 <meta property="og:url" content="https://kieranschofield.com/">
 <meta property="og:site_name" content="Kieran Schofield VFX Portfolio">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Kieran Schofield | VFX Generalist">
+<meta property="og:title" content="Kieran Schofield | Manchester VFX Generalist">
 <meta property="og:description" content="I'm Kieran Schofield, a Manchester-based VFX Generalist at CHIEF Productions, specialising in compositing, CG integration and FX using Nuke, Houdini and Maya.">
 <meta property="og:image" content="https://kieranschofield.com/images/showreel-poster.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="Woman with curved horns emerging from a lake in Kieran Schofield's VFX showreel.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kieran Schofield | VFX Generalist">
+<meta name="twitter:title" content="Kieran Schofield | Manchester VFX Generalist">
 <meta name="twitter:description" content="I'm Kieran Schofield, a Manchester-based VFX Generalist at CHIEF Productions, specialising in compositing, CG integration and FX using Nuke, Houdini and Maya.">
 <meta name="twitter:image" content="https://kieranschofield.com/images/showreel-poster.jpg">
 <meta name="twitter:image:alt" content="Woman with curved horns emerging from a lake in Kieran Schofield's VFX showreel.">
@@ -40,6 +40,7 @@
       "name": "Kieran Schofield",
       "url": "https://kieranschofield.com/",
       "jobTitle": "VFX Generalist",
+      "homeLocation": {"@type": "Place", "name": "Manchester, United Kingdom"},
       "description": "Kieran Schofield is a VFX artist working as a VFX Generalist at CHIEF Productions in Manchester. His work spans 3D modelling, procedural FX, look development, lighting, rendering, CG integration and compositing.",
       "worksFor": {
         "@type": "Organization",
@@ -155,7 +156,7 @@
       "@type": "WebPage",
       "@id": "https://kieranschofield.com/#portfolio",
       "url": "https://kieranschofield.com/",
-      "name": "Kieran Schofield | VFX Generalist",
+      "name": "Kieran Schofield | Manchester VFX Generalist",
       "description": "I'm Kieran Schofield, a Manchester-based VFX Generalist at CHIEF Productions, specialising in compositing, CG integration and FX using Nuke, Houdini and Maya.",
       "isPartOf": {
         "@id": "https://kieranschofield.com/#website"
@@ -3282,10 +3283,10 @@ body.ks-active #showreel{width:100%}
 <main id="top">
 <section aria-labelledby="hero-title" class="hero hero-fullbleed" id="showreel" data-view="intro" data-project-links="off">
 <div class="ks-stage">
-<div class="hero-video" id="hero-video-wrap" aria-hidden="true">
-<img alt="" class="hero-video-poster" fetchpriority="high" src="images/showreel-poster.webp"/>
+<div class="hero-video" id="hero-video-wrap">
+<img alt="A woman with curved horns emerges from a lake in Kieran Schofield’s VFX showreel." class="hero-video-poster" fetchpriority="high" src="images/showreel-poster.webp"/>
 <video class="ks-loop" data-src="images/reel-loop.mp4" data-small="images/reel-loop-mobile.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
-<iframe id="hero-showreel-video" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<iframe id="hero-showreel-video" aria-hidden="true" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen tabindex="-1" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </div>
 <div class="ks-shade"></div>
 <div class="ks-identity">
@@ -4950,7 +4951,11 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       const key={'Blinds Direct':'blinds-direct','Marks & Spencer Food / Eat Well':'ms-food','Karen Betts':'karen-betts'}[record.title];
       const still=node('span','commercial-frame');
       const img=node('img','');
-      img.alt='';
+      img.alt={
+        'blinds-direct':'Two people beside a stepladder and a sunlit window in the Blinds Direct advert.',
+        'ms-food':'A footballer in a red and blue number 12 shirt runs onto the pitch in the M&S Food advert.',
+        'karen-betts':'A woman adjusts her sunglasses while looking into a gold compact mirror in the Karen Betts advert.'
+      }[key] || record.imageAlt;
       img.loading='lazy';
       img.src=key?'images/previews/'+key+'.webp'+(key==='ms-food'?'?v=75':''):record.title.startsWith('London Eye')?'images/previews/london-eye.jpg':record.image;
       still.append(img);
@@ -5033,7 +5038,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
         icon.alt=tool.name;
         icons.append(icon);
       }
-      const source=archive?'University – '+record.yearLabel:'Personal';
+      const source=archive?'University – '+record.yearLabel:'R&D';
       button.replaceChildren(still,node('span','tile-title',record.title),node('span','tile-source',source),icons);
       button.setAttribute('aria-label',['Show '+record.title,source,...tools.map(tool=>tool.name)].filter(Boolean).join(', '));
     }
@@ -5165,7 +5170,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
       if(mobilePreviews) syncClips();
       if(!state.selected) return;
       const pool=combined || visible;
-      const heading=professional?'Professional':archive?(combined?'University – ':'')+state.selected.yearLabel:'Personal Projects';
+      const heading=professional?'Professional':archive?(combined?'University – ':'')+state.selected.yearLabel:'R&D';
       position.textContent=heading+' · '+(pool.indexOf(state.selected)+1)+' / '+pool.length;
       prev.hidden=next.hidden=pool.length<2;
       modal.setAttribute('aria-label',state.selected.title);
@@ -5525,7 +5530,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
   const personalCards = [...document.querySelectorAll('#personal .project-grid > .project')];
   const personalMount = document.getElementById('personal-showcase-mount');
   if (personalMount) {
-    const state = makeFeature('personal-showcase', 'Personal projects', personalMount, personalCards.map(card => ({ card })));
+    const state = makeFeature('personal-showcase', 'Research & Development', personalMount, personalCards.map(card => ({ card })));
     personalCards.forEach(card => {
       card.setAttribute('aria-controls', 'personal-showcase');
       card.addEventListener('click', () => {
@@ -5560,7 +5565,7 @@ I’m proud of taking an idea from concept to a finished game and learnt a lot a
     const dock=node('div','filter-dock');
     const bar=node('div','gallery-filters');
     bar.setAttribute('role','group');
-    bar.setAttribute('aria-label','Filter Personal Projects and University Archive');
+    bar.setAttribute('aria-label','Filter Research & Development and University Archive');
     const info=node('div','filter-info');
     const results=node('span','gallery-results');
     results.setAttribute('role','status');
